@@ -106,7 +106,7 @@ class Services(app: Application) {
         }.stateIn(appScope, SharingStarted.Eagerly, emptyList())
 
     private val uiPrefs = app.getSharedPreferences("library_ui", android.content.Context.MODE_PRIVATE)
-    private val _showUnowned = kotlinx.coroutines.flow.MutableStateFlow(uiPrefs.getBoolean("show_unowned", false))
+    private val _showUnowned = kotlinx.coroutines.flow.MutableStateFlow(uiPrefs.getBoolean("show_unowned", true))
     /** The library's "Games you don't own" switch. */
     val showUnowned: StateFlow<Boolean> = _showUnowned
     fun setShowUnowned(on: Boolean) {

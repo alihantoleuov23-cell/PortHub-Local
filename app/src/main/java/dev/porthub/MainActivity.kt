@@ -136,7 +136,7 @@ class MainActivity : ComponentActivity() {
                 var screen by rememberSaveable {
                     val hasAccount = services.steam.hasSavedLogin || services.gog.signedIn.value || services.epic.signedIn.value ||
                         services.backups.folders.value.isNotEmpty() || services.backups.files.value.isNotEmpty()
-                    mutableStateOf(if (hasAccount) "library" else "accounts")
+                    mutableStateOf("library")
                 }
                 val hubState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
                 var home by rememberSaveable { mutableStateOf(true) }
@@ -207,7 +207,7 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(state) {
                     if (state is SteamState.SignedIn && screen == "login:STEAM") screen = "library"
                 }
-                val firstRun = !anySignedIn && !services.steam.hasSavedLogin
+                val firstRun = false
 
                 when {
                     screen == "login:STEAM" -> {
