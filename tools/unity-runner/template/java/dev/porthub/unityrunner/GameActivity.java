@@ -47,6 +47,8 @@ public class GameActivity extends Activity {
     private Object player23;
     private android.view.View view;
     private TouchControlsView touchOverlay;
+    private float virtualMouseX = -1f;
+    private float virtualMouseY = -1f;
 
     @Override protected void onCreate(Bundle state) {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -334,6 +336,13 @@ public class GameActivity extends Activity {
         else if (player != null) player.windowFocusChanged(focus);
     }
 
+    private void initVirtualMouse() {
+        if (virtualMouseX < 0f && view != null && view.getWidth() > 0 && view.getHeight() > 0) {
+            virtualMouseX = view.getWidth() * 0.5f;
+            virtualMouseY = view.getHeight() * 0.5f;
+        }
+    }
+
     void sendKey(int keyCode, boolean down) {
         long now = android.os.SystemClock.uptimeMillis();
         int action = down ? KeyEvent.ACTION_DOWN : KeyEvent.ACTION_UP;
@@ -356,15 +365,46 @@ public class GameActivity extends Activity {
         }
     }
 
-    void sendMouseButton(int button, boolean down) {
+    void moveMouseBy(float dx, float dy) {
         try {
+            if (view == null || view.getWidth() <= 0 || view.getHeight() <= 0) return;
+            initVirtualMouse();
+            virtualMouseX += dx;
+            virtualMouseY = Math.max(1f, Math.min(view.getHeight() - 1f, virtualMouseY + dy));
             long now = android.os.SystemClock.uptimeMillis();
             MotionEvent.PointerProperties pp = new MotionEvent.PointerProperties();
             pp.id = 0;
             pp.toolType = MotionEvent.TOOL_TYPE_MOUSE;
             MotionEvent.PointerCoords pc = new MotionEvent.PointerCoords();
-            pc.x = view != null ? view.getWidth() * 0.5f : 500f;
-            pc.y = view != null ? view.getHeight() * 0.5f : 300f;
+            pc.x = virtualMouseX;
+            pc.y = virtualMouseY;
+            pc.pressure = 0f;
+            pc.size = 1f;
+            MotionEvent ev = MotionEvent.obtain(
+                now, now,
+                MotionEvent.ACTION_HOVER_MOVE,
+                1, new MotionEvent.PointerProperties[] { pp },
+                new MotionEvent.PointerCoords[] { pc },
+                0, 0, 1f, 1f, 0, 0,
+                InputDevice.SOURCE_MOUSE, 0
+            );
+            if (player23 != null) view.onGenericMotionEvent(ev);
+            else if (modern && player != null) player.onGenericMotionEvent(ev);
+            else inject(ev);
+            ev.recycle();
+        } catch (Throwable ignored) { }
+    }
+
+    void sendMouseButton(int button, boolean down) {
+        try {
+            initVirtualMouse();
+            long now = android.os.SystemClock.uptimeMillis();
+            MotionEvent.PointerProperties pp = new MotionEvent.PointerProperties();
+            pp.id = 0;
+            pp.toolType = MotionEvent.TOOL_TYPE_MOUSE;
+            MotionEvent.PointerCoords pc = new MotionEvent.PointerCoords();
+            pc.x = virtualMouseX >= 0f ? virtualMouseX : 500f;
+            pc.y = virtualMouseY >= 0f ? virtualMouseY : 300f;
             pc.pressure = down ? 1f : 0f;
             pc.size = 1f;
             MotionEvent ev = MotionEvent.obtain(
