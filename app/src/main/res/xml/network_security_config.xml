@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Steam's content CDN serves depot chunks over plain HTTP (chunks are AES-encrypted and
+     SHA-1 checked against the manifest). This must be a base-config, not a domain-config:
+     any domain-config makes Android require hostname-aware certificate checks, which the
+     Ktor TLS used by JavaSteam's websocket login connection doesn't do. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

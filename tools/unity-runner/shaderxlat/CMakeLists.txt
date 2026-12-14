@@ -1,0 +1,15 @@
+# shaderxlat: DXBC (Direct3D 11 bytecode) -> GLSL ES 3.0 for Unity's GLES3 player, using Unity's HLSLcc.
+# HLSLcc is not part of PortHub: clone https://github.com/Unity-Technologies/HLSLcc and pass -DHLSLCC_DIR=<clone>.
+cmake_minimum_required(VERSION 3.10)
+project(shaderxlat CXX C)
+set(CMAKE_CXX_STANDARD 11)
+if(NOT HLSLCC_DIR)
+  message(FATAL_ERROR "Set HLSLCC_DIR to a clone of https://github.com/Unity-Technologies/HLSLcc")
+endif()
+set(HLSLCC_LIBRARY_SHARED OFF CACHE BOOL "" FORCE)
+add_subdirectory(${HLSLCC_DIR} hlslcc)
+add_executable(shaderxlat main.cpp)
+target_link_libraries(shaderxlat hlslcc)
+if(MSVC)
+  target_compile_options(hlslcc PRIVATE /w)
+endif()

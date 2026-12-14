@@ -1,0 +1,4398 @@
+{
+  "version": 6,
+  "recipes": [
+    {
+      "id": "xash3d-half-life",
+      "catalogId": "xash3d-fwgs",
+      "name": "Half-Life via Xash3D FWGS",
+      "game": "Half-Life",
+      "steamAppIds": [
+        70
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "FWGS/xash3d-fwgs",
+        "tag": "continuous",
+        "assetPattern": "^xash3d-fwgs-android\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "xash",
+        "include": [
+          "valve/**"
+        ]
+      },
+      "notes": "Base game only. Expansions need their own folders."
+    },
+    {
+      "id": "celeste-android",
+      "verified": true,
+      "catalogId": "celeste-android",
+      "name": "Celeste (CelesteAndroid)",
+      "game": "Celeste",
+      "steamAppIds": [
+        504230
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "opengl",
+          "fna"
+        ]
+      },
+      "apk": {
+        "repo": "BelmanteGu/CelesteAndroid",
+        "tag": "latest",
+        "assetPattern": "^CelesteAndroid-.*\\.apk$",
+        "packageName": "org.celesteandroid.celeste"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Celeste",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "Celeste.exe",
+          "FNA.dll"
+        ]
+      },
+      "embed": {
+        "assetsDir": "game",
+        "exclude": [
+          "_CommonRedist/**"
+        ]
+      },
+      "notes": "Uses the FNA build (a Steam beta branch). PortHub builds CelesteAndroid with your game inside on this device; it imports the game the first time it opens. Afterwards, Free up space on this page removes the copy inside the app (about 1 GB). Replaces an existing CelesteAndroid install from its own release (back up its saves first). Saves stay in the app; Steam Cloud saves can be brought in with Import PC saves. arm64, Android 8+.",
+      "primary": true
+    },
+    {
+      "id": "shovel-knight-pc",
+      "name": "Shovel Knight (ShovelKnight-PC)",
+      "game": "Shovel Knight: Treasure Trove",
+      "aliases": [
+        "Shovel Knight"
+      ],
+      "steamAppIds": [
+        250760
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "BelmanteGu/ShovelKnight-PC",
+        "tag": "latest",
+        "assetPattern": "^ShovelKnight-PC-.*-android-arm64\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Shovel Knight",
+        "include": [
+          "ShovelKnight.exe",
+          "fmodex.dll",
+          "fmod_event.dll",
+          "data/**"
+        ],
+        "requiredFiles": [
+          "ShovelKnight.exe",
+          "fmodex.dll",
+          "fmod_event.dll",
+          "data/sound.fev"
+        ]
+      },
+      "experimental": true,
+      "notes": "The port only accepts the exact ShovelKnight.exe of GOG build 4.1a and rejects any other. The Steam copy is untested and may be rejected. In the app, tap IMPORTAR ARQUIVOS (import files) and pick Internal storage/PortHub/Shovel Knight. Saves are kept inside the app, so uninstalling it deletes them. arm64, Android 11+.",
+      "portSteps": [
+        "Open Shovel Knight with Launch below.",
+        "Tap IMPORTAR ARQUIVOS and pick Internal storage/PortHub/Shovel Knight.",
+        "When the copy finishes, tap JOGAR (play)."
+      ]
+    },
+    {
+      "id": "stardew-cinderbox",
+      "catalogId": "stardew-cinderbox",
+      "name": "Stardew Valley (Cinderbox)",
+      "game": "Stardew Valley",
+      "steamAppIds": [
+        413150
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Ekyso/Cinderbox",
+        "tag": "latest",
+        "assetPattern": "^Cinderbox-.*\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "StardewValley/desktop/GameFiles",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "Stardew Valley.dll"
+        ]
+      },
+      "notes": "Cinderbox finds the game by itself."
+    },
+    {
+      "id": "doukutsu-rs-cave-story",
+      "catalogId": "doukutsu-rs",
+      "name": "Cave Story+ (doukutsu-rs)",
+      "game": "Cave Story+",
+      "steamAppIds": [
+        200900
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "doukutsu-rs/doukutsu-rs",
+        "tag": "latest",
+        "assetPattern": "^doukutsu-rs_android_.*\\.apk$",
+        "packageName": "io.github.doukutsu_rs"
+      },
+      "data": {
+        "mode": "saf",
+        "include": [
+          "data/**"
+        ],
+        "safHint": "content://io.github.doukutsu_rs.documents/document/%2Fdata%2Fuser%2F0%2Fio.github.doukutsu_rs%2Ffiles"
+      },
+      "notes": "When the folder picker opens, tap 'Use this folder' and allow access. Adds the Cave Story+ content; the freeware version is built in. The 2026 remaster isn't supported yet.",
+      "portSteps": [
+        "When PortHub opens the folder picker on doukutsu-rs's game-data folder, tap 'Use this folder' and allow access.",
+        "Then open doukutsu-rs with Launch below."
+      ]
+    },
+    {
+      "id": "julius-caesar3",
+      "catalogId": "julius",
+      "name": "Caesar III (Julius)",
+      "game": "Caesar 3",
+      "steamAppIds": [
+        517790
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "bvschaik/julius",
+        "tag": "latest",
+        "assetPattern": "^julius-.*-android\\.apk$",
+        "packageName": "com.github.bvschaik.julius"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Caesar3",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "c3.eng"
+        ]
+      },
+      "notes": "When Julius asks for the folder with c3.eng, pick Internal storage/PortHub/Caesar3. Saves go there too.",
+      "portSteps": [
+        "Open Julius with Launch below.",
+        "When it asks for the folder with c3.eng, pick Internal storage/PortHub/Caesar3."
+      ]
+    },
+    {
+      "id": "openmw-morrowind",
+      "catalogId": "openmw-android-andiweli",
+      "name": "Morrowind (OpenMW Android)",
+      "game": "The Elder Scrolls III: Morrowind",
+      "steamAppIds": [
+        22320
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Andiweli/OpenMW-Android",
+        "assetPattern": "^OpenMW\\..*\\.apk$",
+        "packageName": "com.ast.openmw"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Morrowind",
+        "include": [
+          "Data Files/**",
+          "Morrowind.ini"
+        ],
+        "requiredFiles": [
+          "Morrowind.ini",
+          "Morrowind.esm",
+          "Morrowind.bsa"
+        ]
+      },
+      "notes": "In OpenMW, tap 'Automatic'. Includes Tribunal and Bloodmoon from the GOTY edition. arm64.",
+      "portSteps": [
+        "Open OpenMW with Launch below and allow file access when it asks.",
+        "Tap 'Automatic': it finds Internal storage/PortHub/Morrowind by itself. If it doesn't, choose the game folder and pick Internal storage/PortHub/Morrowind (the folder with Morrowind.ini, not Data Files)."
+      ]
+    },
+    {
+      "id": "serious-sam-tfe",
+      "catalogId": "serious-sam-android",
+      "name": "Serious Sam: The First Encounter (Serious-Sam-Android)",
+      "game": "Serious Sam: The First Encounter",
+      "steamAppIds": [
+        41050
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Skyrimus/Serious-Sam-Android",
+        "assetPattern": "-TFE-release\\.apk$",
+        "packageName": "com.skyrimus.serioussam.tfe"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "SeriousSamTFE",
+        "include": [
+          "*.gro",
+          "Levels/**"
+        ],
+        "requiredFiles": [
+          "1_00c.gro",
+          "1_04_patch.gro"
+        ]
+      },
+      "notes": "Allow storage access on first launch."
+    },
+    {
+      "id": "serious-sam-tse",
+      "catalogId": "serious-sam-android",
+      "name": "Serious Sam: The Second Encounter (Serious-Sam-Android)",
+      "game": "Serious Sam: The Second Encounter",
+      "steamAppIds": [
+        41060
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Skyrimus/Serious-Sam-Android",
+        "assetPattern": "-TSE-release\\.apk$",
+        "packageName": "com.skyrimus.serioussam.tse"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "SeriousSamTSE",
+        "include": [
+          "*.gro",
+          "Levels/**"
+        ],
+        "requiredFiles": [
+          "SE1_00.gro"
+        ]
+      },
+      "notes": "Allow storage access on first launch."
+    },
+    {
+      "id": "re3-gta3",
+      "catalogId": "re3-android-evolved",
+      "name": "Grand Theft Auto III (RE3 Android Evolved)",
+      "game": "Grand Theft Auto III",
+      "steamAppIds": [
+        12100
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "codepdbh/re3-android-port-evolved",
+        "assetPattern": "^RE3-Android-Evolved-.*\\.apk$",
+        "packageName": "com.re3.game"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "re3GTA",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "gta3.exe"
+        ]
+      },
+      "notes": "Allow All files access when asked. Use port v1.0.7 or later: v1.0.6 breaks saves.",
+      "experimental": true
+    },
+    {
+      "id": "unreal-gold",
+      "catalogId": "unreal-android",
+      "name": "Unreal (Unreal-Android)",
+      "game": "Unreal Gold",
+      "steamAppIds": [
+        13250
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Andiweli/Unreal-Android",
+        "assetPattern": "^Unreal-Android.*\\.apk$",
+        "packageName": "com.ast.unreal"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "Unreal",
+        "include": [
+          "System/**",
+          "Maps/**",
+          "Textures/**",
+          "Sounds/**",
+          "Music/**"
+        ]
+      },
+      "notes": "If asked, pick Internal storage/Unreal. The port targets v200 data and Steam has v226, so some content may not load.",
+      "experimental": true
+    },
+    {
+      "id": "ut99-goty",
+      "catalogId": "unreal-tournament-android",
+      "name": "Unreal Tournament (UT99-Android)",
+      "game": "Unreal Tournament",
+      "steamAppIds": [
+        13240
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Andiweli/UT99-Android",
+        "assetPattern": "^UT99\\..*\\.apk$",
+        "packageName": "com.ast.ut99"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/UnrealTournament",
+        "include": [
+          "System/**",
+          "Maps/**",
+          "Textures/**",
+          "Sounds/**",
+          "Music/**"
+        ]
+      },
+      "notes": "Tap 'Select UT99 folder' and pick Internal storage/PortHub/UnrealTournament. The port targets v400 and Steam has v436, so some content may not load.",
+      "experimental": true,
+      "portSteps": [
+        "Open UT99 with Launch below.",
+        "Tap 'Select UT99 folder'.",
+        "Pick Internal storage/PortHub/UnrealTournament."
+      ]
+    },
+    {
+      "id": "ftl-pocket-wormhole",
+      "catalogId": "ftl-pocket-wormhole",
+      "name": "FTL: Faster Than Light (Pocket Wormhole)",
+      "game": "FTL: Faster Than Light",
+      "steamAppIds": [
+        212680
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "PepePondo/pocket-wormhole",
+        "tag": "latest",
+        "assetPattern": "^pocket-wormhole-porthub\\.apk$",
+        "packageName": "com.pocketwormhole.android.porthub"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/FTL",
+        "include": [
+          "ftl.dat"
+        ],
+        "requiredFiles": [
+          "ftl.dat"
+        ]
+      },
+      "notes": "PortHub's build: no file picker and no second 280 MB copy. Allow All files access on first launch. Installs alongside the original app."
+    },
+    {
+      "id": "osbm-starbound",
+      "catalogId": "starbound-android",
+      "name": "Starbound (OpenStarbound Mobile)",
+      "game": "Starbound",
+      "steamAppIds": [
+        211820
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "RohanBhattacharyya/oSBM",
+        "assetPattern": "-android-(arm64-v8a|universal)\\.apk$",
+        "packageName": "com.devoflife.osbm.android"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Starbound",
+        "include": [
+          "assets/packed.pak"
+        ],
+        "requiredFiles": [
+          "packed.pak"
+        ]
+      },
+      "notes": "In the launcher, tap 'Pick packed.pak' and select Internal storage/PortHub/Starbound/assets/packed.pak.",
+      "portSteps": [
+        "Open OpenStarbound with Launch below.",
+        "Tap 'Pick packed.pak'.",
+        "Pick Internal storage/PortHub/Starbound/assets/packed.pak."
+      ]
+    },
+    {
+      "id": "dualsouls-hollow-knight",
+      "catalogId": "hollow-knight-android",
+      "name": "Hollow Knight (HK: DualSouls)",
+      "game": "Hollow Knight",
+      "steamAppIds": [
+        367520
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "igawa6/dualsouls",
+        "assetPattern": "-arm64\\.apk$",
+        "extraAssets": [
+          "\\.xdelta$"
+        ]
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/HollowKnight",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "hollow_knight_Data/globalgamemanagers"
+        ]
+      },
+      "notes": "In the app: Import Game, pick Internal storage/PortHub/HollowKnight and the .xdelta patch, then Build game data (about 1 GB free). Game version 1.5.12620 only. Don't uninstall the port to update: that deletes the built data and saves.",
+      "experimental": true,
+      "portSteps": [
+        "Open DualSouls with Launch below.",
+        "Choose Import Game and pick Internal storage/PortHub/HollowKnight.",
+        "Pick the .xdelta patch in the same folder.",
+        "Tap Build game data (needs about 1 GB free)."
+      ]
+    },
+    {
+      "id": "system-shock-ee",
+      "catalogId": "system-shock-android",
+      "name": "System Shock (System Shock Android)",
+      "game": "System Shock: Enhanced Edition",
+      "steamAppIds": [
+        410710
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "PepePondo/system-shock-android",
+        "tag": "latest",
+        "assetPattern": "^system-shock-porthub-arm64-v8a\\.apk$",
+        "packageName": "io.github.raposomiguel50.systemshock.porthub"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/SystemShock",
+        "include": [
+          "res/data/**",
+          "res/sound/**"
+        ]
+      },
+      "notes": "PortHub's build imports the game by itself. Allow All files access on first launch. Installs alongside the original app. Android 13+, arm64.",
+      "experimental": true
+    },
+    {
+      "id": "rimdroid",
+      "catalogId": "rimworld-android",
+      "name": "RimWorld (RimDroid)",
+      "game": "RimWorld",
+      "steamAppIds": [
+        294100
+      ],
+      "apk": {
+        "repo": "udarmolota/RimDroid",
+        "assetPattern": "^rimdroid-release-.*\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "notes": "RimDroid downloads RimWorld from Steam itself. It can pin version 1.7."
+    },
+    {
+      "id": "valdroid",
+      "catalogId": "valdroid",
+      "name": "Valheim (ValDroid)",
+      "game": "Valheim",
+      "steamAppIds": [
+        892970
+      ],
+      "apk": {
+        "repo": "udarmolota/ValDroid",
+        "assetPattern": "^valdroid-release-[0-9.]+\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "notes": "ValDroid downloads Valheim from Steam itself. Approve its sign-in in the Steam Mobile app."
+    },
+    {
+      "id": "zomdroid",
+      "catalogId": "project-zomboid-android",
+      "name": "Project Zomboid (Zomdroid)",
+      "game": "Project Zomboid",
+      "steamAppIds": [
+        108600
+      ],
+      "apk": {
+        "repo": "udarmolota/zomdroid",
+        "assetPattern": "^zomdroid-release-.*\\.apk$",
+        "packageName": "com.zomdroid"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "notes": "Zomdroid downloads Project Zomboid from Steam itself ('Download from Steam'). Builds 41 and 42. Android 11+, arm64."
+    },
+    {
+      "id": "sts2-launcher",
+      "catalogId": "slay-the-spire-2-android",
+      "name": "Slay the Spire 2 (StS2 Launcher)",
+      "game": "Slay the Spire 2",
+      "steamAppIds": [
+        2868840
+      ],
+      "apk": {
+        "repo": "Ekyso/StS2-Launcher",
+        "assetPattern": "^StS2Launcher-.*\\.apk$",
+        "packageName": "com.game.sts2launcher"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "notes": "The launcher downloads the game from Steam itself. Alpha. Saves and mods: Internal storage/StS2Launcher.",
+      "experimental": true
+    },
+    {
+      "id": "ghostship-sm64",
+      "catalogId": "ghostship-android",
+      "name": "Super Mario 64 (Ghostship)",
+      "game": "Super Mario 64",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Super%20Mario%2064%20%28USA%29.png",
+      "apk": {
+        "repo": "izzy2lost/Ghostship",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Super Mario 64"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "SM"
+        ],
+        "sha1": [
+          "9bef1128717f958171a4afac3ed78ee2bb4e86ce",
+          "8a20a5c83d6ceb0f0506cfc9fa20d8f438cafe51"
+        ]
+      },
+      "experimental": true,
+      "notes": "US or JP ROM. Pick it in Internal storage/PortHub/Super Mario 64 when Ghostship asks.",
+      "portSteps": [
+        "Open Ghostship with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Super Mario 64."
+      ]
+    },
+    {
+      "id": "soh-oot",
+      "catalogId": "ship-of-harkinian-android",
+      "name": "Ocarina of Time (Ship of Harkinian)",
+      "game": "The Legend of Zelda: Ocarina of Time",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Ocarina%20of%20Time%20%28USA%29.png",
+      "apk": {
+        "repo": "linkzenic/Shipwright-Ports",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Ocarina of Time"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "ZL"
+        ],
+        "sha1": [
+          "328a1f1beba30ce5e178f031662019eb32c5f3b5",
+          "cfbb98d392e4a9d39da8285d10cbef3974c2f012",
+          "0227d7c0074f2d0ac935631990da8ec5914597b4",
+          "f46239439f59a2a594ef83cf68ef65043b1bffe2",
+          "cee6bc3c2a634b41728f2af8da54d9bf8cc14099",
+          "079b855b943d6ad8bd1eb026c0ed169ecbdac7da",
+          "50bebedad9e0f10746a52b07239e47fa6c284d03",
+          "cfecfdc58d650e71a200c81f033de4e6d617a9f6",
+          "ad69c91157f6705e8ab06c79fe08aad47bb57ba7",
+          "d3ecb253776cd847a5aa63d859d8c89a2f37b364",
+          "41b3bdc48d98c48529219919015a1af22f5057c2",
+          "c892bbda3993e66bd0d56a10ecd30b1ee612210f",
+          "dbfc81f655187dc6fefd93fa6798face770d579d",
+          "fa5f5942b27480d60243c2d52c0e93e26b9e6b86",
+          "b82710ba2bd3b4c6ee8aa1a7e9acf787dfc72e9b",
+          "8b5d13aac69bfbf989861cfdc50b1d840945fc1d",
+          "0769c84615422d60f16925cd859593cdfa597f84",
+          "2ce2d1a9f0534c9cd9fa04ea5317b80da21e5e73",
+          "dd14e143c4275861fe93ea79d0c02e36ae8c6c2f"
+        ]
+      },
+      "experimental": true,
+      "notes": "Choose a user-data folder, then pick your ROM in Internal storage/PortHub/Ocarina of Time. Several N64 and GameCube versions work.",
+      "portSteps": [
+        "Open Ship of Harkinian with Launch below.",
+        "Choose a folder for SoH's user data.",
+        "When it asks to extract game data, pick your ROM in Internal storage/PortHub/Ocarina of Time."
+      ]
+    },
+    {
+      "id": "2s2h-mm",
+      "catalogId": "2-ship-2-harkinian-outdated",
+      "name": "Majora's Mask (2 Ship 2 Harkinian)",
+      "game": "The Legend of Zelda: Majora's Mask",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Majora%27s%20Mask%20%28USA%29.png",
+      "apk": {
+        "repo": "Waterdish/2ship2harkinian-Android",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Majoras Mask"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "ZS"
+        ],
+        "sha1": [
+          "d6133ace5afaa0882cf214cf88daba39e266c078",
+          "9743aa026e9269b339eb0e3044cd5830a440c1fd"
+        ],
+        "fileName": "mm.z64"
+      },
+      "experimental": true,
+      "notes": "US ROM. Open the app, allow file access, reopen it, say Yes twice (O2R, then ROM search), and pick Internal storage/PortHub/Majoras Mask/mm.z64.",
+      "portSteps": [
+        "Open 2 Ship 2 Harkinian with Launch below and allow file access.",
+        "Close and reopen it.",
+        "Answer Yes to generating an O2R, then Yes to looking for a ROM.",
+        "Pick Internal storage/PortHub/Majoras Mask/mm.z64."
+      ]
+    },
+    {
+      "id": "zelda64recomp-mm",
+      "catalogId": "zelda64-recomp-android",
+      "name": "Majora's Mask (Zelda64 Recompiled)",
+      "game": "The Legend of Zelda: Majora's Mask",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Legend%20of%20Zelda%2C%20The%20-%20Majora%27s%20Mask%20%28USA%29.png",
+      "apk": {
+        "repo": "linkzenic/Zelda64Recomp-Android",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Majoras Mask"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "ZS"
+        ],
+        "sha1": [
+          "d6133ace5afaa0882cf214cf88daba39e266c078"
+        ]
+      },
+      "experimental": true,
+      "notes": "US ROM. Pick it in Internal storage/PortHub/Majoras Mask when asked.",
+      "portSteps": [
+        "Open Zelda64 Recompiled with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Majoras Mask."
+      ]
+    },
+    {
+      "id": "spaghettikart-mk64",
+      "catalogId": "spaghettikart-android",
+      "name": "Mario Kart 64 (SpaghettiKart)",
+      "game": "Mario Kart 64",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Kart%2064%20%28USA%29.png",
+      "apk": {
+        "repo": "izzy2lost/SpaghettiKart",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Mario Kart 64"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "KT"
+        ],
+        "sha1": [
+          "579c48e211ae952530ffc8738709f078d5dd215e"
+        ]
+      },
+      "experimental": true,
+      "notes": "US ROM only. Pick it in Internal storage/PortHub/Mario Kart 64 when asked.",
+      "portSteps": [
+        "Open SpaghettiKart with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Mario Kart 64."
+      ]
+    },
+    {
+      "id": "starship-sf64",
+      "catalogId": "starship-android",
+      "name": "Star Fox 64 (Starship)",
+      "game": "Star Fox 64",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Star%20Fox%2064%20%28USA%29.png",
+      "apk": {
+        "repo": "izzy2lost/Starship",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Star Fox 64"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "FX"
+        ],
+        "sha1": [
+          "d8b1088520f7c5f81433292a9258c1184afa1457",
+          "09f0d105f476b00efa5303a3ebc42e60a7753b7a"
+        ]
+      },
+      "experimental": true,
+      "notes": "US 1.0 or 1.1 ROM. Pick it in Internal storage/PortHub/Star Fox 64 when asked.",
+      "portSteps": [
+        "Open Starship with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Star Fox 64."
+      ]
+    },
+    {
+      "id": "paperboat-pm",
+      "catalogId": "paperboat-android",
+      "name": "Paper Mario (Paperboat)",
+      "game": "Paper Mario",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Paper%20Mario%20%28USA%29.png",
+      "apk": {
+        "repo": "chris43123/PaperBoat",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Paper Mario"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "MQ"
+        ],
+        "sha1": [
+          "3837f44cda784b466c9a2d99df70d77c322b97a0"
+        ]
+      },
+      "experimental": true,
+      "notes": "US ROM. Pick it in Internal storage/PortHub/Paper Mario when asked.",
+      "portSteps": [
+        "Open Paperboat with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Paper Mario."
+      ]
+    },
+    {
+      "id": "banjorecomp-bk",
+      "catalogId": "banjorecomp-android",
+      "name": "Banjo-Kazooie (Banjo Recompiled)",
+      "game": "Banjo-Kazooie",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Banjo-Kazooie%20%28USA%29.png",
+      "apk": {
+        "repo": "AurelioB/BanjoRecomp-Android",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Banjo-Kazooie"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "BK"
+        ],
+        "sha1": []
+      },
+      "experimental": true,
+      "notes": "Pick your ROM in Internal storage/PortHub/Banjo-Kazooie when asked.",
+      "portSteps": [
+        "Open the port with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Banjo-Kazooie."
+      ]
+    },
+    {
+      "id": "perfectdark-pd",
+      "catalogId": "perfect-dark-android",
+      "name": "Perfect Dark",
+      "game": "Perfect Dark",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Perfect%20Dark%20%28USA%29.png",
+      "apk": {
+        "repo": "izzy2lost/perfect_dark",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Perfect Dark"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "PD"
+        ],
+        "sha1": [],
+        "fileName": "pd.ntsc-final.z64"
+      },
+      "experimental": true,
+      "notes": "US final ROM. Pick it in Internal storage/PortHub/Perfect Dark when asked.",
+      "portSteps": [
+        "Open Perfect Dark with Launch below.",
+        "When it asks, pick Internal storage/PortHub/Perfect Dark/pd.ntsc-final.z64."
+      ]
+    },
+    {
+      "id": "conker-recomp",
+      "catalogId": "cbfd-recompiled-android-evolved",
+      "name": "Conker's Bad Fur Day (Recompiled)",
+      "game": "Conker's Bad Fur Day",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Conker%27s%20Bad%20Fur%20Day%20%28USA%29.png",
+      "apk": {
+        "repo": "codepdbh/CBFD-Recompiled-Android-Evolved",
+        "tag": "latest",
+        "assetPattern": "arm64-v8a\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Conkers Bad Fur Day"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "FU"
+        ],
+        "sha1": []
+      },
+      "experimental": true,
+      "notes": "Pick your ROM in Internal storage/PortHub/Conkers Bad Fur Day when asked.",
+      "portSteps": [
+        "Open the port with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Conkers Bad Fur Day."
+      ]
+    },
+    {
+      "id": "dk64-recomp",
+      "catalogId": "dk64-recomp-android",
+      "name": "Donkey Kong 64 (Recompiled)",
+      "game": "Donkey Kong 64",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Donkey%20Kong%2064%20%28USA%29.png",
+      "apk": {
+        "repo": "deivid22srk/dk64-recomp-android",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Donkey Kong 64"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "DO"
+        ],
+        "sha1": []
+      },
+      "experimental": true,
+      "notes": "Pick your ROM in Internal storage/PortHub/Donkey Kong 64 when asked.",
+      "portSteps": [
+        "Open the port with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Donkey Kong 64."
+      ]
+    },
+    {
+      "id": "goemon64-recomp",
+      "catalogId": "goemon-64-recompiled-android",
+      "name": "Mystical Ninja Starring Goemon (Recompiled)",
+      "game": "Mystical Ninja Starring Goemon",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mystical%20Ninja%20Starring%20Goemon%20%28USA%29.png",
+      "apk": {
+        "repo": "ogdanimal/Goemon64Recomp-Android",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Mystical Ninja Starring Goemon"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "GM"
+        ],
+        "sha1": []
+      },
+      "experimental": true,
+      "notes": "Pick your ROM in Internal storage/PortHub/Mystical Ninja Starring Goemon when asked.",
+      "portSteps": [
+        "Open the port with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Mystical Ninja Starring Goemon."
+      ]
+    },
+    {
+      "id": "lasrecomp",
+      "catalogId": "links-awakening-android-plus",
+      "name": "Link's Awakening (LASRecomp)",
+      "game": "The Legend of Zelda: Link's Awakening",
+      "cover": "https://img-eshop.cdn.nintendo.net/i/df825d5fc6747b66b051f5d3ba6a412fe625ea7878b6a10c93bb8312195682b1.jpg",
+      "apk": {
+        "repo": "Nycolazs/LASRecomp-Android-Plus",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "source"
+      },
+      "backup": {
+        "system": "switch",
+        "titleIds": [
+          "01006BB00C6F0000"
+        ]
+      },
+      "experimental": true,
+      "notes": "Needs extracted exefs/romfs (v1.0.0, 1.0.1 or 1.1.0), or a v1.0.0 .xci/.nsp plus your prod.keys (not .nsz/.xcz). Pick it in the app's setup."
+    },
+    {
+      "id": "mhgu-recomp",
+      "catalogId": "monster-hunter-generations-ultimate-recomp",
+      "name": "Monster Hunter Generations Ultimate (MHGURecomp)",
+      "game": "Monster Hunter Generations Ultimate",
+      "cover": "https://img-eshop.cdn.nintendo.net/i/f4d5e5f0a8adb2a663d2763f2244e6ce5c5978034b992a15c16262391725f064.jpg",
+      "apk": {
+        "repo": "morerokk/MHGURecomp",
+        "tag": "latest",
+        "assetPattern": "^Android-.*\\.apk$"
+      },
+      "data": {
+        "mode": "source"
+      },
+      "backup": {
+        "system": "switch",
+        "titleIds": [
+          "0100770008DD8000"
+        ]
+      },
+      "experimental": true,
+      "notes": "Needs a folder with exefs and romfs at v1.4.0 (update files over the base game), not an .nsp/.xci. Pick it when asked."
+    },
+    {
+      "id": "primerecomp",
+      "catalogId": "primerecomp",
+      "name": "Metroid Prime Remastered (PrimeRecomp)",
+      "game": "Metroid Prime Remastered",
+      "cover": "https://img-eshop.cdn.nintendo.net/i/32b85837beea0eee31220a59e247219662de4011f7a8c18fce61cf99a4933eb7.jpg",
+      "apk": {
+        "repo": "gminustwo/primerecomp",
+        "tag": "latest",
+        "assetPattern": "android\\.apk$"
+      },
+      "data": {
+        "mode": "source"
+      },
+      "backup": {
+        "system": "switch",
+        "titleIds": [
+          "010012101468C000"
+        ]
+      },
+      "experimental": true,
+      "notes": "Needs a folder with exefs and romfs at v1.0.0, no updates (not an .nsp/.xci). Pick it when asked."
+    },
+    {
+      "id": "acnhrecomp",
+      "catalogId": "nycolazs-acnhrecomp",
+      "name": "Animal Crossing: New Horizons (ACNHRecomp)",
+      "game": "Animal Crossing: New Horizons",
+      "cover": "https://img-eshop.cdn.nintendo.net/i/9989957eae3a6b545194c42fec2071675c34aadacd65e6b33fdfe7b3b6a86c3a.jpg",
+      "apk": {
+        "repo": "Nycolazs/ACNHRecomp",
+        "tag": "latest",
+        "assetPattern": "android\\.apk$"
+      },
+      "data": {
+        "mode": "source"
+      },
+      "backup": {
+        "system": "switch",
+        "titleIds": [
+          "01006F8002326000"
+        ]
+      },
+      "experimental": true,
+      "notes": "Alpha. Needs a folder with exefs and romfs at v3.0.3 (in Ryujinx: right-click > Extract Data), not an .nsp/.xci. Pick it when asked."
+    },
+    {
+      "id": "opende-deus-ex",
+      "name": "Deus Ex (OpenDE)",
+      "game": "Deus Ex",
+      "aliases": [
+        "Deus Ex: Game of the Year Edition",
+        "Deus Ex GOTY"
+      ],
+      "steamAppIds": [
+        6910
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "JMAccorsi/OpenDE-Android",
+        "tag": "newest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "Deus Ex",
+        "include": [
+          "System/**",
+          "Maps/**",
+          "Textures/**",
+          "Sounds/**",
+          "Music/**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Game of the Year Edition. Allow storage access when asked."
+    },
+    {
+      "id": "dmc3-recomp",
+      "name": "Devil May Cry 3 SE (Recompiled)",
+      "game": "Devil May Cry 3 Special Edition",
+      "aliases": [
+        "Devil May Cry 3"
+      ],
+      "steamAppIds": [
+        6550
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "sindufha/Devil-may-cry-3-recomp",
+        "tag": "newest",
+        "assetPattern": "^DMC3-.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Devil May Cry 3",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "dmc3se.exe"
+        ]
+      },
+      "experimental": true,
+      "notes": "In the launcher, choose dmc3se.exe, then Internal storage/PortHub/Devil May Cry 3. Only the supported exe version works.",
+      "portSteps": [
+        "Open the DMC3 launcher with Launch below.",
+        "Choose dmc3se.exe in Internal storage/PortHub/Devil May Cry 3.",
+        "Then choose the game folder, Internal storage/PortHub/Devil May Cry 3."
+      ]
+    },
+    {
+      "id": "fallout1-ce",
+      "name": "Fallout (Fallout Community Edition)",
+      "game": "Fallout",
+      "aliases": [
+        "Fallout: A Post Nuclear Role Playing Game"
+      ],
+      "steamAppIds": [
+        38400
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "PepePondo/fallout1-ce",
+        "tag": "latest",
+        "assetPattern": "^fallout-ce-porthub\\.apk$",
+        "packageName": "com.alexbatalov.falloutce.porthub"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Fallout",
+        "include": [
+          "master.dat",
+          "critter.dat",
+          "data/**"
+        ],
+        "requiredFiles": [
+          "master.dat",
+          "critter.dat"
+        ]
+      },
+      "notes": "PortHub's build runs the game in place. Allow All files access on first launch. Saves stay in Internal storage/PortHub/Fallout. Installs alongside the original app."
+    },
+    {
+      "id": "fallout2-ce",
+      "name": "Fallout 2 (Fallout 2 Community Edition)",
+      "game": "Fallout 2",
+      "aliases": [
+        "Fallout 2: A Post Nuclear Role Playing Game"
+      ],
+      "steamAppIds": [
+        38410
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "PepePondo/fallout2-ce",
+        "tag": "latest",
+        "assetPattern": "^fallout2-ce-porthub\\.apk$",
+        "packageName": "com.alexbatalov.fallout2ce.porthub"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Fallout 2",
+        "include": [
+          "master.dat",
+          "critter.dat",
+          "patch000.dat",
+          "data/**",
+          "sound/**"
+        ],
+        "requiredFiles": [
+          "master.dat",
+          "critter.dat",
+          "patch000.dat"
+        ]
+      },
+      "notes": "PortHub's build runs the game in place. Allow All files access on first launch. Saves stay in Internal storage/PortHub/Fallout 2. Installs alongside the original app."
+    },
+    {
+      "id": "openrct2",
+      "name": "RollerCoaster Tycoon 2 (OpenRCT2)",
+      "game": "RollerCoaster Tycoon 2",
+      "aliases": [
+        "RollerCoaster Tycoon 2: Triple Thrill Pack"
+      ],
+      "steamAppIds": [
+        285330
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "OpenRCT2/OpenRCT2",
+        "tag": "latest",
+        "assetPattern": "-android\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "rct2",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Triple Thrill Pack from Steam or GOG. Allow storage access when asked."
+    },
+    {
+      "id": "vcmi-homm3",
+      "name": "Heroes of Might and Magic III (VCMI)",
+      "game": "Heroes of Might and Magic 3: Complete",
+      "aliases": [
+        "Heroes of Might and Magic 3: Complete Edition",
+        "Heroes of Might and Magic III: Complete",
+        "Heroes of Might and Magic III"
+      ],
+      "apk": {
+        "repo": "vcmi/vcmi",
+        "tag": "latest",
+        "assetPattern": "^VCMI-Android-.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Heroes III",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Needs the Complete edition (GOG), not the Steam HD Edition. In VCMI, import existing data from Internal storage/PortHub/Heroes III.",
+      "portSteps": [
+        "Open VCMI with Launch below.",
+        "Choose to import existing game data.",
+        "Pick Internal storage/PortHub/Heroes III."
+      ]
+    },
+    {
+      "id": "open-amalur",
+      "name": "Kingdoms of Amalur: Re-Reckoning (Open Amalur)",
+      "game": "Kingdoms of Amalur: Re-Reckoning",
+      "steamAppIds": [
+        1041720
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Mokomis/open-amalur-android",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Kingdoms of Amalur",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "koa.exe"
+        ]
+      },
+      "experimental": true,
+      "notes": "Choose 'Set up and play from internal storage' and select Internal storage/PortHub/Kingdoms of Amalur. Needs about 1.5 GB more free space.",
+      "portSteps": [
+        "Open Open Amalur with Launch below.",
+        "Choose 'Set up and play from internal storage'.",
+        "Select Internal storage/PortHub/Kingdoms of Amalur and allow All files access when asked."
+      ]
+    },
+    {
+      "id": "openomsi",
+      "name": "OMSI 2 (openOMSI)",
+      "game": "OMSI 2",
+      "steamAppIds": [
+        252530
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "openOMSI-org/openOMSI",
+        "tag": "newest",
+        "assetPattern": "-android-arm64\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "openOMSI/OMSI 2",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "Omsi.exe"
+        ]
+      },
+      "experimental": true,
+      "notes": "Allow storage access when asked."
+    },
+    {
+      "id": "openxray-stalker",
+      "name": "S.T.A.L.K.E.R. (OpenXRay Android)",
+      "game": "S.T.A.L.K.E.R.: Shadow of Chernobyl",
+      "aliases": [
+        "S.T.A.L.K.E.R.: Clear Sky",
+        "S.T.A.L.K.E.R.: Call of Pripyat"
+      ],
+      "steamAppIds": [
+        4500,
+        20510,
+        41700
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "rolipayr15/OpenXray16-Android-Port",
+        "tag": "newest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/STALKER",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Preview: the story isn't fully playable yet. Pick Internal storage/PortHub/STALKER in the launcher. Shadow of Chernobyl works best; Clear Sky and Call of Pripyat are experimental.",
+      "portSteps": [
+        "Open OpenXRay with Launch below.",
+        "Pick Internal storage/PortHub/STALKER; it finds the archives by itself."
+      ]
+    },
+    {
+      "id": "syxdroid",
+      "name": "Songs of Syx (SyxDroid)",
+      "game": "Songs of Syx",
+      "steamAppIds": [
+        1162750
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "udarmolota/syxdroid",
+        "tag": "latest",
+        "assetPattern": "^syxdroid-release-.*\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "notes": "SyxDroid downloads Songs of Syx from Steam itself."
+    },
+    {
+      "id": "spore-re",
+      "name": "Spore (spore-re)",
+      "game": "Spore",
+      "aliases": [
+        "Spore Collection"
+      ],
+      "steamAppIds": [
+        17390
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "VinTeRuS/spore-re",
+        "tag": "latest",
+        "assetPattern": "^spore\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "Spore",
+        "include": [
+          "Data/**",
+          "DataEP1/**",
+          "SporebinEP1/**",
+          "bp1content/**"
+        ],
+        "requiredFiles": [
+          "SporebinEP1/SporeApp.exe"
+        ]
+      },
+      "experimental": true,
+      "notes": "Needs Galactic Adventures."
+    },
+    {
+      "id": "ff7recomp",
+      "name": "Final Fantasy VII (FF7Recomp)",
+      "game": "Final Fantasy VII",
+      "steamAppIds": [
+        39140
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "bhuiyah/ff7-recomp-android",
+        "tag": "latest",
+        "assetPattern": "^FF7Recomp-.*\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "notes": "FF7Recomp downloads the game from Steam itself (Game files > Download from Steam)."
+    },
+    {
+      "id": "proto-re",
+      "name": "Prototype (proto-re)",
+      "game": "Prototype",
+      "steamAppIds": [
+        10150
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "VinTeRuS/proto-re",
+        "tag": "latest",
+        "assetPattern": "^prototype\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "Prototype",
+        "include": [
+          "prototypeenginef.dll",
+          "proto_uv.dat",
+          "*.rcf",
+          "*.p3d",
+          "art/**",
+          "audio/**",
+          "scripts/**"
+        ],
+        "requiredFiles": [
+          "proto_uv.dat",
+          "prototypeenginef.dll"
+        ]
+      },
+      "experimental": true,
+      "notes": "On the setup screen, tap 'Allow file access'."
+    },
+    {
+      "id": "skyrim-androidborn",
+      "name": "Skyrim (Androidborn)",
+      "game": "The Elder Scrolls V: Skyrim",
+      "steamAppIds": [
+        72850
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "igortiburcio/skyrim_androidborn",
+        "tag": "latest",
+        "assetPattern": "^Skyrim-Androidborn-.*\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "experimental": true,
+      "notes": "Androidborn downloads Skyrim (2011) and DLC from Steam itself. Needs a supported GPU driver; the launcher helps pick one."
+    },
+    {
+      "id": "ra2-engine",
+      "name": "Red Alert 2 (RA2 Engine)",
+      "game": "Command & Conquer Red Alert 2",
+      "aliases": [
+        "Command & Conquer: Red Alert 2 and Yuri's Revenge",
+        "Command & Conquer Red Alert 2 and Yuri's Revenge"
+      ],
+      "steamAppIds": [
+        2229850
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "PepePondo/ra2-engine",
+        "tag": "latest",
+        "assetPattern": "^ra2-engine-porthub\\.apk$",
+        "packageName": "org.ra2.engine.porthub"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Red Alert 2",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "ra2.mix"
+        ]
+      },
+      "experimental": true,
+      "notes": "PortHub's build imports the game by itself. Allow All files access on first launch. Installs alongside the original app."
+    },
+    {
+      "id": "openblood2",
+      "name": "Blood II: The Chosen (OpenBlood2)",
+      "game": "Blood II: The Chosen",
+      "aliases": [
+        "Blood II: The Chosen + Expansion",
+        "Blood 2: The Chosen"
+      ],
+      "steamAppIds": [
+        299050
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "demonixis/OpenBlood2",
+        "tag": "latest",
+        "assetPattern": "-android-arm64\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "openblood2/Blood II",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Allow storage access when asked."
+    },
+    {
+      "id": "torchlight-rekindled",
+      "verified": true,
+      "name": "Torchlight (Torchlight Rekindled)",
+      "game": "Torchlight",
+      "steamAppIds": [
+        41500
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "PepePondo/torchlight-rekindled",
+        "tag": "latest",
+        "assetPattern": "^torchlight-porthub\\.apk$",
+        "packageName": "io.github.greenswampdweller.rekindled.porthub"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Torchlight",
+        "include": [
+          "*.zip",
+          "music/**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "PortHub's build finds the game by itself. Allow All files access on first launch. Installs alongside the original app. Android 12+, arm64."
+    },
+    {
+      "id": "idtech4a-doom3",
+      "name": "DOOM 3 (idTech4A++)",
+      "game": "DOOM 3",
+      "steamAppIds": [
+        9050
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "glKarin/com.n0n3m4.diii4a",
+        "tag": "latest",
+        "assetPattern": "_arm64\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "diii4a",
+        "include": [
+          "base/**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Allow storage access when asked."
+    },
+    {
+      "id": "idtech4a-quake4",
+      "name": "Quake 4 (idTech4A++)",
+      "game": "Quake 4",
+      "steamAppIds": [
+        2210
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "glKarin/com.n0n3m4.diii4a",
+        "tag": "latest",
+        "assetPattern": "_arm64\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "diii4a",
+        "include": [
+          "q4base/**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Choose Quake IV in idTech4A++. Allow storage access when asked."
+    },
+    {
+      "id": "re1996-android",
+      "name": "Resident Evil (1996) Android",
+      "game": "Resident Evil",
+      "apk": {
+        "repo": "RE4LeonMeow/ResidentEvil1996Android",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Resident Evil",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Needs the US GOG release. Tap 'Select game folder' and pick Internal storage/PortHub/Resident Evil.",
+      "portSteps": [
+        "Open the Resident Evil Launcher with Launch below.",
+        "Tap 'Select game folder'.",
+        "Pick Internal storage/PortHub/Resident Evil."
+      ]
+    },
+    {
+      "id": "opensgolf",
+      "name": "Sid Meier's SimGolf (OpenSGolf)",
+      "game": "Sid Meier's SimGolf",
+      "aliases": [
+        "SimGolf"
+      ],
+      "apk": {
+        "repo": "PepePondo/opensgolf",
+        "tag": "latest",
+        "assetPattern": "^opensgolf-porthub\\.apk$",
+        "packageName": "org.opensgolf.game.porthub"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/SimGolf",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "PortHub's build imports the game on first start. Allow All files access when asked. Installs alongside the original app. arm64."
+    },
+    {
+      "id": "tooie-recomp",
+      "name": "Banjo-Tooie (Tooie Recompiled)",
+      "game": "Banjo-Tooie",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Banjo-Tooie%20%28USA%29.png",
+      "apk": {
+        "repo": "Frostie77/Tooie-Recompiled",
+        "tag": "latest",
+        "assetPattern": "-Android-arm64\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Banjo-Tooie"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "B7"
+        ],
+        "sha1": []
+      },
+      "experimental": true,
+      "notes": "US ROM. Pick it in Internal storage/PortHub/Banjo-Tooie.",
+      "portSteps": [
+        "Open Tooie Recompiled with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Banjo-Tooie."
+      ]
+    },
+    {
+      "id": "project-midas-ge",
+      "name": "GoldenEye 007 (Project Midas)",
+      "game": "GoldenEye 007",
+      "cover": "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/GoldenEye%20007%20%28USA%29.png",
+      "apk": {
+        "repo": "sergiomanzur/Project-Midas",
+        "tag": "latest",
+        "assetPattern": "android.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/GoldenEye 007"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "GE"
+        ],
+        "sha1": [
+          "abe01e4aeb033b6c0836819f549c791b26cfde83"
+        ],
+        "fileName": "baserom.u.z64"
+      },
+      "experimental": true,
+      "notes": "Work in progress. US ROM. Pick it in Internal storage/PortHub/GoldenEye 007 when asked.",
+      "portSteps": [
+        "Open Project Midas with Launch below.",
+        "When it asks for its data, pick Internal storage/PortHub/GoldenEye 007/baserom.u.z64."
+      ]
+    },
+    {
+      "id": "alabaster-dawn",
+      "catalogId": "alabaster-dawn-android",
+      "name": "Alabaster Dawn (RadicalFishPorts)",
+      "game": "Alabaster Dawn",
+      "steamAppIds": [
+        3110760
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "PepePondo/alabaster-android",
+        "tag": "latest",
+        "assetPattern": "^radicalfish-ports-porthub\\.apk$",
+        "packageName": "io.github.moronigranja.alabasterdawn.porthub"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Alabaster Dawn",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "PortHub's build plays it with no folder picking. Allow All files access on first launch. Saves stay in the app unless you pick a folder. Installs alongside the original app."
+    },
+    {
+      "id": "barony-android",
+      "catalogId": "barony-android",
+      "name": "Barony (Android port)",
+      "game": "Barony",
+      "steamAppIds": [
+        371970
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "DifferentNet/barony-android-port",
+        "tag": "newest",
+        "assetPattern": "-arm64-v8a\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "experimental": true,
+      "notes": "Make the game archive on a Windows PC with the port's Data Archive Builder (Barony 5.0.2), copy it over, and choose Import archive."
+    },
+    {
+      "id": "bioshock-classic-gog",
+      "catalogId": "x-phys-winner-pc-decomp-bs1-bioshock",
+      "name": "BioShock Classic (pc_decomp_bs1)",
+      "game": "BioShock Remastered",
+      "aliases": [
+        "BioShock"
+      ],
+      "apk": {
+        "repo": "phys-winner/pc_decomp_bs1",
+        "tag": "latest",
+        "assetPattern": "^bioshock-v-.*\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "BioShock/game",
+        "include": [
+          "Builds/**",
+          "Content/**"
+        ],
+        "requiredFiles": [
+          "Builds/Release/Bioshock.exe"
+        ]
+      },
+      "experimental": true,
+      "notes": "GOG BioShock Classic (patch 1.1) only. Select Internal storage/BioShock/game under Game data."
+    },
+    {
+      "id": "bioshock-classic-steam",
+      "catalogId": "x-phys-winner-pc-decomp-bs1-bioshock",
+      "name": "BioShock Classic (pc_decomp_bs1)",
+      "steamAppIds": [
+        7670,
+        409710
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "phys-winner/pc_decomp_bs1",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "This port only works with the GOG build of BioShock Classic, not the Steam release.",
+      "notes": ""
+    },
+    {
+      "id": "broforce-android",
+      "catalogId": "broforce-android",
+      "name": "Broforce (BroforceAndroid)",
+      "steamAppIds": [
+        274190
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "BelmanteGu/BroforceAndroid",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "You build this port's APK yourself on a Windows PC from your own copy, so PortHub can't install it. Its page has the steps.",
+      "notes": ""
+    },
+    {
+      "id": "buckshot-roulette-mobile",
+      "catalogId": "buckshot-roulette-mobile",
+      "name": "Buckshot Roulette Mobile",
+      "game": "Buckshot Roulette",
+      "steamAppIds": [
+        2835570
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "officialmelon/Buckshot-Roulette-Mobile",
+        "tag": "latest",
+        "assetPattern": "^Buckshot-Android-.*\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "experimental": true,
+      "notes": "Installs the port only. Check its page for where the game files go."
+    },
+    {
+      "id": "callofrecomp",
+      "catalogId": "call-of-duty-1-5-android",
+      "name": "Call of Duty (CallofRecomp)",
+      "game": "Call of Duty",
+      "steamAppIds": [
+        2620
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Dr3amyBerry/callofrecomp",
+        "tag": "latest",
+        "assetPattern": "^callofrecomp-arm64\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "experimental": true,
+      "notes": "Make a .codpack from Call of Duty 1.5 on a computer (dr3amyberry.github.io/callofrecomp), copy it over, and choose Import .codpack."
+    },
+    {
+      "id": "cs16-client",
+      "catalogId": "cs16-client",
+      "name": "Counter-Strike (CS16Client)",
+      "game": "Counter-Strike",
+      "steamAppIds": [
+        10
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "FWGS/cs16-client",
+        "tag": "continuous",
+        "assetPattern": "^CS16Client-Android\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "xash",
+        "include": [
+          "valve/**",
+          "cstrike/**"
+        ],
+        "requiredFiles": [
+          "cstrike/liblist.gam"
+        ]
+      },
+      "notes": "Also needs Xash3D FWGS (set up Half-Life, or github.com/FWGS/xash3d-fwgs)."
+    },
+    {
+      "id": "tf15-client",
+      "catalogId": "tf15-client",
+      "name": "Team Fortress Classic (TF15-Client)",
+      "game": "Team Fortress Classic",
+      "steamAppIds": [
+        20
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Velaron/tf15-client",
+        "tag": "continuous",
+        "assetPattern": "^TF15Client-Android\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "xash",
+        "include": [
+          "valve/**",
+          "tfc/**"
+        ],
+        "requiredFiles": [
+          "tfc/liblist.gam"
+        ]
+      },
+      "notes": "Also needs Xash3D FWGS (set up Half-Life, or github.com/FWGS/xash3d-fwgs)."
+    },
+    {
+      "id": "classic-core-doom",
+      "catalogId": "doom-classic-core-engines",
+      "name": "DOOM (Classic Core)",
+      "game": "DOOM + DOOM II",
+      "aliases": [
+        "The Ultimate DOOM",
+        "DOOM II"
+      ],
+      "steamAppIds": [
+        2280
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "sandstranger/com.mobilerpgpack.phone",
+        "tag": "latest",
+        "assetPattern": "^Classic_Core_google_release_arm64-v8a_.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/DOOM",
+        "include": [
+          "**/*.wad",
+          "**/*.WAD"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Pick the WADs in Internal storage/PortHub/DOOM. Archived; this is the last release.",
+      "portSteps": [
+        "Open Classic Core with Launch below.",
+        "Pick the WAD files in Internal storage/PortHub/DOOM."
+      ]
+    },
+    {
+      "id": "classic-core-doom3-bfg",
+      "catalogId": "doom-3-bfg-edition-classic-core-engines",
+      "name": "DOOM 3: BFG Edition (Classic Core)",
+      "game": "DOOM 3: BFG Edition",
+      "steamAppIds": [
+        208200
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "sandstranger/com.mobilerpgpack.phone",
+        "tag": "latest",
+        "assetPattern": "^Classic_Core_google_release_arm64-v8a_.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/DOOM 3 BFG",
+        "include": [
+          "base/**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Pick Internal storage/PortHub/DOOM 3 BFG in the launcher. Needs OpenGL ES 3.0; best on Adreno.",
+      "portSteps": [
+        "Open Classic Core with Launch below.",
+        "Pick the base folder in Internal storage/PortHub/DOOM 3 BFG."
+      ]
+    },
+    {
+      "id": "gzdoom",
+      "catalogId": "gzdoom",
+      "name": "GZDoom",
+      "steamAppIds": [
+        2280
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "ZDoom/gzdoom",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "GZDoom doesn't publish an Android build, so PortHub can't install it. Try the Classic Core recipe for DOOM.",
+      "notes": ""
+    },
+    {
+      "id": "endless-mobile",
+      "catalogId": "endless-sky-android",
+      "name": "Endless Sky (Endless Mobile)",
+      "game": "Endless Sky",
+      "steamAppIds": [
+        404410
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "thewierdnut/endless-mobile",
+        "tag": "newest",
+        "assetPattern": "^endless-mobile-debug-(v\\d+|latest)\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "notes": "Free game, included in the app."
+    },
+    {
+      "id": "opennevada",
+      "catalogId": "opennevada",
+      "name": "Fallout: New Vegas (OpenNevada)",
+      "game": "Fallout: New Vegas",
+      "steamAppIds": [
+        22380
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "RedZeroGotcha/OpenNevada-Android",
+        "tag": "newest",
+        "assetPattern": "^OpenNV_beta\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Fallout New Vegas",
+        "include": [
+          "Data/**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Early beta. Pick Internal storage/PortHub/Fallout New Vegas if asked. No setup guide yet.",
+      "portSteps": [
+        "Open OpenNevada with Launch below.",
+        "If it asks for the game, pick Internal storage/PortHub/Fallout New Vegas."
+      ]
+    },
+    {
+      "id": "impulse-fonv",
+      "catalogId": "x-impulsivefun-impulse-fonv-fallout-new-vegas",
+      "name": "Fallout: New Vegas (Impulse-FONV)",
+      "steamAppIds": [
+        22380
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "ImpulsiveFun/Impulse-FONV",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "You build this port's APK yourself on a Windows PC from your own copy, so PortHub can't install it. Its page has the steps.",
+      "notes": ""
+    },
+    {
+      "id": "gdroid",
+      "catalogId": "gdroid",
+      "name": "Garry's Mod (GDroid)",
+      "game": "Garry's Mod",
+      "steamAppIds": [
+        4000
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "tinsarfal/GDroid",
+        "tag": "latest",
+        "assetPattern": "^GDroid-[\\d.]+\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "srceng",
+        "include": [
+          "garrysmod/**",
+          "sourceengine/**",
+          "platform/**"
+        ],
+        "requiredFiles": []
+      },
+      "notes": "GDroid can also download the game from Steam itself."
+    },
+    {
+      "id": "gta-v-vulkan",
+      "catalogId": "gta-v-vulkan-android",
+      "name": "Grand Theft Auto V (Vulkan-GTA-V)",
+      "steamAppIds": [
+        271590,
+        3240220
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "AlgoArtist06/Vulkan-GTA-V",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "This port's installer works from a prebuilt game archive shared outside Steam, not from your own install, so PortHub doesn't set it up.",
+      "notes": ""
+    },
+    {
+      "id": "revc-android-evolved",
+      "catalogId": "revc-android-evolved",
+      "name": "Grand Theft Auto: Vice City (reVC Android Evolved)",
+      "game": "Grand Theft Auto: Vice City",
+      "steamAppIds": [
+        12110,
+        12240
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "codepdbh/revc-android-port-evolved",
+        "tag": "latest",
+        "assetPattern": "^app-standard-release\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "reVC",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "gta-vc.exe"
+        ]
+      },
+      "notes": "Allow All files access when asked."
+    },
+    {
+      "id": "glassline",
+      "catalogId": "mirror-s-edge-android",
+      "name": "Mirror's Edge (Glassline)",
+      "steamAppIds": [
+        17410
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "MoonCellar-Team/Glassline",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "Glassline runs the 2010 iPad version of Mirror's Edge, not the PC game, so your Steam copy can't be used.",
+      "notes": ""
+    },
+    {
+      "id": "runnerrecompiled",
+      "catalogId": "x-singlemate-runnerrecompiled-mirror-s-edge",
+      "name": "Mirror's Edge (RunnerRecompiled)",
+      "steamAppIds": [
+        17410
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "singlemate/RunnerRecompiled",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "Needs the GOG release, and the APK is built on a Windows PC with RunnerBuilder from your copy, so PortHub can't set it up.",
+      "notes": ""
+    },
+    {
+      "id": "mnbtool",
+      "catalogId": "x-remixer-dec-mnbtool-mount-blade-warband",
+      "name": "Mount & Blade: Warband (M&BTool)",
+      "game": "Mount & Blade: Warband",
+      "steamAppIds": [
+        48700
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "remixer-dec/MNBTool",
+        "tag": "launcher-release",
+        "assetPattern": "^mnbtool_v_.*_armv8\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Mount and Blade Warband",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "Pick Internal storage/PortHub/Mount and Blade Warband in the launcher.",
+      "portSteps": [
+        "Open M&BTool with Launch below.",
+        "Pick Internal storage/PortHub/Mount and Blade Warband."
+      ]
+    },
+    {
+      "id": "nfsmwpc-recompiled",
+      "catalogId": "nfs-most-wanted-2005-android",
+      "name": "Need for Speed: Most Wanted 2005 (NFSMWPC Recompiled)",
+      "game": "Need for Speed: Most Wanted (2005)",
+      "apk": {
+        "repo": "codepdbh/nfsmwpc-recompiled",
+        "tag": "latest",
+        "assetPattern": "-arm64\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "nfsmw",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "speed.exe"
+        ]
+      },
+      "experimental": true,
+      "notes": "Needs the 2005 PC game, not the 2012 Steam version. Pick a language in the launcher."
+    },
+    {
+      "id": "noitadroid-gog",
+      "catalogId": "x-zhouwuqi-noitadroid-noita",
+      "name": "Noita (noitadroid)",
+      "game": "Noita",
+      "apk": {
+        "repo": "zhouwuqi/noitadroid",
+        "tag": "latest",
+        "assetPattern": "^noitadroid-.*\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "noitadroid/Noita",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "noita.exe"
+        ]
+      },
+      "experimental": true,
+      "notes": "Needs GOG build 20250125-1640 exactly. The app builds the game on the device. Sound needs FMOD 2.01.23 for Android (see the port's page)."
+    },
+    {
+      "id": "noitadroid-steam",
+      "catalogId": "x-zhouwuqi-noitadroid-noita",
+      "name": "Noita (noitadroid)",
+      "steamAppIds": [
+        881100
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "zhouwuqi/noitadroid",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "noitadroid only works with one GOG build of Noita; the Steam version won't work.",
+      "notes": ""
+    },
+    {
+      "id": "oni-mobile",
+      "catalogId": "x-vitorcdsouza-oni-mobile-oxygen-not-included",
+      "name": "Oxygen Not Included (oni-mobile)",
+      "game": "Oxygen Not Included",
+      "steamAppIds": [
+        457140
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "VitorCdSouza/oni-mobile",
+        "tag": "latest",
+        "assetPattern": "^oni-mobile\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Oxygen Not Included",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": []
+      },
+      "experimental": true,
+      "notes": "No setup guide. Pick Internal storage/PortHub/Oxygen Not Included if asked.",
+      "portSteps": [
+        "Open the port with Launch below.",
+        "If it asks for the game, pick Internal storage/PortHub/Oxygen Not Included."
+      ]
+    },
+    {
+      "id": "pvz-portable",
+      "verified": true,
+      "catalogId": "pvz-portable",
+      "name": "Plants vs. Zombies (PvZ Portable)",
+      "game": "Plants vs. Zombies: Game of the Year",
+      "steamAppIds": [
+        3590
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "PepePondo/PvZ-Portable",
+        "tag": "latest",
+        "assetPattern": "^pvz-portable-porthub-arm64-v8a\\.apk$",
+        "packageName": "io.github.wszqkzqk.pvzportable.porthub"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Plants vs Zombies",
+        "include": [
+          "main.pak",
+          "properties/**"
+        ],
+        "requiredFiles": [
+          "main.pak"
+        ]
+      },
+      "notes": "PortHub's build imports the game and starts it. Allow All files access on first launch. Installs alongside the original app. Steam GOTY works. arm64.",
+      "saves": {
+        "cloud": "",
+        "target": "PortHub/Plants vs Zombies/Saves/userdata"
+      }
+    },
+    {
+      "id": "pvz-dlc-edition",
+      "catalogId": "plants-vs-zombies-dlc",
+      "name": "Plants vs. Zombies: DLC Edition",
+      "steamAppIds": [
+        3590
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "aks796/pvzdlc_nx",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "Needs Plants vs. Zombies 1.0.0.1051 and an unpacked exe made on a computer first, so PortHub can't set it up. Its page has the steps.",
+      "notes": ""
+    },
+    {
+      "id": "pvz-fusion",
+      "catalogId": "pvz-fusion-android",
+      "name": "Plants vs. Zombies Fusion",
+      "steamAppIds": [
+        3590
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Teyliu/PVZF-Translation",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "This fan mod is published as a ZIP, not an installable APK, so PortHub can't install it.",
+      "notes": ""
+    },
+    {
+      "id": "postal-2-android",
+      "catalogId": "postal-2-android",
+      "name": "POSTAL 2 (Android port)",
+      "steamAppIds": [
+        223470
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "salchipotato78-hue/Postal-2-Android-Port",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "This port hasn't published an APK yet, so PortHub can't install it.",
+      "notes": ""
+    },
+    {
+      "id": "pop-sot-android",
+      "catalogId": "x-cleverdee-pop-sot-android-prince-of-persia-the-sands-of-time",
+      "name": "Prince of Persia: The Sands of Time (pop-sot-android)",
+      "game": "Prince of Persia: The Sands of Time",
+      "steamAppIds": [
+        13600
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Cleverdee/pop-sot-android",
+        "tag": "latest",
+        "assetPattern": "^PrinceOfPersiaSoT-.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Prince of Persia SoT",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "POP.EXE"
+        ]
+      },
+      "experimental": true,
+      "notes": "Pick Internal storage/PortHub/Prince of Persia SoT in the app. Tested with GOG; Steam may differ.",
+      "portSteps": [
+        "Open the app with Launch below.",
+        "Pick Internal storage/PortHub/Prince of Persia SoT; the app copies it in."
+      ]
+    },
+    {
+      "id": "pop-ww-android",
+      "catalogId": "x-cleverdee-pop-ww-android-prince-of-persia-warrior-within",
+      "name": "Prince of Persia: Warrior Within (pop-ww-android)",
+      "game": "Prince of Persia: Warrior Within",
+      "steamAppIds": [
+        13500
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Cleverdee/pop-ww-android",
+        "tag": "latest",
+        "assetPattern": "^PrinceOfPersiaWW-.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Prince of Persia WW",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "pop2.exe"
+        ]
+      },
+      "experimental": true,
+      "notes": "Pick Internal storage/PortHub/Prince of Persia WW in the app. Tested with GOG; Steam may differ.",
+      "portSteps": [
+        "Open the app with Launch below.",
+        "Pick Internal storage/PortHub/Prince of Persia WW; the app copies it in."
+      ]
+    },
+    {
+      "id": "pop-t2t-android",
+      "catalogId": "x-cleverdee-pop-t2t-android-prince-of-persia-the-two-thrones",
+      "name": "Prince of Persia: The Two Thrones (pop-t2t-android)",
+      "game": "Prince of Persia: The Two Thrones",
+      "steamAppIds": [
+        13530
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Cleverdee/pop-t2t-android",
+        "tag": "latest",
+        "assetPattern": "^PrinceOfPersiaT2T-.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Prince of Persia T2T",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "POP3.EXE"
+        ]
+      },
+      "experimental": true,
+      "notes": "Pick Internal storage/PortHub/Prince of Persia T2T if asked.",
+      "portSteps": [
+        "Open the app with Launch below.",
+        "If it asks, pick Internal storage/PortHub/Prince of Persia T2T."
+      ]
+    },
+    {
+      "id": "pridroid-gog",
+      "catalogId": "prison-architect-android",
+      "name": "Prison Architect (PriDroid)",
+      "game": "Prison Architect",
+      "apk": {
+        "repo": "udarmolota/pridroid",
+        "tag": "latest",
+        "assetPattern": "^pridroid-release-.*\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "experimental": true,
+      "notes": "Sign in to GOG in PriDroid; it downloads the game itself."
+    },
+    {
+      "id": "pridroid-steam",
+      "catalogId": "prison-architect-android",
+      "name": "Prison Architect (PriDroid)",
+      "steamAppIds": [
+        233450
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "udarmolota/pridroid",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "PriDroid only supports the GOG Linux build; the Steam version isn't supported.",
+      "notes": ""
+    },
+    {
+      "id": "repo-evr",
+      "catalogId": "repo-ev-r",
+      "name": "R.E.P.O. (R.E.P.O.E.V.R)",
+      "game": "R.E.P.O.",
+      "steamAppIds": [
+        3241660
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Zhes-20/R.E.P.O.E.V.R",
+        "tag": "latest",
+        "assetPattern": "^REPOEVR_Mobile_Android\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/REPO",
+        "include": [
+          "REPO_Data/**"
+        ],
+        "requiredFiles": [
+          "REPO_Data/globalgamemanagers"
+        ],
+        "zipAs": "REPO_Data.zip"
+      },
+      "experimental": true,
+      "notes": "Tap import and pick Internal storage/PortHub/REPO/REPO_Data.zip.",
+      "portSteps": [
+        "Open R.E.P.O.E.V.R with Launch below.",
+        "Tap the import button.",
+        "Pick Internal storage/PortHub/REPO/REPO_Data.zip."
+      ]
+    },
+    {
+      "id": "gzselaco",
+      "catalogId": "gzselaco-android-dual-screen",
+      "name": "Selaco (GZSelaco)",
+      "game": "Selaco",
+      "steamAppIds": [
+        1592280
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "danillogical/GZSelaco-android",
+        "tag": "latest",
+        "assetPattern": "^Selaco-android-.*\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "Selaco",
+        "include": [
+          "Selaco.ipk3"
+        ],
+        "requiredFiles": [
+          "Selaco.ipk3"
+        ]
+      },
+      "saves": {
+        "cloud": "%GameInstall%Save/",
+        "target": "Selaco/savegames"
+      },
+      "notes": "Needs Vulkan 1.1 and a controller. About 1.2 GB."
+    },
+    {
+      "id": "slaytheamethyst",
+      "catalogId": "slaytheamethyst",
+      "name": "Slay the Spire (SlayTheAmethyst)",
+      "game": "Slay the Spire",
+      "steamAppIds": [
+        646570
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "ModinMobileSTS/SlayTheAmethystModded",
+        "tag": "latest",
+        "assetPattern": "^SlayTheAmethyst-release-[\\w.-]+(?<!-full)\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Slay the Spire",
+        "include": [
+          "desktop-1.0.jar"
+        ],
+        "requiredFiles": [
+          "desktop-1.0.jar"
+        ]
+      },
+      "experimental": true,
+      "notes": "Pick Internal storage/PortHub/Slay the Spire/desktop-1.0.jar when asked.",
+      "portSteps": [
+        "Open SlayTheAmethyst with Launch below.",
+        "When it asks for the game file, pick Internal storage/PortHub/Slay the Spire/desktop-1.0.jar."
+      ]
+    },
+    {
+      "id": "rsdkv5-sonic-mania",
+      "catalogId": "sonic-mania-decompilation-android",
+      "name": "Sonic Mania (RSDKv5 Decompilation)",
+      "steamAppIds": [
+        584400
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "RSDKModding/RSDKv5-Decompilation",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "The Android build is only published inside a ZIP, and the game itself has to be built for it, so PortHub can't install it.",
+      "notes": ""
+    },
+    {
+      "id": "spelunky-classic-hd",
+      "catalogId": "spelunky-classic-hd-android",
+      "name": "Spelunky Classic HD",
+      "game": "Spelunky",
+      "steamAppIds": [
+        239350
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "yancharkin/SpelunkyClassicHD",
+        "tag": "latest",
+        "assetPattern": "^spelunky_classic_hd-android-universal\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "notes": "Free remake, included in the app. Doesn't use your Steam copy."
+    },
+    {
+      "id": "openjkdf2",
+      "catalogId": "openjkdf2",
+      "name": "Star Wars Jedi Knight: Dark Forces II (OpenJKDF2)",
+      "game": "STAR WARS Jedi Knight: Dark Forces II",
+      "steamAppIds": [
+        32380
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "PepePondo/OpenJKDF2",
+        "tag": "latest",
+        "assetPattern": "^openjkdf2-porthub-arm64-v8a\\.apk$",
+        "packageName": "org.openjkdf2.app.porthub"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Jedi Knight",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "JK.EXE"
+        ]
+      },
+      "experimental": true,
+      "notes": "PortHub's build runs the game in place. Allow All files access on first launch. Installs alongside the original app. arm64."
+    },
+    {
+      "id": "force-engine-vr",
+      "catalogId": "the-force-engine-vr",
+      "name": "Dark Forces (The Force Engine VR)",
+      "steamAppIds": [
+        32400
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "SoVRHere/TheForceEngineVR",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "Its Android build is for Meta Quest headsets only, so PortHub doesn't install it on phones or handhelds.",
+      "notes": ""
+    },
+    {
+      "id": "tboi-recomp",
+      "catalogId": "isaac-rebirth-android",
+      "name": "The Binding of Isaac: Rebirth (tboi-recomp)",
+      "steamAppIds": [
+        250900
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "caos-obliquo/tboi-recomp",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "This engine hasn't published an Android APK yet, so PortHub can't install it.",
+      "notes": ""
+    },
+    {
+      "id": "oblivion-android",
+      "catalogId": "x-ttom795-oblivion-android-the-elder-scrolls-iv-oblivion",
+      "name": "The Elder Scrolls IV: Oblivion (Oblivion_Android)",
+      "game": "The Elder Scrolls IV: Oblivion",
+      "aliases": [
+        "The Elder Scrolls IV: Oblivion Game of the Year Edition"
+      ],
+      "steamAppIds": [
+        22330
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "ttom795/Oblivion_Android",
+        "tag": "latest",
+        "assetPattern": "^Oblivion-.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Oblivion",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "Oblivion.exe"
+        ]
+      },
+      "experimental": true,
+      "notes": "Early port, expect crashes. Needs the 2006 game (patch 1.2.0.416) plus d3dx9_27.dll (32-bit) next to Oblivion.exe. Choose Internal storage/PortHub/Oblivion. Not for Remastered.",
+      "portSteps": [
+        "Open the app with Launch below.",
+        "Choose Internal storage/PortHub/Oblivion as the game folder."
+      ]
+    },
+    {
+      "id": "skyrim-android-ttom",
+      "catalogId": "skyrim-android",
+      "name": "The Elder Scrolls V: Skyrim (Skyrim_Android)",
+      "game": "The Elder Scrolls V: Skyrim",
+      "steamAppIds": [
+        72850
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "ttom795/Skyrim_Android",
+        "tag": "latest",
+        "assetPattern": "^Skyrim-.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Skyrim (Skyrim_Android)",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "TESV.exe"
+        ]
+      },
+      "saves": {
+        "cloud": "%WinMyDocuments%My Games/Skyrim/Saves/",
+        "target": "PortHub/Skyrim (Skyrim_Android)/port/save/Documents/My Games/Skyrim/Saves"
+      },
+      "experimental": true,
+      "notes": "Early port. Needs the 2011 game (final patch 1.9.32.0.8), not Special Edition, plus d3dx9_42.dll and X3DAudio1_7.dll. Choose Internal storage/PortHub/Skyrim.",
+      "portSteps": [
+        "Open the app with Launch below.",
+        "Tap 'Choose Skyrim folder'.",
+        "Pick Internal storage/PortHub/Skyrim (Skyrim_Android)."
+      ]
+    },
+    {
+      "id": "openlara",
+      "catalogId": "open-lara",
+      "name": "Tomb Raider (OpenLara)",
+      "steamAppIds": [
+        224960
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "XProger/OpenLara",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "OpenLara's Android build is only published inside a ZIP, so PortHub can't install it. It also needs the original 1996 Tomb Raider's files.",
+      "notes": ""
+    },
+    {
+      "id": "openxcom-android",
+      "catalogId": "open-xcom-android",
+      "name": "X-COM: UFO Defense (OpenXcom)",
+      "game": "X-COM: UFO Defense",
+      "steamAppIds": [
+        7760
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "sfalexrog/openxcom-android",
+        "tag": "latest",
+        "assetPattern": "^OpenXcom-.*-arm64-v8a\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "openxcom/UFO",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [],
+        "rootMarker": "GEODATA"
+      },
+      "experimental": true,
+      "notes": "Allow storage access when asked. Build from 2017."
+    },
+    {
+      "id": "openmw-official",
+      "catalogId": "openmw",
+      "name": "OpenMW",
+      "steamAppIds": [
+        22320
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "OpenMW/openmw",
+        "tag": "latest",
+        "assetPattern": "\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "unavailable": "OpenMW's own releases have no Android build, so PortHub can't install it. Use OpenMW-Android instead.",
+      "notes": ""
+    },
+    {
+      "id": "openmw-android-sisah2",
+      "catalogId": "openmw-android",
+      "name": "Morrowind (OpenMW Android, Sisah2)",
+      "game": "The Elder Scrolls III: Morrowind",
+      "steamAppIds": [
+        22320
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Sisah2/openmw-android",
+        "tag": "latest",
+        "assetPattern": "^omw-debug-.*-arm64\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Morrowind",
+        "include": [
+          "Data Files/**",
+          "Morrowind.ini"
+        ],
+        "requiredFiles": [
+          "Morrowind.esm",
+          "Morrowind.bsa"
+        ]
+      },
+      "experimental": true,
+      "notes": "Pick 'Data Files' in Internal storage/PortHub/Morrowind when asked. arm64.",
+      "portSteps": [
+        "Open OpenMW with Launch below.",
+        "When it asks, pick Internal storage/PortHub/Morrowind/Data Files."
+      ]
+    },
+    {
+      "id": "rotating-art-celeste",
+      "catalogId": "rotating-art-launcher",
+      "name": "Celeste (Rotating Art Launcher)",
+      "game": "Celeste",
+      "steamAppIds": [
+        504230
+      ],
+      "steam": {
+        "os": "linux",
+        "branches": [
+          "public"
+        ],
+        "osArch": "64",
+        "depots": [
+          504233
+        ]
+      },
+      "apk": {
+        "repo": "PepePondo/RotatingartLauncher",
+        "tag": "latest",
+        "assetPattern": "^rotating-art-launcher-porthub\\.apk$",
+        "packageName": "com.app.ralaunch.porthub"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Celeste (Linux)",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "Celeste.exe"
+        ],
+        "zipAs": "Celeste.zip"
+      },
+      "experimental": true,
+      "notes": "Uses the Linux build (1.4.0.0). Doesn't start on some devices yet (it closes right after launch on a Retroid Pocket 5); use CelesteAndroid there. PortHub's launcher build adds it by itself once it has All files access. Needs room for the game twice while it unpacks. Installs alongside the original app. arm64.",
+      "primary": false,
+      "portSteps": [
+        "Open Rotating Art Launcher with Launch below and accept its notice.",
+        "Allow All files access when it asks; it adds Celeste from PortHub's Celeste.zip by itself.",
+        "Tap Celeste to play."
+      ]
+    },
+    {
+      "id": "serious-sam-tse-aarcangeli",
+      "catalogId": "serious-sam-second-encounter-android",
+      "name": "Serious Sam: The Second Encounter (aarcangeli)",
+      "game": "Serious Sam: The Second Encounter",
+      "steamAppIds": [
+        41060
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "aarcangeli/Serious-Sam-Android",
+        "tag": "latest",
+        "assetPattern": "^SeriousSamRelease-V[\\d.]+\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "SeriousSam",
+        "include": [
+          "*.gro"
+        ],
+        "requiredFiles": [
+          "SE1_00.gro"
+        ]
+      },
+      "experimental": true,
+      "notes": "Last updated in 2019."
+    },
+    {
+      "id": "sts2-mobile-launcher",
+      "catalogId": "sts2-mobile-launcher",
+      "name": "Slay the Spire 2 (StS2 Mobile Launcher)",
+      "game": "Slay the Spire 2",
+      "steamAppIds": [
+        2868840
+      ],
+      "apk": {
+        "repo": "PepePondo/Sts2MobileLauncher",
+        "tag": "latest",
+        "assetPattern": "^sts2-mobile-porthub\\.apk$",
+        "packageName": "com.megacrit.sts2re.porthub"
+      },
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Slay the Spire 2",
+        "include": [
+          "SlayTheSpire2.pck",
+          "release_info.json",
+          "data_sts2_windows_x86_64/**"
+        ],
+        "requiredFiles": [
+          "SlayTheSpire2.pck",
+          "release_info.json",
+          "data_sts2_windows_x86_64/sts2.dll"
+        ]
+      },
+      "primary": true,
+      "experimental": true,
+      "notes": "Goes straight into the game, no second Steam sign-in. Allow All files access when asked. Needs about 4.6 GB free while importing. arm64."
+    },
+    {
+      "id": "zomdroid-etonedemid",
+      "catalogId": "zomdroid-etonedemid",
+      "name": "Project Zomboid (Zomdroid, etonedemid)",
+      "game": "Project Zomboid",
+      "steamAppIds": [
+        108600
+      ],
+      "apk": {
+        "repo": "etonedemid/zomdroid-",
+        "tag": "latest",
+        "assetPattern": "^zomdroid-release-.*\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "experimental": true,
+      "notes": "The launcher gets Project Zomboid itself. Builds 41 to 42.7. Needs 10-15 GB free."
+    },
+    {
+      "id": "zomdroid-liamelui",
+      "catalogId": "zomdroid-liamelui",
+      "name": "Project Zomboid (Zomdroid, liamelui)",
+      "game": "Project Zomboid",
+      "steamAppIds": [
+        108600
+      ],
+      "apk": {
+        "repo": "liamelui/zomdroid",
+        "tag": "latest",
+        "assetPattern": "^zomdroid-release-.*\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "experimental": true,
+      "notes": "Archived; the other Zomdroid installers are newer. The launcher gets the game itself. Builds 41 to 42.7. Needs 10-15 GB free."
+    },
+    {
+      "id": "gravity-circuit-love",
+      "verified": true,
+      "name": "Gravity Circuit (LÖVE)",
+      "game": "Gravity Circuit",
+      "steamAppIds": [
+        858710
+      ],
+      "apk": {
+        "repo": "PepePondo/love-android",
+        "tag": "latest",
+        "assetPattern": "^love-porthub\\.apk$",
+        "packageName": "org.love2d.android.porthub"
+      },
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Gravity Circuit",
+        "include": [
+          "win64_steam/GravityCircuit.exe"
+        ],
+        "requiredFiles": [
+          "win64_steam/GravityCircuit.exe"
+        ],
+        "love": {
+          "exe": "win64_steam/GravityCircuit.exe",
+          "patches": {
+            "BUILD_INFORMATION.lua": [
+              [
+                "USE_PLATFORM='STEAM'",
+                "USE_PLATFORM=nil"
+              ]
+            ],
+            "window.lua": [
+              [
+                "  local success = love.window.setMode( ",
+                "  _windowFlags.usedpiscale = false\n  local success = love.window.setMode( "
+              ]
+            ]
+          },
+          "drop": [
+            "platform/STEAM/"
+          ],
+          "glslEs": [
+            "lua/gfx/shaders/"
+          ]
+        }
+      },
+      "launch": {
+        "activity": "org.love2d.android.PortHubLaunchActivity",
+        "gamePath": "PortHub/Gravity Circuit/game.love",
+        "touch": "dpad=arrows;A=Z:Jump;B=X:Attack;X=C:Hook;Y=SPACE:Special;R=CTRL_LEFT:Run;START=ENTER:Pause"
+      },
+      "experimental": true,
+      "notes": "Runs natively on LÖVE. Allow All files access on first launch. On-screen controls until you use a controller. No Steam achievements. arm64/armv7."
+    },
+    {
+      "id": "boneraiser-minions-butterscotch",
+      "verified": true,
+      "name": "Boneraiser Minions (Butterscotch)",
+      "game": "Boneraiser Minions",
+      "steamAppIds": [
+        1944570
+      ],
+      "apk": {
+        "repo": "PepePondo/Butterscotch",
+        "tag": "latest",
+        "assetPattern": "^butterscotch-porthub\\.apk$",
+        "packageName": "net.perfectdreams.butterscotch.porthub"
+      },
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Boneraiser Minions",
+        "include": [
+          "data.win",
+          "*.dat",
+          "options.ini",
+          "*.csv",
+          "*.ttf"
+        ],
+        "requiredFiles": [
+          "data.win",
+          "audiogroup1.dat"
+        ]
+      },
+      "launch": {
+        "activity": "net.perfectdreams.butterscotch.android.PortHubLaunchActivity",
+        "gamePath": "PortHub/Boneraiser Minions",
+        "title": "Boneraiser Minions",
+        "layout": [{"type": "AnalogJoystick", "positionX": 0.14, "positionY": 0.6875, "scale": 0.42, "stick": "LEFT"}, {"type": "Key", "positionX": 0.84, "positionY": 0.86, "scale": 0.17, "binding": {"type": "GamepadButton", "device": 0, "button": 0}}, {"type": "Key", "positionX": 0.93, "positionY": 0.68, "scale": 0.17, "binding": {"type": "GamepadButton", "device": 0, "button": 1}}, {"type": "Key", "positionX": 0.75, "positionY": 0.68, "scale": 0.17, "binding": {"type": "GamepadButton", "device": 0, "button": 2}}, {"type": "Key", "positionX": 0.84, "positionY": 0.5, "scale": 0.17, "binding": {"type": "GamepadButton", "device": 0, "button": 3}}, {"type": "Key", "positionX": 0.07, "positionY": 0.28, "scale": 0.13, "binding": {"type": "GamepadButton", "device": 0, "button": 4}}, {"type": "Key", "positionX": 0.93, "positionY": 0.28, "scale": 0.13, "binding": {"type": "GamepadButton", "device": 0, "button": 5}}, {"type": "Key", "positionX": 0.42, "positionY": 0.92, "scale": 0.11, "binding": {"type": "GamepadButton", "device": 0, "button": 8}}, {"type": "Key", "positionX": 0.58, "positionY": 0.92, "scale": 0.11, "binding": {"type": "GamepadButton", "device": 0, "button": 9}}, {"type": "Menu", "positionX": 0.95625, "positionY": 0.0625, "scale": 0.106}, {"type": "FastForward", "positionX": 0.9, "positionY": 0.0625, "scale": 0.107, "speed": 2.0, "toggle": true}]
+      },
+      "saves": {
+        "cloud": "%WinAppDataLocal%Boneraiser_Minions/",
+        "target": "PortHub/Boneraiser Minions/Saves"
+      },
+      "experimental": true,
+      "notes": "Runs natively on PortHub's build of Butterscotch, an open-source GameMaker runner. Allow All files access on first launch. Plays with a controller; on-screen stick and buttons work as one. Saves go in PortHub/Boneraiser Minions/Saves and Steam Cloud saves can be downloaded into it. Custom fonts aren't drawn yet. No Steam achievements. arm64."
+    },
+    {
+      "id": "va-11-hall-a-butterscotch",
+      "verified": true,
+      "name": "VA-11 HALL-A (Butterscotch)",
+      "game": "VA-11 Hall-A: Cyberpunk Bartender Action",
+      "steamAppIds": [
+        447530
+      ],
+      "apk": {
+        "repo": "PepePondo/Butterscotch",
+        "tag": "latest",
+        "assetPattern": "^butterscotch-porthub\\.apk$",
+        "packageName": "net.perfectdreams.butterscotch.porthub"
+      },
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/VA-11 HALL-A",
+        "include": [
+          "data.win",
+          "options.ini",
+          "answer/**",
+          "scripts/**",
+          "sounds/**"
+        ],
+        "requiredFiles": [
+          "data.win"
+        ]
+      },
+      "launch": {
+        "activity": "net.perfectdreams.butterscotch.android.PortHubLaunchActivity",
+        "gamePath": "PortHub/VA-11 HALL-A",
+        "title": "VA-11 HALL-A",
+        "padMouse": true,
+        "layout": [{"type": "Menu", "positionX": 0.95625, "positionY": 0.0625, "scale": 0.106}, {"type": "FastForward", "positionX": 0.9, "positionY": 0.0625, "scale": 0.107, "speed": 2.0, "toggle": true}]
+      },
+      "saves": {
+        "cloud": "",
+        "target": "PortHub/VA-11 HALL-A/Saves"
+      },
+      "experimental": true,
+      "notes": "Runs natively on PortHub's build of Butterscotch, an open-source GameMaker runner. Allow All files access on first launch. Played with the mouse: the stick or d-pad moves the cursor, A clicks and B right-clicks. Touch works too: press a moment to click. Saves stay on the device in PortHub/VA-11 HALL-A/Saves. No Steam achievements. arm64."
+    },
+    {
+      "id": "axiom-verge-ral",
+      "verified": true,
+      "name": "Axiom Verge (Rotating Art Launcher)",
+      "game": "Axiom Verge",
+      "steamAppIds": [
+        332200
+      ],
+      "apk": {
+        "repo": "PepePondo/RotatingartLauncher",
+        "tag": "latest",
+        "assetPattern": "^rotating-art-launcher-porthub\\.apk$",
+        "packageName": "com.app.ralaunch.porthub"
+      },
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Axiom Verge",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "AxiomVerge.exe",
+          "FNA.dll"
+        ],
+        "zipAs": "Axiom Verge.zip"
+      },
+      "launch": {
+        "activity": "com.app.ralaunch.feature.installer.PortHubLaunchActivity",
+        "gamePath": "PortHub/Axiom Verge/Axiom Verge.zip"
+      },
+      "experimental": true,
+      "notes": "Runs on PortHub's build of Rotating Art Launcher. Allow All files access when asked. No Steam achievements or leaderboards. Saves go to Internal storage/PortHub/Axiom Verge/Saves; the cloud button copies your Steam Cloud saves there (download only). Has on-screen controls. Installs alongside the original app. arm64.",
+      "saves": {
+        "cloud": "",
+        "target": "PortHub/Axiom Verge/Saves"
+      }
+    },
+    {
+      "id": "cobalt-core-ral",
+      "verified": true,
+      "name": "Cobalt Core (Rotating Art Launcher)",
+      "game": "Cobalt Core",
+      "steamAppIds": [
+        2179850
+      ],
+      "apk": {
+        "repo": "PepePondo/RotatingartLauncher",
+        "tag": "latest",
+        "assetPattern": "^rotating-art-launcher-porthub\\.apk$",
+        "packageName": "com.app.ralaunch.porthub"
+      },
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "data": {
+        "mode": "shared",
+        "target": "PortHub/Cobalt Core",
+        "include": [
+          "CobaltCore.exe",
+          "fmod.dll",
+          "Data/**"
+        ],
+        "requiredFiles": [
+          "CobaltCore.exe",
+          "Data/FmodBank/Master.bank"
+        ],
+        "zipAs": "Cobalt Core.zip"
+      },
+      "saves": {
+        "cloud": "%WinAppDataRoaming%CobaltCore/",
+        "target": "PortHub/Cobalt Core/Saves"
+      },
+      "launch": {
+        "activity": "com.app.ralaunch.feature.installer.PortHubLaunchActivity",
+        "gamePath": "PortHub/Cobalt Core/Cobalt Core.zip"
+      },
+      "experimental": true,
+      "notes": "Runs on PortHub's build of Rotating Art Launcher, on its .NET. Allow All files access when asked. The first launch downloads the FMOD sound engine (about 2 MB). Saves are in PortHub/Cobalt Core/Saves; Steam Cloud saves can be brought in. No Steam achievements or leaderboards. Installs alongside the original app. arm64."
+    },
+    {
+      "id": "etg-unity",
+      "verified": true,
+      "name": "Enter the Gungeon (PortHub Unity runner)",
+      "game": "Enter the Gungeon",
+      "steamAppIds": [
+        311690
+      ],
+      "steam": {
+        "os": "linux",
+        "branches": [
+          "public"
+        ],
+        "osArch": "64",
+        "depots": [
+          311693
+        ]
+      },
+      "apk": {
+        "packageName": "dev.porthub.unity.etg"
+      },
+      "data": {
+        "mode": "unity"
+      },
+      "saves": {
+        "cloud": "%WinAppDataLocalLow%Dodge Roll/Enter the Gungeon/",
+        "target": "PortHub/Enter the Gungeon/Saves"
+      },
+      "unity": {
+        "player": {
+          "version": "2017.4.27f1",
+          "url": "https://download.unity3d.com/download_unity/0c4b856e4c6e/MacEditorTargetInstaller/UnitySetup-Android-Support-for-Editor-2017.4.27f1.pkg",
+          "sha256": "d3c26cf79414efe0d577b04d26d0940630f4f1a1b77630d8ed5566612c14af00",
+          "size": 375572504
+        },
+        "dataDir": "EtG_Data",
+        "packageName": "dev.porthub.unity.etg",
+        "stubLibs": [
+          "AkSoundEngine",
+          "CSteamworks",
+          "sdkencryptedappticket"
+        ],
+        "akplayer": true,
+        "settings": [
+          "defaultScreenOrientation=4",
+          "allowedAutorotateToPortrait=false",
+          "allowedAutorotateToPortraitUpsideDown=false",
+          "mobileMTRenderingBaked=true",
+          "AudioManager.m_DisableAudio=false",
+          "BuildSettings.enableDynamicBatching=false"
+        ],
+        "streamingExtras": {
+          "EtG_Data/Plugins/x86_64/libAkSoundEngine.so": "Audio/GeneratedSoundBanks/Linux/libAkSoundEngine.so"
+        }
+      },
+      "experimental": true,
+      "notes": "Runs the Linux version on Unity's own Android player, with PortHub's patches and its own sound player in place of Wwise. PortHub builds the game's app on this device: the first time it downloads Unity's Android player from Unity (about 360 MB). Allow storage access when the game asks. The sound mix is muddier than the PC version. No Steam achievements or cloud saves. arm64."
+    },
+    {
+      "id": "tunic-unity",
+      "verified": true,
+      "name": "TUNIC (PortHub Unity runner)",
+      "game": "TUNIC",
+      "steamAppIds": [553420],
+      "steam": { "os": "windows", "branches": ["public"] },
+      "apk": { "packageName": "dev.porthub.tunic" },
+      "data": { "mode": "unity" },
+      "saves": {
+        "cloud": "%WinAppDataLocalLow%Andrew Shouldice/Secret Legend/",
+        "target": "PortHub/TUNIC/Saves"
+      },
+      "unity": {
+        "player": {
+          "version": "2020.3.17f1",
+          "url": "https://download.unity3d.com/download_unity/a4537701e4ab/MacEditorTargetInstaller/UnitySetup-Android-Support-for-Editor-2020.3.17f1.pkg",
+          "sha256": "74fe9dd688263989e03c3b442976e612724a103cc7f99bd2fa0aab3465f32490",
+          "size": 528127998,
+          "libs": [
+            "Variations/il2cpp/Release/Libs/arm64-v8a/libmain.so",
+            "Variations/il2cpp/Release/Libs/arm64-v8a/libunity.so"
+          ],
+          "patchLibunity": false,
+          "classes": "Variations/il2cpp/Release/Classes/classes.jar",
+          "abi": "arm64-v8a"
+        },
+        "dataDir": "Tunic_Data",
+        "packageName": "dev.porthub.tunic",
+        "settings": ["BuildSettings.m_GraphicsAPIs=11"],
+        "gles3": [
+          "globalgamemanagers.assets",
+          "resources.assets",
+          "sharedassets*.assets",
+          "Resources/unity_builtin_extra"
+        ],
+        "unityArgs": "-force-gles30",
+        "playerPrefs": { "SSAO": 0, "DoF": 0 },
+        "il2cpp": {
+          "pad": "incontrol",
+          "fmod": {
+            "url": "https://github.com/utopia-rise/fmod-gdextension/releases/download/5.0.4-4.3.0/addons.zip",
+            "files": {
+              "fmod/libs/android/arm64/libfmod.so": "33ace0065d314e0423d306e415b99b2d2dc02e0557d07c123f3d625bd25ba9b3",
+              "fmod/libs/android/arm64/libfmodstudio.so": "1e37c3d5e95d6c1d4edea247263123c518537acb6181784084409a6b535dcf4f"
+            }
+          }
+        }
+      },
+      "experimental": true,
+      "notes": "Runs the Windows version on Unity's own Android player: the game's code (GameAssembly.dll) runs translated by PortHub's IL2CPP loader (Box64 inside), its Direct3D shaders are converted to OpenGL ES. PortHub builds the game's app on this device: the first time it downloads Unity's Android player (about 500 MB) and FMOD's two Android libraries (from a public release). Converting the shaders takes a few minutes, and the game needs about 3 GB in Internal storage/PortHub/TUNIC. Allow storage access when the game asks. Steam is switched off: no achievements; the cloud button copies your Steam Cloud save to the device (download only)."
+    },
+    {
+      "id": "hades2-macos",
+      "verified": true,
+      "name": "Hades II (PortHub macOS runner)",
+      "game": "Hades II",
+      "steamAppIds": [1145350],
+      "steam": {
+        "os": "macos",
+        "osArch": null,
+        "branches": ["public"],
+        "depots": [1145355],
+        "files": [
+          "Hades II.app/Contents/Info.plist",
+          "Hades II.app/Contents/MacOS/**",
+          "Hades II.app/Contents/Frameworks/libfmod.dylib",
+          "Hades II.app/Contents/Frameworks/libfmodstudio.dylib",
+          "Hades II.app/Contents/Frameworks/libBink2MacArm64.dylib",
+          "Hades II.app/Contents/Resources/Content/Audio/**",
+          "Hades II.app/Contents/Resources/Content/Fonts/**",
+          "Hades II.app/Contents/Resources/Content/GR2/**",
+          "Hades II.app/Contents/Resources/Content/Game/**",
+          "Hades II.app/Contents/Resources/Content/Maps/**",
+          "Hades II.app/Contents/Resources/Content/Scripts/**",
+          "Hades II.app/Contents/Resources/Content/Shaders/**",
+          "Hades II.app/Contents/Resources/Content/Movies/720p/**",
+          "Hades II.app/Contents/Resources/Content/Packages/720p/**",
+          "Hades II.app/Contents/Resources/Content/audiover",
+          "Hades II.app/Contents/Resources/Content/packagever"
+        ]
+      },
+      "apk": { "packageName": "dev.porthub.hades2" },
+      "data": { "mode": "shared", "target": "PortHub/Hades II/Game", "move": true, "requiredFiles": ["Hades II.app/Contents/MacOS/Hades II"] },
+      "macos": {
+        "packageName": "dev.porthub.hades2",
+        "root": "PortHub/Hades II/Game",
+        "exe": "Hades II.app/Contents/MacOS/Hades II",
+        "home": "PortHub/Hades II/Home"
+      },
+      "notes": "Runs the game's own Mac (Apple silicon) version: PortHub downloads about 5.6 GB of it (the 720p assets) and builds a small app that runs it with PortHub's macOS runner, which stands in for macOS's libraries and draws with Vulkan. Needs a Vulkan 1.1 GPU and about 6 GB free. Saves aren't kept between runs yet."
+    },
+    {
+      "id": "megabonk-unity",
+      "verified": true,
+      "name": "Megabonk (PortHub Unity runner)",
+      "game": "Megabonk",
+      "steamAppIds": [3405340],
+      "steam": { "os": "windows", "branches": ["public"] },
+      "apk": { "packageName": "dev.porthub.megabonk" },
+      "data": { "mode": "unity" },
+      "saves": {
+        "cloud": "%WinAppDataLocalLow%Ved/Megabonk/",
+        "target": "PortHub/Megabonk/Saves"
+      },
+      "unity": {
+        "player": {
+          "version": "2023.2.22f1",
+          "url": "https://download.unity3d.com/download_unity/6b19bf4f8115/MacEditorTargetInstaller/UnitySetup-Android-Support-for-Editor-2023.2.22f1.pkg",
+          "sha256": "887bc48cb665eb258fce1e1fb810f354829ba929818ed14306db3a56668340bd",
+          "size": 694812032,
+          "libs": [
+            "Variations/il2cpp/Release/Libs/arm64-v8a/libmain.so",
+            "Variations/il2cpp/Release/Libs/arm64-v8a/libunity.so"
+          ],
+          "patchLibunity": false,
+          "classes": "Variations/il2cpp/Release/Classes/classes.jar",
+          "abi": "arm64-v8a"
+        },
+        "dataDir": "Megabonk_Data",
+        "packageName": "dev.porthub.megabonk",
+        "settings": ["BuildSettings.m_GraphicsAPIs=11"],
+        "gles3": [
+          "globalgamemanagers.assets",
+          "resources.assets",
+          "sharedassets*.assets",
+          "level0", "level1", "level2", "level3", "level4",
+          "Resources/unity_builtin_extra",
+          "aa/StandaloneWindows64/*.bundle"
+        ],
+        "streaming": false,
+        "unityArgs": "-force-gles30",
+        "il2cpp": {
+          "pad": "gamepad",
+          "steamId": true,
+          "computeBuffers": "cpu",
+          "patch": "38a2d7:c7434001000000:c7434007000000",
+          "dataZips": false
+        }
+      },
+      "experimental": true,
+      "notes": "Runs the Windows version on Unity's own Android player: the game's code (GameAssembly.dll) runs translated by PortHub's IL2CPP loader (Box64 inside), its Direct3D shaders are converted to OpenGL ES. PortHub builds the game's app on this device: the first time it downloads Unity's Android player (about 700 MB). Converting the shaders takes a few minutes. Allow storage access when the game asks. Steam is switched off: no achievements; saves go under your SteamID as on PC, and the cloud button copies your Steam Cloud save to the device (download only)."
+    },
+    {
+      "id": "stacklands-unity",
+      "verified": true,
+      "name": "Stacklands (PortHub Unity runner)",
+      "game": "Stacklands",
+      "steamAppIds": [
+        1948280
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "packageName": "dev.porthub.stacklands"
+      },
+      "data": {
+        "mode": "unity"
+      },
+      "saves": {
+        "cloud": "%WinAppDataLocalLow%sokpop/Stacklands/",
+        "target": "PortHub/Stacklands/Saves"
+      },
+      "unity": {
+        "player": {
+          "version": "2022.3.4f1",
+          "url": "https://download.unity3d.com/download_unity/35713cd46cd7/MacEditorTargetInstaller/UnitySetup-Android-Support-for-Editor-2022.3.4f1.pkg",
+          "sha256": "831a0d5ffc74dc3d5bd01f155c80f64dbeccbc0d25b3ee2b1ca6bef37f951a44",
+          "size": 657565713,
+          "libs": [
+            "Variations/mono/Release/Libs/armeabi-v7a/libmain.so",
+            "Variations/mono/Release/Libs/armeabi-v7a/libunity.so",
+            "Variations/mono/Release/MonoLibs/armeabi-v7a/libmonobdwgc-2.0.so",
+            "Variations/mono/Release/MonoLibs/armeabi-v7a/libmono-native.so",
+            "Variations/mono/Release/MonoLibs/armeabi-v7a/libMonoPosixHelper.so"
+          ],
+          "patchLibunity": false
+        },
+        "dataDir": "Stacklands_Data",
+        "packageName": "dev.porthub.stacklands",
+        "stubLibs": [
+          "steam_api64",
+          "sdkencryptedappticket64",
+          "cimgui",
+          "NVUnityPlugin"
+        ],
+        "settings": [
+          "BuildSettings.m_GraphicsAPIs=11",
+          "BuildSettings.enableDynamicBatching=false"
+        ],
+        "classLibs": {
+          "version": "2022.3.4f1",
+          "url": "https://download.unity3d.com/download_unity/35713cd46cd7/LinuxEditorInstaller/Unity-2022.3.4f1.tar.xz",
+          "folder": "Editor/Data/MonoBleedingEdge/lib/mono/unityjit-linux/",
+          "digest": "2b568673601bb35552b3f05437bafd6ab72072dce8d65306cb2d9ac507173358",
+          "download": 733347840
+        },
+        "gles3": [
+          "Resources/unity_builtin_extra",
+          "resources.assets",
+          "sharedassets0.assets",
+          "sharedassets1.assets"
+        ],
+        "unityArgs": "-force-gles30",
+        "androidInput": true,
+        "mods": [
+          "porthub_touch"
+        ]
+      },
+      "experimental": true,
+      "notes": "Runs the Windows version on Unity's own Android player, with its Direct3D shaders converted to OpenGL ES and PortHub's patches. PortHub builds the game's app on this device: the first time it downloads Unity's Android player (about 630 MB) and reads part of Unity's Linux Editor download for Mono's libraries (about 700 MB). Converting the shaders takes a few minutes. Allow storage access when the game asks. Steam is switched off: no achievements; the cloud button copies your Steam Cloud save to the device (download only). PortHub adds touch buttons under the time bar for the pause menu, pausing time and snapping cards to the grid (a mod in the game's Mods folder). The Spirits DLC isn't supported yet."
+    },
+    {
+      "id": "bomb-rush-cyberfunk-unity",
+      "verified": true,
+      "name": "Bomb Rush Cyberfunk (PortHub Unity runner)",
+      "game": "Bomb Rush Cyberfunk",
+      "steamAppIds": [
+        1353230
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "packageName": "dev.porthub.bombrush"
+      },
+      "data": {
+        "mode": "unity"
+      },
+      "saves": {
+        "cloud": "",
+        "target": "PortHub/Bomb Rush Cyberfunk/Saves/SaveData"
+      },
+      "unity": {
+        "player": {
+          "version": "2021.3.20f1",
+          "url": "https://download.unity3d.com/download_unity/577897200b8b/MacEditorTargetInstaller/UnitySetup-Android-Support-for-Editor-2021.3.20f1.pkg",
+          "sha256": "94c3f265c8ce1f19ea03b96c01ea81a56b40836cda27ad40ee833fda868324b5",
+          "size": 553932824,
+          "libs": [
+            "Variations/mono/Release/Libs/armeabi-v7a/libmain.so",
+            "Variations/mono/Release/Libs/armeabi-v7a/libunity.so",
+            "Variations/mono/Release/MonoLibs/armeabi-v7a/libmonobdwgc-2.0.so",
+            "Variations/mono/Release/MonoLibs/armeabi-v7a/libmono-native.so",
+            "Variations/mono/Release/MonoLibs/armeabi-v7a/libMonoPosixHelper.so"
+          ],
+          "patchLibunity": false
+        },
+        "dataDir": "Bomb Rush Cyberfunk_Data",
+        "packageName": "dev.porthub.bombrush",
+        "stubLibs": [
+          "steam_api64",
+          "sdkencryptedappticket64",
+          "XGamingRuntimeThunks",
+          "Microsoft.Xbox.Services.141.GDK.C.Thunks",
+          "sycoforge_imaging",
+          "NVUnityPlugin",
+          "XCurl"
+        ],
+        "settings": [
+          "BuildSettings.m_GraphicsAPIs=11"
+        ],
+        "classLibs": {
+          "version": "2021.3.20f1",
+          "url": "https://download.unity3d.com/download_unity/577897200b8b/LinuxEditorInstaller/Unity.tar.xz",
+          "folder": "Editor/Data/MonoBleedingEdge/lib/mono/unityjit-linux/",
+          "digest": "685d4b3a974876c7ba5141c81abecf4252937820591de5ade8f215b8ab052013",
+          "download": 258146304
+        },
+        "gles3": [
+          "Resources/unity_builtin_extra",
+          "resources.assets",
+          "globalgamemanagers.assets",
+          "sharedassets0.assets"
+        ],
+        "gles3Bundles": true,
+        "bootConfigRemove": [
+          "gfx-enable-gfx-jobs",
+          "gfx-enable-native-gfx-jobs"
+        ],
+        "unityArgs": "-force-gles30"
+      },
+      "experimental": true,
+      "notes": "Runs the Windows version on Unity's own Android player, with its Direct3D 11 shaders converted to OpenGL ES 3 and PortHub's patches. PortHub builds the game's app on this device: the first time it downloads Unity's Android player (about 530 MB) and reads part of Unity's Linux Editor download for Mono's libraries (about 250 MB). It copies the game's bundles (1.6 GB) to Internal storage/PortHub/Bomb Rush Cyberfunk and converts their shaders, which takes a while the first time. Allow storage access when the game asks. Steam is switched off: no achievements; the cloud button copies your Steam Cloud saves to the device (download only)."
+    },
+    {
+      "id": "ori-de-unity",
+      "verified": true,
+      "name": "Ori and the Blind Forest: Definitive Edition (PortHub Unity runner)",
+      "game": "Ori and the Blind Forest: Definitive Edition",
+      "steamAppIds": [
+        387290
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "packageName": "dev.porthub.ori"
+      },
+      "data": {
+        "mode": "unity"
+      },
+      "saves": {
+        "cloud": "",
+        "target": "PortHub/Ori and the Blind Forest Definitive Edition/Saves/Ori and the Blind Forest DE"
+      },
+      "unity": {
+        "player": {
+          "version": "5.3.2f1",
+          "url": "https://download.unity3d.com/download_unity/e87ab445ead0/MacEditorTargetInstaller/UnitySetup-Android-Support-for-Editor-5.3.2f1.pkg",
+          "sha256": "fd0345dae257347c42c928a8638cffeaac137ead66655664b3012487825ba3d0",
+          "size": 99278820,
+          "libs": [
+            "Variations/mono/Release/Libs/armeabi-v7a/libmain.so",
+            "Variations/mono/Release/Libs/armeabi-v7a/libmono.so",
+            "Variations/mono/Release/Libs/armeabi-v7a/libunity.so"
+          ],
+          "patchLibunity": false
+        },
+        "dataDir": "oriDE_Data",
+        "packageName": "dev.porthub.ori",
+        "stubLibs": [
+          "AVProWindowsMedia",
+          "user32",
+          "kernel32",
+          "xinput9_1_0",
+          "SteamworksNative",
+          "sdkencryptedappticket"
+        ],
+        "settings": [
+          "use32BitDisplayBuffer=true"
+        ],
+        "gles3": [
+          "globalgamemanagers",
+          "globalgamemanagers.assets",
+          "resources.assets",
+          "Resources/unity_builtin_extra",
+          "level*",
+          "sharedassets*.assets"
+        ],
+        "replace": [
+          "J2i.Net.XInputWrapper.dll"
+        ],
+        "dataZips": true,
+        "streaming": false
+      },
+      "experimental": true,
+      "notes": "Runs the Windows version on Unity's own Android player (Unity 5.3), with PortHub's patches and its own controller support. PortHub builds the game's app on this device: the first time it downloads Unity's Android player from Unity (about 95 MB). Setting up converts all of the game's shaders, which takes a while. The game's data (about 9 GB) goes to Internal storage/PortHub/<game>/Data, so it needs that much free space there besides the download. Allow storage access when the game asks. The first start takes about 2 minutes while the GPU compiles shaders; later starts are faster. The extras' videos don't play. No Steam achievements or cloud saves. arm64."
+    },
+    {
+      "id": "ff9recomp",
+      "name": "Final Fantasy IX (FF9Recomp)",
+      "game": "Final Fantasy IX",
+      "steamAppIds": [
+        377840
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "bhuiyah/ff9-recomp-android",
+        "tag": "latest",
+        "assetPattern": "^FF9Recomp-.*\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "notes": "FF9Recomp downloads the game from Steam itself (Game files > Download from Steam, signed in with a QR code) and installs Memoria and Moguri. It can also import a game folder."
+    },
+    {
+      "id": "ff8recomp",
+      "name": "Final Fantasy VIII (FF8Recomp)",
+      "game": "Final Fantasy VIII",
+      "aliases": [
+        "FINAL FANTASY VIII - REMASTERED",
+        "Final Fantasy VIII Remastered"
+      ],
+      "steamAppIds": [
+        39150,
+        1026680
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "bhuiyah/ff8-recomp-android",
+        "tag": "latest",
+        "assetPattern": "^FF8Recomp-.*\\.apk$"
+      },
+      "data": {
+        "mode": "none"
+      },
+      "notes": "FF8Recomp downloads the game from Steam itself (Game files > Connect to Steam, signed in with a QR code) and builds it on the device. Works with the 2013 release or the Remastered."
+    },
+    {
+      "id": "acb-android",
+      "name": "Assassin's Creed Brotherhood (ACB Recomp)",
+      "game": "Assassin's Creed Brotherhood",
+      "steamAppIds": [
+        48190
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "zwaetschge/assassins-creed-brotherhood-android",
+        "tag": "latest",
+        "assetPattern": "^AssassinsCreedBrotherhood-Android-.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Assassin's Creed Brotherhood",
+        "include": [
+          "**"
+        ],
+        "requiredFiles": [
+          "ACBSP.exe"
+        ]
+      },
+      "experimental": true,
+      "notes": "Needs the Steam build whose ACBSP.exe matches the README's hash. About 6.5 GB. Android 10+, Vulkan 1.1.",
+      "portSteps": [
+        "Open ACB Recomp with Launch below.",
+        "Tap Import Game Data and pick Internal storage/PortHub/Assassin's Creed Brotherhood."
+      ]
+    },
+    {
+      "id": "protodroid",
+      "name": "Prototype (ProtoDroid)",
+      "game": "Prototype",
+      "steamAppIds": [
+        10150
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "Nazatric/ProtoDroid",
+        "tag": "latest",
+        "assetPattern": "^prototype\\.apk$",
+        "packageName": "com.protodroid"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "Prototype",
+        "include": [
+          "prototypeenginef.dll",
+          "proto_uv.dat",
+          "*.rcf",
+          "*.p3d",
+          "art/**",
+          "audio/**",
+          "scripts/**"
+        ],
+        "requiredFiles": [
+          "proto_uv.dat",
+          "prototypeenginef.dll"
+        ]
+      },
+      "experimental": true,
+      "primary": false,
+      "notes": "Another Prototype port, reading the same Internal storage/Prototype folder as proto-re. Built for Steam build 19788432. Allow file access when it asks, then tap Check Again."
+    },
+    {
+      "id": "re5-recomp",
+      "name": "Resident Evil 5 (RE5 Recomp)",
+      "game": "Resident Evil 5",
+      "aliases": [
+        "Resident Evil 5 Gold Edition"
+      ],
+      "steamAppIds": [
+        21690
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "PedroCavalcanti-coder/RE5-SteamVersion-RecompAndroid",
+        "tag": "newest",
+        "assetPattern": "^re5_port_.*\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Resident Evil 5",
+        "include": [
+          "nativePC_MT/**",
+          "re5dx9.exe"
+        ],
+        "requiredFiles": [
+          "re5dx9.exe"
+        ]
+      },
+      "experimental": true,
+      "notes": "Early (v0.2). Needs a Windows PC: the port's RE5Builder makes the game code from re5dx9.clean.exe (your exe with Steam's DRM wrapper removed). See the port's README. About 12 GB free. Android 10+, Vulkan.",
+      "portSteps": [
+        "On a Windows PC, run RE5Builder from the port's release with your re5dx9.clean.exe, as the README says.",
+        "Open RE5 Recomp with Launch below and follow its setup, picking Internal storage/PortHub/Resident Evil 5 for the game files."
+      ]
+    },
+    {
+      "id": "singularity-recomp",
+      "name": "Singularity (Singularity-recompiled)",
+      "game": "Singularity",
+      "steamAppIds": [
+        42670
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "repo": "cosmo-jar/Singularity-recompiled",
+        "tag": "latest",
+        "assetPattern": "^Singularity_.*\\.apk$"
+      },
+      "data": {
+        "mode": "shared",
+        "target": "Games/Singularity",
+        "include": [
+          "Binaries/**",
+          "RvGame/**",
+          "Engine/**"
+        ],
+        "requiredFiles": [
+          "Binaries",
+          "RvGame"
+        ]
+      },
+      "experimental": true,
+      "notes": "Tested with the GOG release; the Steam one is unverified. Grant All files access when it asks."
+    },
+    {
+      "id": "snap64recomp",
+      "name": "Pokémon Snap (Snap64Recomp)",
+      "game": "Pokémon Snap",
+      "apk": {
+        "repo": "JackandBeans/Snap64Recomp",
+        "tag": "latest",
+        "assetPattern": "^Snap64Recomp-.*-android\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Pokemon Snap"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "PF"
+        ],
+        "sha1": [
+          "edc7c49cc568c045fe48be0d18011c30f393cbaf"
+        ]
+      },
+      "experimental": true,
+      "notes": "US ROM only. Pick it in Internal storage/PortHub/Pokemon Snap when the port asks.",
+      "portSteps": [
+        "Open Snap64Recomp with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Pokemon Snap."
+      ]
+    },
+    {
+      "id": "srw64-marchwind",
+      "name": "Super Robot Wars 64 (Marchwind64)",
+      "game": "Super Robot Wars 64",
+      "aliases": [
+        "Super Robot Taisen 64"
+      ],
+      "apk": {
+        "repo": "dyzz/srw64-recomp",
+        "tag": "newest",
+        "assetPattern": "^Marchwind64-.*-android-arm64\\.apk$"
+      },
+      "data": {
+        "mode": "stage",
+        "target": "PortHub/Super Robot Wars 64"
+      },
+      "backup": {
+        "system": "n64",
+        "n64Ids": [
+          "S4"
+        ]
+      },
+      "experimental": true,
+      "notes": "Japanese ROM, Rev 0 only (other revisions are refused). English translation built in. Pick the ROM in Internal storage/PortHub/Super Robot Wars 64 when the port asks.",
+      "portSteps": [
+        "Open Marchwind64 with Launch below.",
+        "When it asks for your ROM, pick the file in Internal storage/PortHub/Super Robot Wars 64."
+      ]
+    },
+    {
+      "id": "risk-of-rain-2-unity",
+      "verified": true,
+      "name": "Risk of Rain 2 (PortHub Unity runner)",
+      "game": "Risk of Rain 2",
+      "steamAppIds": [
+        632360
+      ],
+      "steam": {
+        "os": "windows",
+        "branches": [
+          "public"
+        ]
+      },
+      "apk": {
+        "packageName": "dev.porthub.ror2"
+      },
+      "data": {
+        "mode": "unity"
+      },
+      "saves": {
+        "cloud": "",
+        "target": "PortHub/Risk of Rain 2"
+      },
+      "unity": {
+        "player": {
+          "version": "2021.3.45f2",
+          "url": "https://download.unity3d.com/download_unity/88f88f591b2e/MacEditorTargetInstaller/UnitySetup-Android-Support-for-Editor-2021.3.45f2.pkg",
+          "sha256": "0e4476332c902ab8800bafbb521f5893ec706daedbb639da07a8fe43e6e9bc49",
+          "size": 586545150,
+          "libs": [
+            "Variations/mono/Release/Libs/armeabi-v7a/libmain.so",
+            "Variations/mono/Release/Libs/armeabi-v7a/libunity.so",
+            "Variations/mono/Release/MonoLibs/armeabi-v7a/libmonobdwgc-2.0.so",
+            "Variations/mono/Release/MonoLibs/armeabi-v7a/libmono-native.so",
+            "Variations/mono/Release/MonoLibs/armeabi-v7a/libMonoPosixHelper.so"
+          ],
+          "patchLibunity": false
+        },
+        "dataDir": "Risk of Rain 2_Data",
+        "packageName": "dev.porthub.ror2",
+        "stubLibs": [
+          "AkSoundEngine",
+          "EOSSDK-Win64-Shipping",
+          "steam_api64",
+          "steam_api",
+          "Rewired_WindowsGamingInput",
+          "Rewired_DirectInput",
+          "NVUnityPlugin",
+          "discord_game_sdk",
+          "crypt32",
+          "kernel32",
+          "user32"
+        ],
+        "akplayer": true,
+        "settings": [
+          "BuildSettings.m_GraphicsAPIs=11",
+          "AudioManager.m_DisableAudio=false"
+        ],
+        "streamingExtras": {
+          "Risk of Rain 2_Data/Plugins/x86_64/AkSoundEngine.dll": "Audio/GeneratedSoundBanks/Windows/AkSoundEngine.dll"
+        },
+        "classLibs": {
+          "version": "2021.3.45f2",
+          "url": "https://download.unity3d.com/download_unity/88f88f591b2e/LinuxEditorInstaller/Unity.tar.xz",
+          "folder": "Editor/Data/MonoBleedingEdge/lib/mono/unityjit-linux/",
+          "digest": "1d286ba194ec0143ca8be6c8094332c61894d349384c7662a0757a16d0190575",
+          "download": 691011584
+        },
+        "gles3": [
+          "Resources/unity_builtin_extra",
+          "resources.assets",
+          "globalgamemanagers.assets",
+          "sharedassets0.assets"
+        ],
+        "gles3Bundles": true,
+        "unityArgs": "-force-gles30",
+        "dataPathInShared": true,
+        "noPadFallbackKeys": true,
+        "env": [
+          "GC_FREE_SPACE_DIVISOR=1"
+        ]
+      },
+      "experimental": true,
+      "notes": "Runs the Windows version on Unity's own Android player, with its Direct3D 11 shaders converted to OpenGL ES 3 and PortHub's patches. PortHub builds the game's app on this device: the first time it downloads Unity's Android player (about 560 MB) and reads part of Unity's Linux Editor download for Mono's libraries (about 690 MB). It copies the game's bundles and sound banks (3.7 GB) to Internal storage/PortHub/Risk of Rain 2 and converts their shaders, which takes a long while the first time; the download itself is 3.9 GB, so keep about 9 GB free. Allow storage access when the game asks. Sound comes from PortHub's own player in place of Wwise. Steam is switched off: single-player only, no achievements, DLC shows as not owned; the cloud button copies your Steam Cloud profiles to the device (download only). Loading takes about two minutes."
+    }
+  ]
+}

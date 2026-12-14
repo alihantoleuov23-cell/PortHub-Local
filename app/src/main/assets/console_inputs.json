@@ -1,0 +1,1419 @@
+{
+ "nycolazs/eowrecomp": {
+  "pick": "file",
+  "needs": "Your .nsp or .xci plus your own Switch's prod.keys. The port extracts what it needs.",
+  "requires": [
+   "switch-prod-keys"
+  ]
+ },
+ "nycolazs/lasrecomp-android-plus": {
+  "pick": "either",
+  "needs": "An .xci or .nsp of v1.0.0 (not .nsz/.xcz) plus your Switch's prod.keys, or the extracted exefs and romfs folders of v1.0.0, 1.0.1 or 1.1.0. Needs about 12 GB free during setup."
+ },
+ "nycolazs/acnhrecomp": {
+  "pick": "folder",
+  "needs": "A folder with the extracted exefs and romfs of your copy with update 3.0.3 applied (in Ryujinx: right-click the game > Extract Data). No .nsp/.xci."
+ },
+ "mamcjr/botwrecompandroid": {
+  "pick": "folder",
+  "needs": "A folder with the extracted exefs and romfs of v1.0.0, 1.6.0, 1.8.2 or 1.9.0. It doesn't open .nsp/.xci or use keys."
+ },
+ "morerokk/mhgurecomp": {
+  "pick": "folder",
+  "needs": "A folder with exefs and romfs of v1.4.0: exefs from the 1.4.0 update, romfs from the base game with the update's files copied over. About 13 GB free."
+ },
+ "gminustwo/primerecomp": {
+  "pick": "folder",
+  "needs": "A folder with the extracted exefs and romfs of v1.0.0 with no updates. No .nsp/.xci."
+ },
+ "bluetufiebugado/supermariowonderrecomp": {
+  "pick": "pc",
+  "needs": "Built on a computer from your v1.0.0 dump (exefs and romfs extracted with nstool) into an APK and a data zip you copy to the phone."
+ },
+ "aoxzh/bayo3-recomp": {
+  "pick": "folder",
+  "needs": "A folder with the extracted ExeFS and RomFS of v1.2.0."
+ },
+ "brandon04gonzalez/p5r-android": {
+  "pick": "file",
+  "needs": "Your .nsp or .xci of v1.0.0 plus prod.keys (and title.keys if your dump needs it). Read in place.",
+  "requires": [
+   "switch-prod-keys"
+  ]
+ },
+ "brandon04gonzalez/nier-android": {
+  "pick": "file",
+  "needs": "Your base game .xci/.nsp, the 1.0.3 update .nsp and prod.keys (title.keys if needed). The port writes about 12 GB.",
+  "requires": [
+   "switch-prod-keys"
+  ]
+ },
+ "khorne-hub/gu-native": {
+  "pick": "folder",
+  "needs": "A folder with the exefs and romfs folders of your copy with the 1.4.0 update."
+ },
+ "aureliob/totk-android": {
+  "pick": "either",
+  "needs": "v1.4.3, either as a decrypted dump (romfs.bin with the update applied plus the ExeFS folder) or the base 1.0.0 .xci/.nsp, the 1.4.3 update .nsp and prod.keys."
+ },
+ "desm0nt/doom-port": {
+  "pick": "pc",
+  "needs": "Prepared on a computer: put the base game and update v262144 (.nsp/.nsz/.xci/.xcz) and prod.keys in put-game-files-here/, run setup.bat, then copy work/DOOM Mobile to the phone's Download folder."
+ },
+ "desm0nt/diablo3-port": {
+  "pick": "pc",
+  "needs": "Prepared on a computer: put the base game and update v1441792 (.nsp/.nsz/.xci/.xcz) and prod.keys in put-game-files-here/, run setup.bat, then copy work/Diablo3Mobile to the phone's Download folder."
+ },
+ "desm0nt/torchlight2-port": {
+  "pick": "pc",
+  "needs": "Prepared on a computer: put the base game and update v327680 (.nsp/.nsz/.xci/.xcz) and prod.keys in put-game-files-here/, run setup.bat, then copy work/Torchlight2Mobile to the phone's Download folder."
+ },
+ "p1r4n351/oot-android": {
+  "pick": "pc",
+  "needs": "Your own Switch 2 dump, prepared on a computer (the on-phone setup isn't bundled yet)."
+ },
+ "p1r4n351/hwaoc-android": {
+  "pick": "pc",
+  "needs": "v1.3.0, prepared on a computer with Python (patched code modules and a merged RomFS image), then copied to the device with adb."
+ },
+ "p1r4n351/botw-android": {
+  "pick": "pc",
+  "needs": "v1.6.0, prepared on a computer with Python, then copied to Android/data/io.github.p1r4n351.botw/files with adb."
+ },
+ "iamwilmar/xenoblade3-recomp": {
+  "pick": "folder",
+  "needs": "A folder with the extracted ExeFS and RomFS (tested with v2.2.0) with the same update applied. DLC RomFS optional. No .nsp/.xci."
+ },
+ "timbo722/zlaa": {
+  "pick": "folder",
+  "needs": "A folder with the exefs and romfs folders of v1.0.0, 1.0.1 or 1.1.0. .nsp/.xci won't work."
+ },
+ "cowkillers/i-am-setsuna-nx2android": {
+  "pick": "pc",
+  "needs": "Built with nx2android on a computer from your .nsp dump; the data pack is then imported in the launcher."
+ },
+ "cowkillers/letsgo-recomp-android": {
+  "pick": "file",
+  "needs": "Your .nsp; the app's importer extracts exefs and romfs from it."
+ },
+ "elkiro1311/smrpg-recompiled-android": {
+  "pick": "pc",
+  "needs": "The extracted exefs and romfs of v1.0.0 plus game code (lasgame.so) built on a computer, copied into Android/data/org.smrpgrecomp.android/files/extracted/."
+ },
+ "iamwilmar/catherine-recomp": {
+  "pick": "folder",
+  "needs": "A folder with the extracted ExeFS (complete, including subsdk0) and RomFS with the same update applied (tested with v1.0.0). No .nsp/.xci."
+ },
+ "iamwilmar/disco-recomp": {
+  "pick": "folder",
+  "needs": "A folder with the extracted ExeFS and RomFS with update 1.0.9 applied. No .nsp/.xci."
+ },
+ "iamwilmar/mhrise-recomp": {
+  "pick": "folder",
+  "needs": "A folder with the extracted ExeFS and RomFS with update 16.0.1 applied; DLC RomFS (Sunbreak) optional. No .nsp/.xci."
+ },
+ "iamwilmar/mhs2-recomp": {
+  "pick": "folder",
+  "needs": "A folder with the extracted ExeFS (complete, including subsdk0) and RomFS with the same update applied (tested with v1.5.2). No .nsp/.xci."
+ },
+ "iamwilmar/nier-recomp": {
+  "pick": "folder",
+  "needs": "A folder with the extracted ExeFS and RomFS with update 1.0.2 applied. No .nsp/.xci."
+ },
+ "iamwilmar/p5r-recomp": {
+  "pick": "folder",
+  "needs": "A folder with the extracted ExeFS and RomFS with the same update applied (tested with v1.0.0). No .nsp/.xci."
+ },
+ "iamwilmar/xenoblade-recomp": {
+  "pick": "folder",
+  "needs": "A folder with the extracted ExeFS and RomFS with update 1.1.2 applied. No .nsp/.xci."
+ },
+ "mekcck/mhgu-relink": {
+  "pick": "folder",
+  "needs": "A folder with the exefs and romfs of your copy (with the 1.4.0 update)."
+ },
+ "kvse/dsr-native": {
+  "pick": "either",
+  "needs": "Your .nsp/.xci (plus the optional v1.0.3 update) and prod.keys, which the app extracts; or a folder with the extracted romfs and exefs (plus movww and movjp)."
+ },
+ "peiikai/retri": {
+  "pick": "folder",
+  "needs": "A folder with the extracted exefs and romfs of v1.0.0, 1.0.1 or 1.0.2."
+ },
+ "todwang96/rhythm-heaven-android": {
+  "pick": "pc",
+  "needs": "Prepared on a computer: exefs (main, sdk) and a romfs.img extracted from your v0 .xci/.nsp with your keys, packed for the launcher."
+ },
+ "belmantegu/supermariowonderrecomp": {
+  "pick": "gone",
+  "needs": ""
+ },
+ "printffriendo/skyrecomp-android": {
+  "pick": "gone",
+  "needs": ""
+ },
+ "redzerogotcha/bluedroid": {
+  "pick": "file",
+  "needs": "ISO images of your discs (US/EU release)."
+ },
+ "cyberlifeyt/mw2-crossplay": {
+  "pick": "file",
+  "needs": "An .iso (or .7z/.zip of it) of MW2 v1.0.557, USA or Europe. It looks in Download/."
+ },
+ "nahalewski/dbzbl-android-lan": {
+  "pick": "file",
+  "needs": "Your USA .iso, or a .zip of the extracted USA game files."
+ },
+ "dfdx047/dragon-burst": {
+  "pick": "either",
+  "needs": "Your USA .iso, or the extracted folder (default.xex and LONG2DATA/)."
+ },
+ "deivid22srk/pinyon-shift-android": {
+  "pick": "pc",
+  "needs": "Prepared on a Windows PC: drop your disc's ISO on PinyonShiftLauncher.exe."
+ },
+ "arcanite24/pinyon-shift": {
+  "pick": "pc",
+  "needs": "Prepared on a Windows PC: drop your disc's ISO (or an unmodified extracted folder) on PinyonShiftLauncher.exe."
+ },
+ "moddedrounds/rb2-android": {
+  "pick": "file",
+  "needs": "The .iso of your own disc."
+ },
+ "moddedrounds/thp8-android": {
+  "pick": "file",
+  "needs": "The .iso of your own disc (no need to extract it)."
+ },
+ "birabittoh/eternalsonatareprise": {
+  "pick": "either",
+  "needs": "Your Xbox 360 or PS3 disc image, or the extracted folder."
+ },
+ "gabrick75/fh2-recompiled": {
+  "pick": "file",
+  "needs": "Your disc image (.iso)."
+ },
+ "mpesmpek/fh2-recompiled-android": {
+  "pick": "file",
+  "needs": "Your disc image (.iso)."
+ },
+ "jeffory/goldeneye-recomp": {
+  "pick": "manual",
+  "needs": "Your own GoldenEye 007 XBLA game files, put in the app's assets/ folder."
+ },
+ "ozordi/libertyrecomp": {
+  "pick": "either",
+  "needs": "Your .iso, the extracted folder or the XContent package."
+ },
+ "vaduur/libertyrecompandroid": {
+  "pick": "file",
+  "needs": "The USA (NTSC-U) disc as an .iso. The PAL title update is rejected."
+ },
+ "masterllgod/naruto-rise-of-a-ninja-port-nativo": {
+  "pick": "folder",
+  "needs": "The game folder with default.xex from the North American disc (the README lists the exact hash).",
+  "iso": true
+ },
+ "masterllgod/naruto-the-broken-bond-port-nativo": {
+  "pick": "folder",
+  "needs": "The game folder with default.xex (any region, but the hash must match the README).",
+  "iso": true
+ },
+ "masterllgod/naruto-storm-2-port-nativo": {
+  "pick": "folder",
+  "needs": "The game folder with default.xex from the NTSC-U or NTSC-J disc (not PAL; the README lists the hash).",
+  "iso": true
+ },
+ "masterllgod/naruto-storm-3-full-burst-port-nativo": {
+  "pick": "folder",
+  "needs": "The game folder with default.xex from the North American disc (the README lists the hash).",
+  "iso": true
+ },
+ "masterllgod/naruto-storm-generations-port-nativo": {
+  "pick": "folder",
+  "needs": "The game folder with default.xex from the North American disc (the README lists the hash).",
+  "iso": true
+ },
+ "masterllgod/naruto-storm-revolution-port-nativo": {
+  "pick": "folder",
+  "needs": "The game folder with default.xex from the NTSC-U disc (not PAL or Japanese; the README lists the hash).",
+  "iso": true
+ },
+ "deivid22srk/naughtybear-restuff-android": {
+  "pick": "file",
+  "needs": "The .iso of Naughty Bear Gold Edition, read in place."
+ },
+ "codepdbh/nfsmw-android": {
+  "pick": "manual",
+  "needs": "Your disc image (.iso) of the PAL Spain edition (Xbox 360); the port is built for that edition's executable.",
+  "iso": true,
+  "extractTo": "nsfmw-androidevolved"
+ },
+ "madelrandel-blip/nfsmw-recompiled": {
+  "pick": "either",
+  "needs": "The PAL Spanish or USA .iso, or the extracted folder."
+ },
+ "innersargento/renut-android": {
+  "pick": "pc",
+  "needs": "The European edition, prepared on a computer with tools/prepare.py from your ISO or game folder."
+ },
+ "andrewnakas/skate3-android": {
+  "pick": "file",
+  "needs": "Your Skate 3 .iso; the app extracts about 6 GB."
+ },
+ "buku313/skate3-mobile": {
+  "pick": "file",
+  "needs": "Your Skate 3 .iso; the app extracts and verifies it."
+ },
+ "darchap/skate3-port": {
+  "pick": "file",
+  "needs": "Your Skate 3 .iso, then the title update. About 8 GB free."
+ },
+ "player124413/sonic-generations-recomp": {
+  "pick": "either",
+  "needs": "Your ISO/XISO or the extracted folder with default.xex, plus the .xexp title update."
+ },
+ "sansnope/unleashedrecomp-android": {
+  "pick": "either",
+  "needs": "Your Xbox 360 dump as a .zip or a folder."
+ },
+ "codepdbh/el-chavo-kart-android": {
+  "pick": "pc",
+  "needs": "Built on a computer from your extracted copy (default.xex with the hash in the README)."
+ },
+ "jayeldragon/blue-dragon-android": {
+  "pick": "file",
+  "needs": "Your disc images; the app installs them disc by disc."
+ },
+ "steprant/lostodysseyrecomp-android": {
+  "pick": "either",
+  "needs": "An extracted game folder, default.xex, an ISO or GOD data."
+ },
+ "jauidev/gears3recomp": {
+  "pick": "either",
+  "needs": "The game's ISO or the extracted disc folder."
+ },
+ "jauidev/gearsrecomp": {
+  "pick": "either",
+  "needs": "The game's ISO or the extracted disc folder."
+ },
+ "jauidev/halo3recomp": {
+  "pick": "either",
+  "needs": "The game's ISO or the extracted disc folder."
+ },
+ "xhyn-ph/xhyn-v-reborn": {
+  "pick": "folder",
+  "needs": "A compatible GTA V game-data folder."
+ },
+ "1nsec/naruto-the-broken-bond-android-port": {
+  "pick": "file",
+  "needs": "Your disc image (.iso), read in place."
+ },
+ "eddygamedev/bioshock1-native-recomp": {
+  "pick": "file",
+  "needs": "The World Release ISO (title 545407D8)."
+ },
+ "kijenp/nier-gestalt-port": {
+  "pick": "either",
+  "needs": "Your .iso or the folder with default.xex, read in place."
+ },
+ "lazaer-yzy/ds2-sotfs-recomp": {
+  "pick": "file",
+  "needs": "The disc 1 ISO (extracted, about 5.5 GB), then the disc 2 ISO for the DLC."
+ },
+ "lazaer-yzy/ff13-lr-recomp": {
+  "pick": "file",
+  "needs": "The USA disc as an .iso."
+ },
+ "meller2/pgr4-android": {
+  "pick": "either",
+  "needs": "The extracted folder (default.xex at its root) or the .iso."
+ },
+ "andrewnakas/gtav-recomp": {
+  "pick": "either",
+  "needs": "Disc 1 (Install) and Disc 2 (Play) as ISOs or extracted folders, plus Title Update 27."
+ },
+ "deivid22srk/redahm-android": {
+  "pick": "manual",
+  "needs": "Your Destroy All Humans! Path of the Furon (USA) disc image (.iso). About 6 GB.",
+  "iso": true,
+  "extractTo": "redahm/game"
+ },
+ "dfdx047/dragonblast": {
+  "pick": "file",
+  "needs": "The USA Rev 1 .iso; the app extracts about 5.4 GB."
+ },
+ "dfdx047/zandatsu": {
+  "pick": "file",
+  "needs": "The .iso of Metal Gear Rising: Revengeance (USA, Europe). About 8 GB free."
+ },
+ "gabrielbskk/mcla-recomp-rv": {
+  "pick": "folder",
+  "needs": "The 13 game files extracted from Midnight Club: Los Angeles Complete Edition (about 6.2 GB)."
+ },
+ "ismaelbarbosadossantos100-hub/pes2013-android": {
+  "pick": "folder",
+  "needs": "The folder with default.xex.",
+  "iso": true
+ },
+ "mabencs/dragon-age-origins-recomp-android-duo": {
+  "pick": "file",
+  "needs": "The disc image (.iso, media ID 186A1115), plus the Ultimate Edition disc 2 .iso for Awakening and DLC."
+ },
+ "udarmolota/xdroid360": {
+  "pick": "file",
+  "needs": "The disc image (.iso, or a .zip with it)."
+ },
+ "yassinsolim/cod4-recomp": {
+  "pick": "file",
+  "needs": "Your disc as an .iso; the game plays from it."
+ },
+ "yassinsolim/mw2-recomp": {
+  "pick": "file",
+  "needs": "Your disc as an .iso; the game plays from it."
+ },
+ "yassinsolim/mw3-recomp": {
+  "pick": "file",
+  "needs": "Your disc as an .iso; the game plays from it."
+ },
+ "poglyadyi/dirt2-android-arm64": {
+  "pick": "manual",
+  "needs": "The PC version: copy your Dirt 2 folder (with dirt2_game.exe) into the app's files/Dirt 2."
+ },
+ "windroid-emu/dantes-inferno-android": {
+  "pick": "gone",
+  "needs": ""
+ },
+ "hdmaniak/dishsoap": {
+  "pick": "gone",
+  "needs": ""
+ },
+ "jameriquiah/2ship2harkinian": {
+  "pick": "file",
+  "needs": "Your Majora's Mask ROM (check it at 2ship.equipment)."
+ },
+ "linkzenic/2ship2harkinian-android": {
+  "pick": "file",
+  "needs": "Your Majora's Mask ROM (.z64); the app builds mm.o2r from it."
+ },
+ "waterdish/2ship2harkinian-android": {
+  "pick": "file",
+  "needs": "Your Majora's Mask US ROM (.z64); the app builds mm.o2r from it."
+ },
+ "alondero/aerogauge-recomp": {
+  "pick": "file",
+  "needs": "The USA or Japanese Rev A ROM (.z64/.v64/.n64)."
+ },
+ "alondero/automobililamborghini-recomp": {
+  "pick": "file",
+  "needs": "The North American cartridge dump (.z64 or .n64)."
+ },
+ "8cee/banjorecomp-android": {
+  "pick": "file",
+  "needs": "Your Banjo-Kazooie ROM."
+ },
+ "aureliob/banjorecomp-android": {
+  "pick": "file",
+  "needs": "Your Banjo-Kazooie ROM."
+ },
+ "sergiomanzur/cvlod_recomp": {
+  "pick": "file",
+  "needs": "The stock Castlevania: Legacy of Darkness ROM (.z64)."
+ },
+ "codepdbh/cbfd-recompiled-android-evolved": {
+  "pick": "file",
+  "needs": "The US ROM in big-endian .z64."
+ },
+ "deivid22srk/dk64-recomp-android": {
+  "pick": "file",
+  "needs": "Your Donkey Kong 64 ROM (.z64/.n64/.v64)."
+ },
+ "citrongames/dora64-3": {
+  "pick": "file",
+  "needs": "The revision 0 ROM: a 16 MiB big-endian .z64."
+ },
+ "zorkats/g-diffuser": {
+  "pick": "file",
+  "needs": "Your F-Zero X ROM (and Expansion Kit disk if you have it)."
+ },
+ "harbourmasters/ghostship": {
+  "pick": "file",
+  "needs": "The US or JP ROM in .z64."
+ },
+ "izzy2lost/ghostship": {
+  "pick": "file",
+  "needs": "The US or JP ROM in .z64."
+ },
+ "ogdanimal/goemon64recomp-android": {
+  "pick": "file",
+  "needs": "Your Mystical Ninja Starring Goemon ROM."
+ },
+ "igawa6/harvestmoon64recomp": {
+  "pick": "file",
+  "needs": "The North American ROM (.z64/.v64/.n64)."
+ },
+ "ogdanimal/hybridheaven-recomp": {
+  "pick": "file",
+  "needs": "The retail Hybrid Heaven (USA) ROM."
+ },
+ "izzy2lost/lighthouse": {
+  "pick": "file",
+  "needs": "A supported retail ROM (the README lists the SHA-1s)."
+ },
+ "devzer0d4y/megaman64recompiled-mobile": {
+  "pick": "file",
+  "needs": "The Mega Man 64 USA ROM."
+ },
+ "chris43123/paperboat": {
+  "pick": "file",
+  "needs": "The Paper Mario (USA) ROM; assets are extracted on the device."
+ },
+ "izzy2lost/perfect_dark": {
+  "pick": "file",
+  "needs": "The NTSC ROM, named pd.ntsc-final.z64."
+ },
+ "mr4xd3mn/perfect-dark-android": {
+  "pick": "file",
+  "needs": "The NTSC ROM, named pd.ntsc-final.z64."
+ },
+ "mikesemicolond/roguesquadron64recomp": {
+  "pick": "file",
+  "needs": "Rogue Squadron (USA v1.0) as .z64/.v64/.n64."
+ },
+ "harbourmasters/shipwright": {
+  "pick": "file",
+  "needs": "A supported Ocarina of Time ROM (check it at ship.equipment)."
+ },
+ "linkzenic/shipwright-android": {
+  "pick": "file",
+  "needs": "A supported Ocarina of Time ROM; pick it when the app asks to extract game data."
+ },
+ "linkzenic/shipwright-ports": {
+  "pick": "file",
+  "needs": "A supported Ocarina of Time ROM; pick it when the app asks to extract game data."
+ },
+ "izzy2lost/spaghettikart": {
+  "pick": "file",
+  "needs": "The US ROM in .z64."
+ },
+ "n0madic/starcraft64-recomp": {
+  "pick": "pc",
+  "needs": "You build the app yourself on a computer from your StarCraft 64 (USA) ROM; there are no prebuilt APKs."
+ },
+ "izzy2lost/starship": {
+  "pick": "file",
+  "needs": "The US 1.0 or 1.1 ROM in .z64."
+ },
+ "hllartyparty/waverace64recompforandroid": {
+  "pick": "file",
+  "needs": "The Wave Race 64 (USA) Rev A / v1.1 ROM."
+ },
+ "linkzenic/zelda64recomp-android": {
+  "pick": "file",
+  "needs": "The North American Majora's Mask ROM."
+ },
+ "dguillot-gh/star-wars-racer-recomp": {
+  "pick": "file",
+  "needs": "The USA cartridge dump (.z64; the README lists the SHA-1)."
+ },
+ "kardeiro/snowboardkids2-recomp-android": {
+  "pick": "file",
+  "needs": "The US ROM of Snowboard Kids 2."
+ },
+ "mgzeroes/robotron64recompiled": {
+  "pick": "file",
+  "needs": "Your Robotron 64 ROM."
+ },
+ "frostie77/tooie-recompiled": {
+  "pick": "file",
+  "needs": "The USA ROM."
+ },
+ "sergiomanzur/project-midas": {
+  "pick": "file",
+  "needs": "The USA cartridge, as baserom.u.z64."
+ },
+ "zwaetschge/acgc-android-port": {
+  "pick": "file",
+  "needs": "Animal Crossing USA (GAFE01, Rev 0) as .iso, .gcm, .ciso or .nkit.iso."
+ },
+ "chrissotraidis/bluewake": {
+  "pick": "file",
+  "needs": "Your Wind Waker disc image (.iso or .gcm). Convert a .rvz to ISO in Dolphin first."
+ },
+ "twilitrealm/dusklight": {
+  "pick": "file",
+  "needs": "Your Twilight Princess disc image (.iso)."
+ },
+ "igawa6/dusklight": {
+  "pick": "file",
+  "needs": "Your Twilight Princess disc image (.iso)."
+ },
+ "iirg4x/mp6-native-port": {
+  "pick": "pc",
+  "needs": "Prepared on a computer: setup.bat --disc with your Mario Party 6 (USA) ISO or extracted folder."
+ },
+ "ssunnking/open-nectar---pikmin-native-pc-mobile-port": {
+  "pick": "file",
+  "needs": "Your Pikmin disc image; it's verified and extracted (about 1 GB)."
+ },
+ "please-be-nice/shipwright-android": {
+  "pick": "file",
+  "needs": "A supported Ocarina of Time (GameCube) ROM."
+ },
+ "waterdish/shipwright-android": {
+  "pick": "file",
+  "needs": "A supported Ocarina of Time ROM."
+ },
+ "jbcgames/sms-android": {
+  "pick": "manual",
+  "needs": "Super Mario Sunshine USA (GMSE01) as an .iso, ideally named GMSE01.iso, in a common storage folder; the game finds it."
+ },
+ "teclilla18/sonic-riders-recomp": {
+  "pick": "pc",
+  "needs": "Built on a Windows PC from your Sonic Riders (USA) disc image (.iso or .rvz)."
+ },
+ "slex2jf/project-tandem--android": {
+  "pick": "file",
+  "needs": "Your disc image (.iso)."
+ },
+ "llcoolt/paper-cut": {
+  "pick": "file",
+  "needs": "Your disc image (.iso, .gcm or .rvz)."
+ },
+ "manuk-bulan/manuk-cubeevil4-android": {
+  "pick": "manual",
+  "needs": "Put disc 1 and disc 2 (.iso, .gcm, .nkit.iso, .rvz or a Dolphin extract) in ManukCubeEvil4/disc1 and ManukCubeEvil4/disc2."
+ },
+ "st4rwhx/resident-evil-4-native-port": {
+  "pick": "file",
+  "needs": "Your GameCube disc image (.iso, .gcm or .rvz)."
+ },
+ "cailet0422/afe-port": {
+  "pick": "file",
+  "needs": "Dōbutsu no Mori e+ Rev 1 (GAEJ01) as .iso, .ciso or .gcm."
+ },
+ "chrissotraidis/kartpad": {
+  "pick": "either",
+  "needs": "An extracted folder (Dolphin: Extract Entire Disc, keep the DATA folder) or your .iso."
+ },
+ "dorpxp/driftdroid": {
+  "pick": "file",
+  "needs": "The PAL disc (RMCP01); the app verifies and extracts it (a few GB)."
+ },
+ "witherblitz/nsmb-wii-multiplayer-recompilation": {
+  "pick": "pc",
+  "needs": "Your disc (revision 1), extracted with Dolphin on a computer."
+ },
+ "witherblitz/nsmb-wii-recompilation": {
+  "pick": "pc",
+  "needs": "Your disc (revision 1), extracted with Dolphin on a computer."
+ },
+ "potatorecomp/b2hwii-android": {
+  "pick": "file",
+  "needs": "Your disc image (.iso or .rvz, Wii NTSC-J RBSJ08)."
+ },
+ "potatorecomp/re4wii-android": {
+  "pick": "file",
+  "needs": "Your disc image (.iso or .rvz, Wii NTSC-U RB4E08)."
+ },
+ "mildrain479/pokepark-2-wiicompiled": {
+  "pick": "file",
+  "needs": "Your disc image (ISO, RVZ, WBFS, WIA or CISO), read in place."
+ },
+ "eliasm4r/wondersbeyondrecomp": {
+  "pick": "pc",
+  "needs": "Built on a PC from your European (S2LP01) disc image (.iso, .rvz or .wbfs)."
+ },
+ "rodoly/harvestmoonanimalparaderecomp": {
+  "pick": "pc",
+  "needs": "Built on a PC with play.cmd from your USA (RBIEE9) rev 1 disc image."
+ },
+ "nycolazs/windwakerhd-android-plus": {
+  "pick": "file",
+  "needs": "Your Wii U disc dump (.wud/.wux with its keys) or a Cemu .wua archive. About 2 GB free."
+ },
+ "zeromatrixx/windwakerhd-android-plus": {
+  "pick": "file",
+  "needs": "Your Wii U disc dump (.wud/.wux with its keys) or a Cemu .wua archive. About 2 GB free."
+ },
+ "greennaugahyde/zeldawwhdrecompandroid": {
+  "pick": "file",
+  "needs": "Your Wii U disc image (.wud/.wux with its keys) or a Cemu .wua archive."
+ },
+ "ssunnking/zeldawwhdrecompandroid---enhanced": {
+  "pick": "file",
+  "needs": "Your Wii U disc image (.wud/.wux) with its keys."
+ },
+ "qret/zeldawwhd-android": {
+  "pick": "file",
+  "needs": "Your Wii U dump (.wua, or a disc image with keys)."
+ },
+ "belmantegu/3dworldrecomp": {
+  "pick": "either",
+  "needs": "Your EUR Rev 1 dump: .wux/.wud with keys.txt, a .wua, or a folder."
+ },
+ "huevoman77/redu": {
+  "pick": "file",
+  "needs": "Your disc image (.wud/.wux) plus the disc key and common key."
+ },
+ "openport-labs/galaxy-android": {
+  "pick": "gone",
+  "needs": ""
+ },
+ "ranggacasper/black-android": {
+  "pick": "manual",
+  "needs": "Your Black disc image (.iso), USA or Europe.",
+  "iso": true,
+  "extractTo": "Black"
+ },
+ "bnunu/halo-ce-universal": {
+  "pick": "file",
+  "needs": "Your Halo disc image (.xiso or .iso, any version); it extracts maps/."
+ },
+ "cybersecurity/halo-ce-universal": {
+  "pick": "file",
+  "needs": "Your Halo disc image (.xiso or .iso, any version); it extracts maps/."
+ },
+ "thelinkin3000/halo-ce-universal": {
+  "pick": "file",
+  "needs": "Your Halo disc image (.xiso or .iso, any region); it unpacks about 1.7 GB."
+ },
+ "thellamanet/halo-ce-android": {
+  "pick": "file",
+  "needs": "Your Halo disc image (.xiso or .iso, any version); it extracts maps/."
+ },
+ "fulgernet/halo-ce-android": {
+  "pick": "file",
+  "needs": "Your Halo disc image (.xiso or .iso, any version); it extracts maps/."
+ },
+ "opencommunityedition/opence": {
+  "pick": "file",
+  "needs": "Your Halo disc image (.xiso or .iso, any version); it extracts maps/."
+ },
+ "r0mn-creator/halo-ce-universal-fork": {
+  "pick": "file",
+  "needs": "Your Halo disc image (.xiso or .iso, any version); it extracts maps/."
+ },
+ "chupathingyce/chupathingyce": {
+  "pick": "file",
+  "needs": "Your Halo disc image (.iso or .xiso, any region)."
+ },
+ "moistman42069/haloce-decompremix-vr-pc-android": {
+  "pick": "file",
+  "needs": "Your Halo ISO/XISO, imported under Game Data."
+ },
+ "kaikoclanworth1/buffy-chaos-bleeds-pc": {
+  "pick": "file",
+  "needs": "Your Xbox disc image (.iso or .xiso), PAL or NTSC."
+ },
+ "wannamingo/doaxbv": {
+  "pick": "file",
+  "needs": "The original USA ISO, or a supported ZIP of the game files."
+ },
+ "jumatt/jetsetradiofuture-unleashed": {
+  "pick": "either",
+  "needs": "Your game files or a disc image (.iso), which it unpacks once."
+ },
+ "fulgernet/repop": {
+  "pick": "either",
+  "needs": "A game folder, or your ISO to install."
+ },
+ "ranggacasper/shaolinmonks-android": {
+  "pick": "manual",
+  "needs": "Your Shaolin Monks disc image (.iso), USA or Europe.",
+  "iso": true,
+  "extractTo": "ShaolinMonks"
+ },
+ "cowkillers/darkwatch-android": {
+  "pick": "pc",
+  "needs": "Built on a computer from the default.xbe in your Darkwatch (USA) ISO."
+ },
+ "m1lt0n3r2431/007-project-russia": {
+  "pick": "pc",
+  "needs": "Built on a computer from default.xbe and its data folders (or the .iso), USA or Europe."
+ },
+ "unknuwprojects/thps4-android-releases": {
+  "pick": "manual",
+  "needs": "Your Tony Hawk's Pro Skater 4 disc image (.iso).",
+  "iso": true,
+  "extractTo": "THPS4"
+ },
+ "chizuui/carbon-android": {
+  "pick": "manual",
+  "needs": "Your Need for Speed: Carbon (Xbox) disc image (.iso).",
+  "iso": true,
+  "extractTo": "Carbon"
+ },
+ "ekosaputro14/genma-recomp-android": {
+  "pick": "manual",
+  "needs": "Your Genma Onimusha disc image (.iso or .xiso).",
+  "iso": true,
+  "extractTo": "GenmaOnimusha"
+ },
+ "genissonemilio/futurama-android": {
+  "pick": "file",
+  "needs": "Your Xbox ISO of Futurama, NTSC-U or PAL (not the PS2 one)."
+ },
+ "potatorecomp/cgt-xberecomp": {
+  "pick": "manual",
+  "needs": "Your USA disc image (.iso).",
+  "iso": true,
+  "extractTo": "CGT"
+ },
+ "potatorecomp/defjam-ffny-android": {
+  "pick": "manual",
+  "needs": "Your Def Jam: Fight for NY (USA) disc image (.iso).",
+  "iso": true,
+  "extractTo": "DefJam"
+ },
+ "contatg/def-jam-android-native-port": {
+  "pick": "manual",
+  "needs": "Your Def Jam: Fight for NY disc image (.iso); the port wants all of the disc's files, which extracting gives it.",
+  "iso": true,
+  "extractTo": "DefJamFFNY/game"
+ },
+ "potatorecomp/underground-2-android": {
+  "pick": "manual",
+  "needs": "Your Need for Speed: Underground 2 (USA) disc image (.iso).",
+  "iso": true,
+  "extractTo": "Underground2"
+ },
+ "ranggacasper/mostwanted-android": {
+  "pick": "manual",
+  "needs": "Your Need for Speed: Most Wanted Black Edition (USA) disc image (.iso).",
+  "iso": true,
+  "extractTo": "MostWanted"
+ },
+ "bang-ijall/mostwanted-android": {
+  "pick": "file",
+  "needs": "Your Xbox ISO (Redump or XISO); it's copied into the app."
+ },
+ "raykafpp/bmx-xxx-recomp-android": {
+  "pick": "file",
+  "needs": "Your .iso, or a .zip of the extracted game."
+ },
+ "unknuwprojects/black-continue": {
+  "pick": "manual",
+  "needs": "Your Black disc image (.iso), USA or Europe.",
+  "iso": true,
+  "extractTo": "Black"
+ },
+ "almost-drowned-rat/orta-recompiled-android": {
+  "pick": "file",
+  "needs": "Your Panzer Dragoon Orta (Europe) .iso. About 7 GB free during the first start."
+ },
+ "almost-drowned-rat/thps2x-recompiled-android": {
+  "pick": "file",
+  "needs": "Your Tony Hawk's Pro Skater 2X (USA) .iso. About 3 GB free during the first start."
+ },
+ "rashevskyv/conker-lr-recomp": {
+  "pick": "pc",
+  "needs": "Built on a computer from your disc, extracted with extract-xiso."
+ },
+ "datfooldive/dw5-android": {
+  "pick": "manual",
+  "needs": "Your Dynasty Warriors 5 (USA) disc image (.iso).",
+  "iso": true,
+  "extractTo": "DW5"
+ },
+ "tmcleroy/soulcalibur2-recomp": {
+  "pick": "either",
+  "needs": "Your Soulcalibur II (USA) Xbox .iso, or the Default.xbe among the extracted files."
+ },
+ "vzepec/ac3-decomp": {
+  "pick": "file",
+  "needs": "Your Ace Combat 3 disc image."
+ },
+ "sergiomanzur/symphonyrecomp": {
+  "pick": "file",
+  "needs": "The North American release as .cue with its .bin tracks."
+ },
+ "matteo842/crashbandicoot-launcher": {
+  "pick": "file",
+  "needs": "Crash Bandicoot (USA, SCUS-94900) as .chd, or .cue with its .bin."
+ },
+ "simon358/ctr-native-android": {
+  "pick": "manual",
+  "needs": "A single-track raw .bin (MODE2/2352) named ctr-u.bin in the app's assets."
+ },
+ "lordingard/sacredstonesrecomp": {
+  "pick": "file",
+  "needs": "Your Fire Emblem: The Sacred Stones ROM."
+ },
+ "elprogramadorloco-arch/korokoro-recomp": {
+  "pick": "manual",
+  "needs": "Copy your .chd (or .cue and .bin) into the data folder."
+ },
+ "deivid22srk/rechan-android": {
+  "pick": "file",
+  "needs": "Your disc image (.bin or .iso)."
+ },
+ "igawa6/tomba2recompds": {
+  "pick": "file",
+  "needs": "Tomba! 2 (USA, SCUS-94454) as .chd, or .cue with its .bin."
+ },
+ "omarma/tekken3-expanded": {
+  "pick": "file",
+  "needs": "Your Tekken 3 disc image (plus optional arcade ROM sets)."
+ },
+ "bhuiyah/ff9-recomp-android": {
+  "pick": "folder",
+  "needs": "Your PC (Steam) copy's game folder, imported in the app."
+ },
+ "eddygamedev/contralow-android-recomp": {
+  "pick": "file",
+  "needs": "Your .cue with all its track .bin files."
+ },
+ "mxalfredo/dw3_port": {
+  "pick": "file",
+  "needs": "The En/Fr/De/Es/It disc as .cue and .bin, or a single .bin."
+ },
+ "al4xdev/digimon-world-3-definitive-edition": {
+  "pick": "file",
+  "needs": "The raw .bin and .cue (MODE2/2352; the README lists the SHA-1)."
+ },
+ "theyellowbee/silent-hill-dualscreen": {
+  "pick": "manual",
+  "needs": "Copy your .bin and .cue into the Download/gamedata folder."
+ },
+ "jake-r-r-w/crash_bash_decomp": {
+  "pick": "file",
+  "needs": "Crash Bash (USA) as .bin (with its .cue) or .iso."
+ },
+ "ramarivansyah/hmbtn-nativeport": {
+  "pick": "file",
+  "needs": "Your Harvest Moon: Back to Nature disc image."
+ },
+ "nathanialf/ico-pc": {
+  "pick": "file",
+  "needs": "Your ICO disc as .iso, .chd or .bin with its .cue."
+ },
+ "codepdbh/nfsu1-recompiled": {
+  "pick": "file",
+  "needs": "Your own NFS Underground disc image."
+ },
+ "silentsudin/roadtripadventure-recomp": {
+  "pick": "file",
+  "needs": "Road Trip (USA, SLUS-20398) as .cue/.bin, .iso or .chd. About 2 GB free."
+ },
+ "dfdx047/tenkaichi3decompandroid": {
+  "pick": "file",
+  "needs": "Each game's .iso (USA BT3 SLUS-21678 and the others the README lists)."
+ },
+ "matt-pulsipher/gt3-revisited": {
+  "pick": "file",
+  "needs": "Your disc image (.iso or .chd), read in place."
+ },
+ "jjmhalew/rampagere": {
+  "pick": "pc",
+  "needs": "Built on a computer from your Europe .iso (build.ps1 -Iso)."
+ },
+ "do-nda/arm-turismo4": {
+  "pick": "pc",
+  "needs": "Built on a computer from your game.iso."
+ },
+ "aidp2/tssm-ports": {
+  "pick": "folder",
+  "needs": "The game files from your disc (Xbox, or a GameCube disc's files folder extracted with Dolphin)."
+ },
+ "almost-drowned-rat/zoe-recompiled-android": {
+  "pick": "file",
+  "needs": "Your Zone of the Enders (USA, SLUS-20148) .iso."
+ },
+ "owaissseeee/godhand-android-port": {
+  "pick": "file",
+  "needs": "Your God Hand (USA, SLUS-21503) ISO."
+ },
+ "thebardockgames/precursor": {
+  "pick": "file",
+  "needs": "Your disc's ISO for each Jak game."
+ },
+ "ducvd89/bloodborne-android": {
+  "pick": "either",
+  "needs": "The base game PKG and 1.09 update PKG, or the extracted game folder."
+ },
+ "zfitness/gow3_android": {
+  "pick": "folder",
+  "needs": "Your PS4 dump: the folder with eboot.bin, sce_module and sce_sys (zipped, picked in nixport)."
+ },
+ "stonecoldos/pt-pc": {
+  "pick": "file",
+  "needs": "P.T. (CUSA01127) as a fake PKG made from your dump, or the extracted game."
+ },
+ "codepdbh/psprecomp-lcs-android": {
+  "pick": "manual",
+  "needs": "Your disc's PSP_GAME folder in Internal storage/LCS, with the decrypted EBOOT (from PPSSPP) as PSP_GAME/SYSDIR/EBOOT_DECRYPTED.ELF."
+ },
+ "codepdbh/psprecomp-vcs-android": {
+  "pick": "manual",
+  "needs": "Your disc's PSP_GAME folder in Internal storage/VCS, with the decrypted EBOOT (from PPSSPP) as PSP_GAME/SYSDIR/EBOOT_DECRYPTED.ELF."
+ },
+ "zxyandreay/azazel6": {
+  "pick": "file",
+  "needs": "Your Tekken 6 ISO."
+ },
+ "teamgdb/yakumo": {
+  "pick": "file",
+  "needs": "Your Monster Hunter Portable 3rd HD dump."
+ },
+ "gemfinja/3perecomp": {
+  "pick": "pc",
+  "needs": "Built on a computer from your ULUS10567.iso."
+ },
+ "k11mch1/badman_recompiled": {
+  "pick": "file",
+  "needs": "Your ISO (North America ULUS10456, v1.01); the launcher checks and extracts it."
+ },
+ "pateeerq/freedomuniterecomp": {
+  "pick": "file",
+  "needs": "Your ISO (the FUComplete translation plays as it is)."
+ },
+ "arnaldolima1/gow-chains-of-olympus-pc": {
+  "pick": "file",
+  "needs": "The European release (UCES-00842, 1.00) as an uncompressed .iso. About 2 GB free."
+ },
+ "batinium/gta-stories-recompiled": {
+  "pick": "file",
+  "needs": "The PS2 .iso of Liberty City Stories (SLUS-21423) and/or Vice City Stories (SLUS-21590), USA. PSP versions won't work."
+ },
+ "jackgllghr/bigmission-recomp": {
+  "pick": "pc",
+  "needs": "Built on a computer from your disc's ISO."
+ },
+ "zmbkilla/psp2i_recomp": {
+  "pick": "pc",
+  "needs": "Built on a computer from your game's EBOOT.BIN."
+ },
+ "ch1ppyone/jail-recomp": {
+  "pick": "pc",
+  "needs": "Prepared beside the launcher on a computer: a data/ folder with your PCSG00615.pkg and work.bin."
+ },
+ "am2r-android/am2r-autopatcher-android": {
+  "pick": "file",
+  "needs": "Your copy of the original AM2R 1.1 Windows release (AM2R_11.zip)."
+ },
+ "bryanthaboi/gen1recomp": {
+  "pick": "file",
+  "needs": "Your .gb, .gbc or .gba (or a .zip of it)."
+ },
+ "underdecoded/gen2recomped": {
+  "pick": "file",
+  "needs": "Your .gb, .gbc, .gba or .nds."
+ },
+ "sergiomanzur/regaiden-recomp": {
+  "pick": "file",
+  "needs": "Your Ninja Gaiden Shadow ROM."
+ },
+ "mstan/supermarioland2recomp": {
+  "pick": "file",
+  "needs": "Super Mario Land 2 (UE) (V1.0) .gb."
+ },
+ "gabrielnnk/bigodao": {
+  "pick": "pc",
+  "needs": "Built on a computer from your Wario Land 3 .gb."
+ },
+ "shoegazessb/ooa-godot": {
+  "pick": "pc",
+  "needs": "Imported on a computer from your ages.gbc."
+ },
+ "thibautbus/top": {
+  "pick": "file",
+  "needs": "Your Oracle of Ages or Oracle of Seasons ROM."
+ },
+ "james2doyle/ffta-recomp": {
+  "pick": "file",
+  "needs": "Final Fantasy Tactics Advance (USA). No BIOS needed."
+ },
+ "matymeatboy/rekhcom": {
+  "pick": "file",
+  "needs": "Your European, US or Japanese cartridge dump."
+ },
+ "samyost1/tmc-android": {
+  "pick": "file",
+  "needs": "Your Minish Cap baserom.gba (USA; EU/JP as baserom_eu.gba / baserom_jp.gba)."
+ },
+ "999sian/tmc": {
+  "pick": "file",
+  "needs": "Your Minish Cap ROM: baserom.gba (USA), baserom_eu.gba or baserom_jp.gba."
+ },
+ "alekaydevs/minishcap-recomp": {
+  "pick": "file",
+  "needs": "Your minishcap_usa.gba."
+ },
+ "josiahg2502-glitch/mother3recomp": {
+  "pick": "file",
+  "needs": "Your Mother 3 ROM."
+ },
+ "mstan/wariowaretwistedrecomp": {
+  "pick": "file",
+  "needs": "Your WarioWare: Twisted! ROM."
+ },
+ "wootbeer/gsrandroid": {
+  "pick": "manual",
+  "needs": "Your Golden Sun ROMs in a folder the app can reach."
+ },
+ "erpiopio/dragonballzlegacyofgokui-thor": {
+  "pick": "file",
+  "needs": "Your Legacy of Goku ROM."
+ },
+ "aabrole/huntersrecomp": {
+  "pick": "file",
+  "needs": "Metroid Prime Hunters USA rev 0 (AMHE, 64 MiB) .nds."
+ },
+ "dguillot-gh/phantom-hourglass-recomp": {
+  "pick": "file",
+  "needs": "A supported Phantom Hourglass .nds (the README lists the SHA-1s)."
+ },
+ "ronyxdumb/mkds-android": {
+  "pick": "file",
+  "needs": "Your Mario Kart DS .nds."
+ },
+ "sonofskywalker3/khdays-358-android": {
+  "pick": "file",
+  "needs": "The .nds of your European or North American cartridge."
+ },
+ "windroid-emu/recomp-zelda-3ds-android": {
+  "pick": "file",
+  "needs": "A decrypted EUR or USA ROM as .3ds or .cci."
+ },
+ "otpr26/ocarina-retuned": {
+  "pick": "file",
+  "needs": "A decrypted USA or European ROM as .3ds or .cci."
+ },
+ "otpr26/dekui-fork": {
+  "pick": "file",
+  "needs": "A decrypted Majora's Mask 3D ROM as .3ds or .cci."
+ },
+ "gminustwo/msr2ds": {
+  "pick": "file",
+  "needs": "A decrypted Metroid: Samus Returns (USA) as .3ds, .cci or .cxi."
+ },
+ "khorne-hub/3u-native": {
+  "pick": "file",
+  "needs": "A decrypted Monster Hunter 3 Ultimate (USA) as .3ds or .cci."
+ },
+ "khorne-hub/4u-native": {
+  "pick": "file",
+  "needs": "A decrypted Monster Hunter 4 Ultimate (USA) as .3ds or .cci, plus its update."
+ },
+ "teton-dev/exaltds": {
+  "pick": "file",
+  "needs": "A decrypted Fire Emblem Awakening (US) as .3ds, .cci or .cia (DLC .cia optional)."
+ },
+ "jackrushante/dbz-super-saiya-densetsu-rust": {
+  "pick": "file",
+  "needs": "Your cartridge ROM (.sfc), plus the hd-pack.zip from the release."
+ },
+ "mrot4/babel-recomp": {
+  "pick": "file",
+  "needs": "Your Illusion of Gaia USA ROM (.sfc)."
+ },
+ "sergiomanzur/issd-native": {
+  "pick": "file",
+  "needs": "A headerless .sfc of exactly 2,097,152 bytes."
+ },
+ "doutorraposo/moonpearl": {
+  "pick": "file",
+  "needs": "A Link to the Past (US) as .sfc or .smc (zipped is fine)."
+ },
+ "kandowontu2/starfox-enhanced": {
+  "pick": "file",
+  "needs": "Your Star Fox .sfc or .smc."
+ },
+ "raekwon1603/super_metroid-android": {
+  "pick": "file",
+  "needs": "Super Metroid (Japan, USA) (En,Ja) as .smc or .sfc."
+ },
+ "samyost1/zelda3-android": {
+  "pick": "file",
+  "needs": "Your A Link to the Past ROM; the app extracts the assets once."
+ },
+ "waterdish/zelda3-android": {
+  "pick": "file",
+  "needs": "Your A Link to the Past ROM, or a zelda3_assets.dat made from it."
+ },
+ "templarservant/belthasarproject": {
+  "pick": "file",
+  "needs": "Chrono Trigger (USA) from your own cartridge."
+ },
+ "mauriciosuporte/superbomberman5snesrecomp": {
+  "pick": "file",
+  "needs": "Your Super Bomberman 5 ROM."
+ },
+ "alekaydevs/alttp-recomp": {
+  "pick": "file",
+  "needs": "Your A Link to the Past ROM."
+ },
+ "rages4calm/earthbound-companion": {
+  "pick": "file",
+  "needs": "Your EarthBound ROM."
+ },
+ "doctormajid7-ux/z2rs-android-2p-splitscreen": {
+  "pick": "file",
+  "needs": "Your Zelda II .nes (one specific dump passes the hash check)."
+ },
+ "jsp244/dw4-recomp": {
+  "pick": "pc",
+  "needs": "Built on a computer from your Dragon Warrior IV (NES, USA) .nes."
+ },
+ "jsp244/vs-smb-recomp": {
+  "pick": "pc",
+  "needs": "Built on a computer from your VS. Super Mario Bros. dump."
+ },
+ "yuutatsubasa/chaotixrecompiled": {
+  "pick": "file",
+  "needs": "Your Knuckles' Chaotix ROM."
+ },
+ "arkits/road-rash": {
+  "pick": "either",
+  "needs": "The 1997 Windows rerelease disc: ISO or the extracted ROADRASH folder."
+ },
+ "motaviaworks/psivrecomp": {
+  "pick": "file",
+  "needs": "Your USA Phantasy Star IV dump (.smd, .bin, .md or .gen)."
+ },
+ "tmcleroy/fighters-megamix-recomp": {
+  "pick": "file",
+  "needs": "Your Fighters Megamix (USA) disc image (.chd or .cue)."
+ },
+ "tmcleroy/fighting-vipers-recomp": {
+  "pick": "file",
+  "needs": "Your Fighting Vipers disc image (.chd or .cue)."
+ },
+ "cris9870/rush2049-recomp": {
+  "pick": "either",
+  "needs": "The Spanish T-9709D-50 disc as .cue/.bin, .gdi, .chd or a .zip/.7z, or the folder holding them."
+ },
+ "ch1ppyone/shuffle-recomp": {
+  "pick": "file",
+  "needs": "Your Sonic Shuffle disc image."
+ },
+ "codepdbh/hotd2re-android-evolved": {
+  "pick": "folder",
+  "needs": "The PC version's folder (Hod2.exe and its data), imported in the launcher."
+ },
+ "wigwoo1/daytona-arcade-port": {
+  "pick": "pc",
+  "needs": "Built on a computer: setup recompiles the game code from your ROM."
+ },
+ "cheviman/simpsons-port": {
+  "pick": "pc",
+  "needs": "Built on a computer from MAME's simpsons.zip ROM set (4 Players World, set 1)."
+ },
+ "fractalstudio-sd/rally2-recomp-android": {
+  "pick": "file",
+  "needs": "Your srally2.zip (MAME ROM set)."
+ },
+ "smolderyguest/super3dxplus": {
+  "pick": "folder",
+  "needs": "A Wangan Midnight Maximum Tune 3DX+ folder with main and data/ (Japan or Export)."
+ },
+ "sangraphic/apotris-android": {
+  "pick": "none",
+  "needs": ""
+ },
+ "eboody/castlevania-revamped-open-source-edition": {
+  "pick": "none",
+  "needs": ""
+ },
+ "rsigristc/dw3-ds-android": {
+  "pick": "file",
+  "needs": "Your own Digimon World 3 disc image; the README also asks for a BIOS and the Flawe patch, which aren't included.",
+  "requires": [
+   "ps1-bios"
+  ]
+ },
+ "maximlopez/heartofdarkness-sdl": {
+  "pick": "folder",
+  "needs": "The data files from the Windows release (demo or CD). PS1 data partly works."
+ },
+ "lemooz/mkvdcu-android": {
+  "pick": "file",
+  "needs": "Your game image, picked when the app asks."
+ },
+ "kirby-letsgo/oracles-decomp": {
+  "pick": "file",
+  "needs": "Your USA or European ROM of each game (Add ROM in the app)."
+ },
+ "goldoire/pokeemerald-dualscreen": {
+  "pick": "file",
+  "needs": "Pokémon Emerald (USA/Europe) ROM."
+ },
+ "tokeneffortports/recompiledsteel": {
+  "pick": "folder",
+  "needs": "The folder with your Xbox 360 files: the Xbox Live Arcade game and its title update (required), plus add-on packs."
+ },
+ "rsdkmodding/rsdkv3-decompilation": {
+  "pick": "manual",
+  "needs": "The Data.rsdk from an official Sonic CD release (Steam, Sonic Origins or mobile), placed where the README says."
+ },
+ "elspeththepict/s1forever": {
+  "pick": "manual",
+  "needs": "The Data.rsdk from the official mobile release, placed where the README says."
+ },
+ "eukaryot/sonic3air": {
+  "pick": "file",
+  "needs": "The Sonic 3 & Knuckles ROM from the Steam release (Sonic_Knuckles_wSonic3.bin)."
+ },
+ "maniscat2/sm64coopdx": {
+  "pick": "file",
+  "needs": "A US Super Mario 64 ROM (.z64)."
+ },
+ "mircey/super-mario-bros.-remastered-android": {
+  "pick": "file",
+  "needs": "A Super Mario Bros. (NES) ROM, picked in the app."
+ },
+ "mircowuffwuff/super-mario-bros.-remastered-android": {
+  "pick": "file",
+  "needs": "A Super Mario Bros. (NES) ROM, picked in the app."
+ },
+ "zinexda/sonic-r-android": {
+  "pick": "folder",
+  "needs": "Your retail Sonic R PC folder."
+ },
+ "luisxl15/strikers-android-port": {
+  "pick": "manual",
+  "needs": "The game data from your copy, in a Strikers folder at the top of internal storage (needs All files access)."
+ },
+ "sirdankz/undead-neighbor-eaters-droid": {
+  "pick": "file",
+  "needs": "A compatible USA SNES ROM."
+ },
+ "etheraura/xenogears-pc": {
+  "pick": "file",
+  "needs": "Your disc images (both discs)."
+ },
+ "sempai3050-create/kirbymirrorrecomp": {
+  "pick": "file",
+  "needs": "Kirby & The Amazing Mirror (USA) ROM plus a clean GBA BIOS.",
+  "requires": [
+   "gba-bios"
+  ]
+ },
+ "gamboozino/ngbrecomp": {
+  "pick": "either",
+  "needs": "The USA disc (NTSC-U, title ID 5443000D) as an .iso (or the .7z/.zip it came in), or a folder of its extracted files with default.xbe."
+ },
+ "imrburn/wwe12-pc": {
+  "pick": "file",
+  "needs": "Your WWE '12 disc image (.iso), picked in the app."
+ },
+ "yassinsolim/aw-recomp": {
+  "pick": "file",
+  "needs": "Both disc images (.iso): the game disc and the install disc. The port builds the game on the device and plays from them, so keep them where they are."
+ },
+ "yassinsolim/waw-recomp": {
+  "pick": "file",
+  "needs": "Your disc image (.iso). The port checks it's the supported disc (other regions and the Platinum edition are refused) and plays from it, so keep it where it is."
+ },
+ "yassinsolim/bo3-recomp": {
+  "pick": "file",
+  "needs": "Your disc image (.iso, 8.7 GB) plus the title update folder Content\\0000000000000000\\4156091D copied off your console."
+ },
+ "yassinsolim/ghosts-recomp": {
+  "pick": "file",
+  "needs": "Both disc images (.iso). The port plays from them, so keep them where they are."
+ },
+ "yassinsolim/bo1-recomp": {
+  "pick": "file",
+  "needs": "Your disc image (.iso, 7.8 GB). The port checks it and plays from it, so keep it where it is."
+ },
+ "camillerobin/bo1-recomp-android": {
+  "pick": "file",
+  "needs": "Your disc image (.iso). The port builds the game on the device."
+ },
+ "teton-dev/emblemds": {
+  "pick": "file",
+  "needs": "A decrypted .3ds/.cci or .cia of the US release (Awakening's European release works too)."
+ },
+ "teton-dev/cerulean": {
+  "pick": "either",
+  "needs": "An extracted folder of your game (tested on the device), or its .xci/.nsp with your prod.keys (not tested yet)."
+ },
+ "cowkillers/letsgo-pikachu-recomp-android": {
+  "pick": "file",
+  "needs": "Your .nsp plus prod.keys; the app imports it.",
+  "requires": [
+   "switch-prod-keys"
+  ]
+ },
+ "retrogameworld/forgottensandsrecomp-android": {
+  "pick": "file",
+  "needs": "Your Xbox 360 disc image (.iso). It's unpacked once into the app (about 5 GB; 13 GB free during setup), then the .iso can go."
+ },
+ "hapqe/ssbu-recomp": {
+  "pick": "pc",
+  "needs": "Prepared on a computer: the game's recompiled code is built once on a PC into a .zip. The phone then needs your base .nsp, the 13.0.4 or 13.0.5 update .nsp and prod.keys (about 15 GB unpacked).",
+  "requires": [
+   "switch-prod-keys"
+  ]
+ },
+ "james2doyle/borderlands-2-android-recomp": {
+  "pick": "file",
+  "needs": "Your Xbox 360 disc image (.iso)."
+ },
+ "dzepdzep/wwe13-recomp-android": {
+  "pick": "file",
+  "needs": "Your disc image (.iso) and title update 2.0.1.0; DLC is optional."
+ },
+ "jhounson77/pokemonx-recompandroid": {
+  "pick": "file",
+  "needs": "Your own copy of the game (.cia), imported in Settings > Game and files."
+ },
+ "renaetheraven/brawlrecompiled-android": {
+  "pick": "either",
+  "needs": "The USA disc (RSBE01) as a .wbfs, a plain .iso or a folder from Dolphin's Extract Entire Disc (convert .rvz/.wia/.ciso to .iso in Dolphin first). The builder app makes the game app on the device."
+ },
+ "popzol/heavenfall-recomp-android": {
+  "pick": "folder",
+  "needs": "A folder with your decrypted US game (.3ds, .cci or .cxi) and its decrypted 1.1 update (.cia). Encrypted dumps are refused."
+ },
+ "nepotira/smo-recomp-android": {
+  "pick": "pc",
+  "needs": "Built on a computer from your own v1.4.1 dump (see the port's README)."
+ },
+ "dea7hsmiless/sakura-wars-so-long-my-love-rebloom": {
+  "pick": "file",
+  "needs": "Your Disc 1 ISO (SLUS_219.27); add Disc 2 (SLUS_219.30) for Japanese voices. The ISO is copied into the app."
+ },
+ "onederson/the-3rd-birthday-recomp-android": {
+  "pick": "file",
+  "needs": "Your ULUS10567 .iso. The phone builds the game from it once (about 10 minutes)."
+ },
+ "luhaouyu/bloodyroarextreme-port": {
+  "pick": "file",
+  "needs": "Your Bloody Roar - Extreme (USA).iso (the README lists the default.xbe SHA-1)."
+ },
+ "unknuwprojects/thps4-port-android": {
+  "pick": "file",
+  "needs": "Your USA disc image (title ID 41560017). See the port's README."
+ },
+ "manuk-bulan/manuk-mksm-xbox-android": {
+  "pick": "manual",
+  "needs": "Your .iso (or default.xbe with the rest of the disc) copied into ManukShaolinMonks/Game on internal storage or the SD card."
+ },
+ "camillerobin/wc10-recomp-android": {
+  "pick": "file",
+  "needs": "Your disc image (.iso; the README names the European disc). Read straight from the .iso."
+ },
+ "camillerobin/gct2-recomp-android": {
+  "pick": "file",
+  "needs": "Your disc image (Grand Slam Tennis 2 (USA, Europe) .iso). Read straight from the .iso."
+ },
+ "botchan-21/persona2-psp-android": {
+  "pick": "pc",
+  "needs": "Prepared on a computer: a script builds a game pack .zip from your ULUS-10584 ISO; pick the .zip in the app."
+ },
+ "sansnope/marathonrecomp-android": {
+  "pick": "folder",
+  "needs": "The extracted Xbox 360 game folder with default.xex and xenon/, or a ZIP of it (Game files > Install game / DLC).",
+  "iso": true
+ },
+ "erickgxbriel/littlerecomp": {
+  "pick": "either",
+  "needs": "Your Xbox .iso/.xiso, or an extracted folder with default.xbe (USA/Europe). The PS2 and PC versions don't work."
+ },
+ "junminlee2004/gr2port": {
+  "pick": "folder",
+  "needs": "Your PS4 dump of Gravity Rush 2 with update 1.11 (any region): the game folder, or the extracted archives. Set it in the port's launcher under Setup > Paths, which can also verify the files."
+ }
+}

@@ -1,0 +1,14 @@
+# Build output
+bin/
+obj/
+out/
+apk-template/.gradle/
+apk-template/build/
+apk-template/app/build/
+apk-template/local.properties
+# Unity's files and the user's game data: copied in at build time, never committed
+apk-template/app/libs/
+apk-template/app/src/main/jniLibs/
+apk-template/app/src/main/assets/
+apk-template/app/src/main/java/
+apk-template/app/src/main/res/

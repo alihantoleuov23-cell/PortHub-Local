@@ -1,0 +1,146 @@
+package dev.porthub.ports
+
+import android.content.Context
+import android.util.Log
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import java.io.File
+
+@Serializable
+data class CatalogDownload(val label: String = "", val url: String = "", val size: String? = null)
+
+@Serializable
+data class CatalogCover(val src: String? = null)
+
+@Serializable
+data class CatalogPort(
+    val id: String,
+    val title: String = "",
+    val game: String = "",
+    val platforms: List<String> = emptyList(),
+    val status: String? = null,
+    val sources: List<String> = emptyList(),
+    val downloads: List<CatalogDownload> = emptyList(),
+    val notes: String? = null,
+    val originalSystems: List<String> = emptyList(),
+    val cover: CatalogCover? = null,
+    val noOriginalGameRequired: Boolean = false,
+    /** PortHub's own extras only: which release asset is the APK, when a release has several (a regex). */
+    val apkPattern: String? = null,
+) {
+    val apkUrl: String? get() = downloads.firstOrNull { it.url.lowercase().substringBefore('?').endsWith(".apk") }?.url
+
+    /** "owner/repo" when the port's source is on GitHub (its releases usually carry the APK). */
+    val githubRepo: String? get() = sources.firstNotNullOfOrNull {
+        Regex("""^https://github\.com/([^/\s]+/[^/\s#?]+)""").find(it)?.groupValues?.get(1)?.removeSuffix(".git")
+    }
+}
+
+@Serializable
+private data class CatalogFile(val ports: List<CatalogPort> = emptyList())
+
+/**
+ * The OpenPortsGames catalog (https://openportsgames.com, data CC BY 4.0).
+ * Only Android entries are kept. Cached on disk so the app works offline.
+ */
+class Catalog(private val context: Context, private val http: OkHttpClient) {
+    private val cache = File(context.filesDir, "openportsgames.json")
+
+    private val _ports = MutableStateFlow<List<CatalogPort>>(emptyList())
+    val ports: StateFlow<List<CatalogPort>> = _ports
+
+    private var index = CatalogIndex(emptyList())
+
+    suspend fun load(forceRefresh: Boolean = false) = withContext(Dispatchers.IO) {
+        if (cache.exists()) parse(cache.readText())
+        val stale = !cache.exists() || System.currentTimeMillis() - cache.lastModified() > DAY
+        if (forceRefresh || stale) {
+            try {
+                http.newCall(Request.Builder().url(URL).build()).execute().use { r ->
+                    check(r.isSuccessful) { "HTTP ${r.code}" }
+                    val body = r.body.string()
+                    parse(body)
+                    cache.writeText(body)
+                }
+            } catch (t: Throwable) {
+                Log.w("Catalog", "refresh failed", t)
+            }
+        }
+    }
+
+    /** Android ports found on GitHub that OpenPortsGames doesn't list yet (assets/extra_ports.json). */
+    private val extras: List<CatalogPort> by lazy {
+        runCatching {
+            context.assets.open("extra_ports.json").use {
+                PortJson.decodeFromString(CatalogFile.serializer(), it.readBytes().decodeToString()).ports
+            }
+        }.getOrDefault(emptyList())
+    }
+
+    private fun parse(text: String) {
+        val all = PortJson.decodeFromString(CatalogFile.serializer(), text).ports
+        val catalogAndroid = all.filter { "android" in it.platforms }
+        val listed = catalogAndroid.mapNotNull { it.githubRepo?.lowercase() }.toSet()
+        // Once the catalog lists a repo as an Android port, its own entry wins. A repo it lists only for PC (e.g. a
+        // recomp whose Android build came later) keeps the extra entry.
+        val android = catalogAndroid + extras.filter { it.githubRepo?.lowercase() !in listed }
+        _ports.value = android
+        index = CatalogIndex(android)
+    }
+
+    fun byId(id: String): CatalogPort? = _ports.value.firstOrNull { it.id == id }
+
+    /** Android ports whose original game matches a Steam title. */
+    fun matchesFor(steamName: String): List<CatalogPort> = index.matchesFor(steamName)
+
+    companion object {
+        const val URL = "https://openportsgames.com/api/ports.json"
+        private const val DAY = 24L * 60 * 60 * 1000
+        /** Normalized trailers that don't change which game it is. */
+        private val EDITION_SUFFIXES = setOf(
+            "gameofyear", "goty", "gold", "complete", "deluxe", "hd", "anniversary", "directorscut",
+            "ultimate", "collectors", "special", "plus", "redux", "steam", "pc",
+        )
+        /** Not "x": "Mega Man X" isn't "Mega Man 10". */
+        private val ROMAN = mapOf(
+            "ii" to "2", "iii" to "3", "iv" to "4", "v" to "5", "vi" to "6", "vii" to "7", "viii" to "8", "ix" to "9",
+        )
+
+        /** True when two store titles name the same game ("Morrowind GOTY Edition" ~ "Morrowind"). */
+        fun sameGame(a: String, b: String) = sameKey(normalize(a), normalize(b))
+
+        internal fun sameKey(x: String, y: String): Boolean {
+            if (x == y) return x.isNotEmpty()
+            val (long, short) = if (x.length >= y.length) x to y else y to x
+            return short.length >= 4 && long.startsWith(short) && long.removePrefix(short) in EDITION_SUFFIXES
+        }
+
+        fun normalize(name: String): String {
+            val words = name.lowercase()
+                .replace(Regex("[™®©]"), "")
+                .replace(Regex("""\b(the|edition|classic|remastered|definitive|enhanced)\b"""), " ")
+                .split(Regex("[^a-z0-9]+"))
+                .filter { it.isNotEmpty() }
+                .map { ROMAN[it] ?: it }
+            return words.joinToString("")
+        }
+    }
+}
+
+/** Looks up catalog ports by their original game's title (no Android dependencies, so it's unit-testable). */
+class CatalogIndex(ports: List<CatalogPort>) {
+    private val byGame = ports.groupBy { Catalog.normalize(it.game) }
+
+    fun matchesFor(storeName: String): List<CatalogPort> {
+        val key = Catalog.normalize(storeName)
+        byGame[key]?.let { return it }
+        // "Morrowind Game of the Year Edition" vs "Morrowind": allow a prefix match only when the
+        // leftover is an edition label, so "Forza Horizon 4" doesn't match "Forza Horizon".
+        return byGame.entries.filter { (k, _) -> Catalog.sameKey(key, k) }.flatMap { it.value }
+    }
+}

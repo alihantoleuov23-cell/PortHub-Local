@@ -1,0 +1,54 @@
+# Builds the Unity runner's patcher as a native Android (arm64) program with .NET NativeAOT, so PortHub can run it
+# on the device, and the shader translator (shaderxlat with Unity's HLSLcc, MIT) with the NDK. Linux only: NativeAOT
+# can't build an Android program on Windows. GitHub's Ubuntu runners already have the Android NDK. Runs only when
+# started by hand; the result is a workflow artifact, not a release. Both files go to app/src/main/jniLibs/arm64-v8a.
+name: Unity prep for Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Publish for linux-bionic-arm64
+        working-directory: tools/unity-runner/patcher
+        run: |
+          export PATH="$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH"
+          dotnet publish -c Release -r linux-bionic-arm64 -o out \
+            -p:PublishAot=true -p:DisableUnsupportedError=true -p:PublishAotUsingRuntimePack=true \
+            -p:StripSymbols=true
+          ls -l out
+          mkdir -p ../../../artifact
+          cp out/patcher ../../../artifact/libunityprep.so
+          file ../../../artifact/libunityprep.so
+
+      - name: Build shaderxlat for arm64
+        run: |
+          git clone --quiet https://github.com/Unity-Technologies/HLSLcc hlslcc
+          git -C hlslcc checkout --quiet 3ea1fcd6bd0ac445bc078de0bf32f0950188577b
+          # HLSLcc's CMakeLists asks for a CMake older than 3.5, which CMake 4 refuses without the policy minimum.
+          cmake -S tools/unity-runner/shaderxlat -B sxbuild -DCMAKE_BUILD_TYPE=Release -DHLSLCC_DIR="$PWD/hlslcc" \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_LATEST_HOME/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=26 -DANDROID_STL=c++_static
+          cmake --build sxbuild -j 4
+          "$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip" -o artifact/libshaderxlat.so sxbuild/shaderxlat
+          file artifact/libshaderxlat.so
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libunityprep-arm64
+          path: |
+            artifact/libunityprep.so
+            artifact/libshaderxlat.so

@@ -1,0 +1,585 @@
+{
+ "note": "Trimmed from https://openportsgames.com/api/ports.json (CC BY 4.0), 2026-11-24. Test fixture for OffersTest.",
+ "ports": [
+  {
+   "id": "andreyvelsk-com-mobilerpgpack-phone",
+   "title": "Doom RPG (Mobile RPG Pack)",
+   "game": "Doom RPG",
+   "platforms": [
+    "android",
+    "windows"
+   ],
+   "sources": [
+    "https://github.com/andreyvelsk/com.mobilerpgpack.phone"
+   ],
+   "originalSystems": [
+    "Mobile"
+   ]
+  },
+  {
+   "id": "broforce-android",
+   "title": "Broforce (Android)",
+   "game": "Broforce",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/BelmanteGu/BroforceAndroid"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "call-of-duty-1-5-android",
+   "title": "Call of Duty 1.5 (Android)",
+   "game": "Call of Duty",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/Dr3amyBerry/callofrecomp"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "call-of-duty-mw2-android",
+   "title": "Call of Duty: Modern Warfare 2 (Android)",
+   "game": "Call of Duty: Modern Warfare 2",
+   "platforms": [
+    "android",
+    "linux",
+    "windows"
+   ],
+   "sources": [
+    "https://github.com/CyberLifeYT/mw2-crossplay"
+   ],
+   "originalSystems": [
+    "Xbox 360"
+   ]
+  },
+  {
+   "id": "celeste-android",
+   "title": "Celeste (Android)",
+   "game": "Celeste",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/BelmanteGu/CelesteAndroid"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "doom-3-bfg-edition-classic-core-engines",
+   "title": "Doom 3 BFG Edition (Classic Core Engines)",
+   "game": "Doom 3 BFG Edition",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/sandstranger/com.mobilerpgpack.phone"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "doom-64-remastered-classic-core-engines",
+   "title": "Doom 64 Remastered (Classic Core Engines)",
+   "game": "Doom 64 Remastered",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/sandstranger/com.mobilerpgpack.phone"
+   ],
+   "originalSystems": [
+    "Nintendo Switch"
+   ]
+  },
+  {
+   "id": "doom-classic-core-engines",
+   "title": "Doom (Classic Core Engines)",
+   "game": "Doom",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/sandstranger/com.mobilerpgpack.phone"
+   ],
+   "originalSystems": [
+    "MS-DOS",
+    "Super Nintendo",
+    "PlayStation"
+   ]
+  },
+  {
+   "id": "doom-ii-classic-core-engines",
+   "title": "Doom II (Classic Core Engines)",
+   "game": "Doom II",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/sandstranger/com.mobilerpgpack.phone"
+   ],
+   "originalSystems": [
+    "Unknown"
+   ]
+  },
+  {
+   "id": "doom-playstation-classic-core-engines",
+   "title": "Doom (PlayStation, Classic Core Engines)",
+   "game": "Doom (PlayStation)",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/sandstranger/com.mobilerpgpack.phone"
+   ],
+   "originalSystems": [
+    "PlayStation"
+   ]
+  },
+  {
+   "id": "final-doom-playstation-classic-core-engines",
+   "title": "Final Doom (PlayStation, Classic Core Engines)",
+   "game": "Final Doom (Playstation)",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/sandstranger/com.mobilerpgpack.phone"
+   ],
+   "originalSystems": [
+    "Unknown"
+   ]
+  },
+  {
+   "id": "gta-iv-liberty-recomp",
+   "title": "Liberty Recompiled",
+   "game": "Grand Theft Auto IV",
+   "platforms": [
+    "windows",
+    "linux",
+    "macos",
+    "android"
+   ],
+   "sources": [
+    "https://github.com/OZORDI/LibertyRecomp"
+   ],
+   "originalSystems": [
+    "Xbox 360"
+   ]
+  },
+  {
+   "id": "gzdoom",
+   "title": "GZDoom",
+   "game": "Doom",
+   "platforms": [
+    "windows",
+    "linux",
+    "macos",
+    "android"
+   ],
+   "sources": [
+    "https://github.com/ZDoom/gzdoom"
+   ],
+   "originalSystems": [
+    "MS-DOS"
+   ]
+  },
+  {
+   "id": "libertyrecompandroid",
+   "title": "LibertyRecompAndroid",
+   "game": "Grand Theft Auto IV",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/vaduur/LibertyRecompAndroid"
+   ],
+   "originalSystems": [
+    "Xbox 360"
+   ]
+  },
+  {
+   "id": "nfs-most-wanted-2005-android",
+   "title": "Need for Speed: Most Wanted (2005, Android)",
+   "game": "Need for Speed: Most Wanted",
+   "platforms": [
+    "android",
+    "windows"
+   ],
+   "sources": [
+    "https://github.com/codepdbh/nfsmwpc-recompiled"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "nfs-most-wanted-android",
+   "title": "Need for Speed: Most Wanted (Android)",
+   "game": "Need for Speed: Most Wanted",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/codepdbh/nfsmw-android"
+   ],
+   "originalSystems": [
+    "Xbox 360"
+   ]
+  },
+  {
+   "id": "nfs-most-wanted-recomp",
+   "title": "NFSMW Recompiled",
+   "game": "Need for Speed: Most Wanted (2005)",
+   "platforms": [
+    "windows",
+    "linux",
+    "android"
+   ],
+   "sources": [
+    "https://github.com/madelrandel-blip/NFSMW-Recompiled",
+    "https://github.com/StevensND/nfsmw-nx",
+    "https://github.com/victorgbd/NFSMW-Recompiled-Mobile"
+   ],
+   "originalSystems": [
+    "Xbox 360"
+   ]
+  },
+  {
+   "id": "nfs-underground-2-recompiled",
+   "title": "Need for Speed Underground 2 Recompiled",
+   "game": "Need for Speed: Underground 2",
+   "platforms": [
+    "windows",
+    "android"
+   ],
+   "sources": [
+    "https://github.com/codepdbh/nfsu2-recompiled"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "nfs-underground-android",
+   "title": "Need for Speed: Underground (Android)",
+   "game": "Need for Speed: Underground",
+   "platforms": [
+    "android",
+    "windows"
+   ],
+   "sources": [
+    "https://github.com/codepdbh/nfsu1-recompiled"
+   ],
+   "originalSystems": [
+    "PlayStation 2"
+   ]
+  },
+  {
+   "id": "nfs3-android",
+   "title": "Need for Speed III: Hot Pursuit (Android)",
+   "game": "Need for Speed III: Hot Pursuit",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/ZloiKILLER/nfs3recompiled-android"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "nfs3-hot-pursuit-android-evolved",
+   "title": "Need for Speed III: Hot Pursuit (Android Evolved)",
+   "game": "Need for Speed III: Hot Pursuit",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/codepdbh/NFS3-HP-AndroidEvolved"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "nfsiise",
+   "title": "NFSIISE",
+   "game": "Need for Speed II SE",
+   "platforms": [
+    "windows",
+    "linux",
+    "macos",
+    "android"
+   ],
+   "sources": [
+    "https://github.com/zaps166/NFSIISE"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "open-lara",
+   "title": "OpenLara",
+   "game": "Tomb Raider",
+   "platforms": [
+    "windows",
+    "linux",
+    "macos",
+    "android"
+   ],
+   "sources": [
+    "https://github.com/XProger/OpenLara"
+   ],
+   "originalSystems": [
+    "PlayStation",
+    "Sega Saturn"
+   ]
+  },
+  {
+   "id": "openmw",
+   "title": "OpenMW",
+   "game": "The Elder Scrolls III: Morrowind",
+   "platforms": [
+    "windows",
+    "linux",
+    "macos",
+    "android"
+   ],
+   "sources": [
+    "https://github.com/OpenMW/openmw"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "openmw-android",
+   "title": "OpenMW Android",
+   "game": "The Elder Scrolls III: Morrowind",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/Sisah2/openmw-android"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "openmw-android-andiweli",
+   "title": "OpenMW Android (Andiweli)",
+   "game": "The Elder Scrolls III: Morrowind",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/Andiweli/OpenMW-Android"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "prison-architect-android",
+   "title": "Prison Architect (Android)",
+   "game": "Prison Architect",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/udarmolota/pridroid"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "project-zomboid-android",
+   "title": "Project Zomboid (Android)",
+   "game": "Project Zomboid",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/udarmolota/zomdroid"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "pvz-fusion-android",
+   "title": "Plants vs. Zombies Fusion (Android)",
+   "game": "Plants vs. Zombies",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/Teyliu/PVZF-Translation"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "pvz-portable",
+   "title": "PvZ Portable",
+   "game": "Plants vs Zombies",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/wszqkzqk/PvZ-Portable"
+   ],
+   "originalSystems": [
+    "Unknown"
+   ]
+  },
+  {
+   "id": "rotating-art-launcher",
+   "title": "Rotating Art Launcher",
+   "game": "Celeste",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/FireworkSky/RotatingartLauncher"
+   ],
+   "originalSystems": [
+    "Unknown"
+   ]
+  },
+  {
+   "id": "xash3d-fwgs",
+   "title": "Xash3D FWGS",
+   "game": "Half-Life",
+   "platforms": [
+    "windows",
+    "linux",
+    "android"
+   ],
+   "sources": [
+    "https://github.com/FWGS/xash3d-fwgs"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "zomdroid-etonedemid",
+   "title": "Zomdroid (etonedemid)",
+   "game": "Project Zomboid",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/etonedemid/zomdroid-"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "zomdroid-liamelui",
+   "title": "Zomdroid (liamelui)",
+   "game": "Project Zomboid",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/liamelui/zomdroid"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "doom-2016-android",
+   "title": "DOOM (2016) (Android)",
+   "game": "DOOM",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/Desm0nt/doom-port"
+   ],
+   "originalSystems": [
+    "Nintendo Switch"
+   ]
+  },
+  {
+   "id": "skyrim-android",
+   "title": "Skyrim (Android)",
+   "game": "The Elder Scrolls V: Skyrim",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/ttom795/Skyrim_Android"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "plants-vs-zombies-dlc",
+   "title": "Plants vs. Zombies: DLC Edition (multi-platform)",
+   "game": "Plants vs. Zombies",
+   "platforms": [
+    "switch",
+    "windows",
+    "macos",
+    "android"
+   ],
+   "sources": [
+    "https://github.com/aks796/pvzdlc_nx"
+   ],
+   "originalSystems": [
+    "Windows"
+   ]
+  },
+  {
+   "id": "black-ops-zombies-android",
+   "title": "Call of Duty: Black Ops Zombies (Android)",
+   "game": "Call of Duty: Black Ops Zombies",
+   "platforms": [
+    "android",
+    "linux"
+   ],
+   "sources": [
+    "https://github.com/Joolace/T5-Jool---Black-Ops-Recomp"
+   ],
+   "originalSystems": [
+    "Mobile"
+   ]
+  },
+  {
+   "id": "gta-iv-eflc-android",
+   "title": "GTA IV & Episodes from Liberty City (Android)",
+   "game": "Grand Theft Auto IV",
+   "platforms": [
+    "android"
+   ],
+   "sources": [
+    "https://github.com/Jauidev/LibertyDroid"
+   ],
+   "originalSystems": [
+    "Xbox 360"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+# Check that every recipe's APK can still be found in its port's GitHub releases.
+# On failure it opens an issue labelled "recipe-check" (or comments on the open one); when everything
+# passes again it closes that issue.
+#
+# PAUSED: the workflow is disabled on GitHub and only runs when started by hand. To make it weekly again,
+# add back under "on:"
+#   schedule:
+#     - cron: "17 6 * * 1" # Mondays 06:17 UTC
+# and re-enable it with: gh workflow enable recipe-check.yml
+name: Recipe check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: recipe-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check recipes against live releases
+        id: check
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 tools/check_recipes.py --report report.md
+
+      - name: Open or update the issue
+        if: steps.check.outcome == 'failure' && hashFiles('report.md') != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create recipe-check --color d93f0b --description "Opened by the weekly recipe check" 2>/dev/null || true
+          num=$(gh issue list --label recipe-check --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file report.md
+          else
+            gh issue create --title "Recipe check: some port APKs can't be found" --label recipe-check --body-file report.md
+          fi
+
+      - name: Close the issue when everything passes
+        if: steps.check.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for num in $(gh issue list --label recipe-check --state open --json number --jq '.[].number'); do
+            gh issue close "$num" --comment "All recipes pass again ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+          done
+
+      - name: Fail the run if a recipe failed
+        if: steps.check.outcome == 'failure'
+        run: exit 1

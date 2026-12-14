@@ -1,0 +1,681 @@
+{
+  "version": 1,
+  "note": "Donation links from each port repo's FUNDING.yml (or its owner's) and README. Keys are lower-case GitHub owner/repo.",
+  "repos": {
+    "almost-drowned-rat/orta-recompiled-android": {
+      "donate": [
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://buymeacoffee.com/almost.drowned.rat"
+        }
+      ]
+    },
+    "almost-drowned-rat/thps2x-recompiled-android": {
+      "donate": [
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://buymeacoffee.com/almost.drowned.rat"
+        }
+      ]
+    },
+    "andiweli/openmw-android": {
+      "donate": [
+        {
+          "label": "PayPal",
+          "url": "https://paypal.me/andiweli"
+        }
+      ]
+    },
+    "andiweli/unreal-android": {
+      "donate": [
+        {
+          "label": "GitHub Sponsors",
+          "url": "https://github.com/sponsors/andiweli"
+        },
+        {
+          "label": "PayPal",
+          "url": "https://paypal.me/andiweli"
+        }
+      ]
+    },
+    "andiweli/ut99-android": {
+      "donate": [
+        {
+          "label": "GitHub Sponsors",
+          "url": "https://github.com/sponsors/andiweli"
+        },
+        {
+          "label": "PayPal",
+          "url": "https://paypal.me/andiweli"
+        }
+      ]
+    },
+    "andrewnakas/skate3-android": {
+      "donate": [
+        {
+          "label": "PayPal",
+          "url": "https://www.paypal.com/donate/?hosted_button_id=VN7FLF8AKZR4Y"
+        }
+      ]
+    },
+    "arcanite24/pinyon-shift": {
+      "donate": [
+        {
+          "label": "GitHub Sponsors",
+          "url": "https://github.com/sponsors/arcanite24"
+        },
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/nerijs"
+        }
+      ]
+    },
+    "aureliob/totk-android": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/J3J518XVKR"
+        }
+      ]
+    },
+    "cheviman/simpsons-port": {
+      "donate": [
+        {
+          "label": "GitHub Sponsors",
+          "url": "https://github.com/sponsors/cheviman"
+        },
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/ChevimanPorts"
+        },
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/c/ChevimanPorts"
+        }
+      ]
+    },
+    "chupathingyce/chupathingyce": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/milenko"
+        },
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/c/chupathingy"
+        }
+      ]
+    },
+    "crspytopgn/opensgolf": {
+      "donate": [
+        {
+          "label": "GitHub Sponsors",
+          "url": "https://github.com/sponsors/crspytopgn"
+        },
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://buymeacoffee.com/crspytopgn"
+        },
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/crspytopgn"
+        }
+      ]
+    },
+    "deivid22srk/pinyon-shift-android": {
+      "donate": [
+        {
+          "label": "GitHub Sponsors",
+          "url": "https://github.com/sponsors/arcanite24"
+        }
+      ]
+    },
+    "devzer0d4y/megaman64recompiled-mobile": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/dev_zer0"
+        }
+      ]
+    },
+    "dfdx047/dragon-burst": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/dfdx047"
+        }
+      ]
+    },
+    "dfdx047/dragonblast": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/dfdx047"
+        }
+      ]
+    },
+    "dfdx047/tenkaichi3decompandroid": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/dfdx047"
+        }
+      ]
+    },
+    "dfdx047/zandatsu": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/dfdx047"
+        }
+      ]
+    },
+    "ducvd89/bloodborne-android": {
+      "donate": [
+        {
+          "label": "PayPal",
+          "url": "https://paypal.me/Ducvd89"
+        }
+      ]
+    },
+    "eliasm4r/wondersbeyondrecomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/konomelioda"
+        }
+      ]
+    },
+    "etonedemid/zomdroid-": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/etonedemid"
+        }
+      ]
+    },
+    "fireworksky/rotatingartlauncher": {
+      "donate": [
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/RotatingArtLauncher"
+        },
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/c/RotatingArtLauncher"
+        }
+      ]
+    },
+    "fulgernet/repop": {
+      "donate": [
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://www.buymeacoffee.com/fulger"
+        }
+      ]
+    },
+    "fwgs/cs16-client": {
+      "donate": [
+        {
+          "label": "Boosty",
+          "url": "https://boosty.to/rasstaman1337"
+        },
+        {
+          "label": "Boosty",
+          "url": "https://boosty.to/velaron"
+        },
+        {
+          "label": "PayPal",
+          "url": "https://paypal.me/rasstaman1337"
+        },
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://www.buymeacoffee.com/velaron"
+        }
+      ]
+    },
+    "fwgs/xash3d-fwgs": {
+      "donate": [
+        {
+          "label": "Donate page",
+          "url": "https://github.com/FWGS/xash3d-fwgs/blob/master/Documentation/donate.md"
+        }
+      ]
+    },
+    "gemfinja/3perecomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/yuki_visuals7"
+        }
+      ]
+    },
+    "gminustwo/msr2ds": {
+      "donate": [
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/rengar1"
+        },
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/rengar12707"
+        },
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://buymeacoffee.com/rengar"
+        }
+      ]
+    },
+    "gminustwo/primerecomp": {
+      "donate": [
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/rengar1"
+        },
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/rengar12707"
+        },
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://buymeacoffee.com/rengar"
+        }
+      ]
+    },
+    "iamwilmar/catherine-recomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/iamwilmar"
+        }
+      ]
+    },
+    "iamwilmar/disco-recomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/iamwilmar"
+        }
+      ]
+    },
+    "iamwilmar/mhrise-recomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/iamwilmar"
+        }
+      ]
+    },
+    "iamwilmar/mhs2-recomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/iamwilmar"
+        }
+      ]
+    },
+    "iamwilmar/nier-recomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/iamwilmar"
+        }
+      ]
+    },
+    "iamwilmar/p5r-recomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/iamwilmar"
+        }
+      ]
+    },
+    "jackgllghr/bigmission-recomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/jackofsometrades"
+        }
+      ]
+    },
+    "jeffory/goldeneye-recomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/sunjayy"
+        }
+      ]
+    },
+    "jjmhalew/rampagere": {
+      "donate": [
+        {
+          "label": "GitHub Sponsors",
+          "url": "https://github.com/sponsors/jjmhalew"
+        }
+      ]
+    },
+    "kaikoclanworth1/buffy-chaos-bleeds-pc": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/kaikoclanworth"
+        },
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/c/KaikoClanworth"
+        },
+        {
+          "label": "PayPal",
+          "url": "https://www.paypal.com/donate/?hosted_button_id=MS4C2WC38N3W2"
+        }
+      ]
+    },
+    "liamelui/zomdroid": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/liamelui"
+        }
+      ]
+    },
+    "mamcjr/botwrecompandroid": {
+      "donate": [
+        {
+          "label": "GitHub Sponsors",
+          "url": "https://github.com/sponsors/mamcjr"
+        },
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/mamcjr"
+        },
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://buymeacoffee.com/mamcjr"
+        }
+      ]
+    },
+    "matteo842/crashbandicoot-launcher": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/V7V61GBYAX"
+        },
+        {
+          "label": "wallfinch.com",
+          "url": "https://wallfinch.com"
+        }
+      ]
+    },
+    "mrot4/babel-recomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/mr0ta"
+        }
+      ]
+    },
+    "nathanialf/ico-pc": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/s/7c0e3e044f"
+        }
+      ]
+    },
+    "nycolazs/acnhrecomp": {
+      "donate": [
+        {
+          "label": "GitHub Sponsors",
+          "url": "https://github.com/sponsors/Nycolazs"
+        },
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/nycolazs"
+        },
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://buymeacoffee.com/nycolazs"
+        }
+      ]
+    },
+    "openomsi-org/openomsi": {
+      "donate": [
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://buymeacoffee.com/usonskyyy"
+        },
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/usonance"
+        }
+      ]
+    },
+    "p1r4n351/botw-android": {
+      "donate": [
+        {
+          "label": "rinnegatamante.eu",
+          "url": "https://www.rinnegatamante.eu/vitadb/#/user/PiSCES"
+        }
+      ]
+    },
+    "p1r4n351/hwaoc-android": {
+      "donate": [
+        {
+          "label": "rinnegatamante.eu",
+          "url": "https://www.rinnegatamante.eu/vitadb/#/user/PiSCES"
+        }
+      ]
+    },
+    "p1r4n351/oot-android": {
+      "donate": [
+        {
+          "label": "rinnegatamante.eu",
+          "url": "https://www.rinnegatamante.eu/vitadb/#/user/PiSCES"
+        }
+      ]
+    },
+    "pepepondo/alabaster-android": {
+      "forkOf": "moronigranja/alabaster-android"
+    },
+    "pepepondo/fallout1-ce": {
+      "forkOf": "alexbatalov/fallout1-ce"
+    },
+    "pepepondo/fallout2-ce": {
+      "forkOf": "alexbatalov/fallout2-ce"
+    },
+    "pepepondo/openjkdf2": {
+      "forkOf": "shinyquagsire23/OpenJKDF2"
+    },
+    "pepepondo/opensgolf": {
+      "forkOf": "crspytopgn/opensgolf"
+    },
+    "pepepondo/pocket-wormhole": {
+      "forkOf": "adamkulik/pocket-wormhole"
+    },
+    "pepepondo/pvz-portable": {
+      "forkOf": "wszqkzqk/PvZ-Portable"
+    },
+    "pepepondo/sts2mobilelauncher": {
+      "forkOf": "ModinMobileSTS/Sts2MobileLauncher"
+    },
+    "pepepondo/ra2-engine": {
+      "forkOf": "omarelarab/ra2-engine"
+    },
+    "pepepondo/rotatingartlauncher": {
+      "forkOf": "FireworkSky/RotatingartLauncher"
+    },
+    "pepepondo/system-shock-android": {
+      "forkOf": "raposomiguel50/system-shock-android"
+    },
+    "pepepondo/torchlight-rekindled": {
+      "forkOf": "GreenSwampDweller/torchlight-rekindled"
+    },
+    "rolipayr15/openxray16-android-port": {
+      "donate": [
+        {
+          "label": "GitHub Sponsors",
+          "url": "https://github.com/sponsors/OpenXRay"
+        },
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/openxray"
+        },
+        {
+          "label": "Open Collective",
+          "url": "https://opencollective.com/openxray"
+        },
+        {
+          "label": "Boosty",
+          "url": "https://boosty.to/openxray"
+        }
+      ]
+    },
+    "steprant/lostodysseyrecomp-android": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/dotslash"
+        },
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://buymeacoffee.com/dotslash"
+        }
+      ]
+    },
+    "stonecoldos/pt-pc": {
+      "donate": [
+        {
+          "label": "Patreon",
+          "url": "https://patreon.com/loreanxavier"
+        }
+      ]
+    },
+    "teclilla18/sonic-riders-recomp": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/teclilla18"
+        }
+      ]
+    },
+    "udarmolota/pridroid": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/udarmolota"
+        }
+      ]
+    },
+    "udarmolota/rimdroid": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/udarmolota"
+        }
+      ]
+    },
+    "udarmolota/syxdroid": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/udarmolota"
+        }
+      ]
+    },
+    "udarmolota/valdroid": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/udarmolota"
+        },
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://buymeacoffee.com/udarmolota"
+        }
+      ]
+    },
+    "udarmolota/xdroid360": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/udarmolota"
+        }
+      ]
+    },
+    "udarmolota/zomdroid": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/udarmolota"
+        },
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://buymeacoffee.com/udarmolota"
+        }
+      ]
+    },
+    "velaron/tf15-client": {
+      "donate": [
+        {
+          "label": "Boosty",
+          "url": "https://boosty.to/rasstaman1337"
+        },
+        {
+          "label": "Boosty",
+          "url": "https://boosty.to/velaron"
+        },
+        {
+          "label": "PayPal",
+          "url": "https://paypal.me/rasstaman1337"
+        },
+        {
+          "label": "Buy Me a Coffee",
+          "url": "https://www.buymeacoffee.com/velaron"
+        }
+      ]
+    },
+    "vinterus/proto-re": {
+      "donate": [
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/cw/VinTeRuS/membership"
+        }
+      ]
+    },
+    "vinterus/spore-re": {
+      "donate": [
+        {
+          "label": "Patreon",
+          "url": "https://www.patreon.com/cw/VinTeRuS/membership"
+        }
+      ]
+    },
+    "windroid-emu/recomp-zelda-3ds-android": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/rlgcarrot"
+        }
+      ]
+    },
+    "yancharkin/spelunkyclassichd": {
+      "donate": [
+        {
+          "label": "PayPal",
+          "url": "https://www.paypal.com/paypalme/iancharkin"
+        }
+      ]
+    },
+    "zfitness/gow3_android": {
+      "donate": [
+        {
+          "label": "Ko-fi",
+          "url": "https://ko-fi.com/felipeprado0"
+        }
+      ]
+    },
+    "pepepondo/butterscotch": {
+      "forkOf": "ButterscotchRunner/Butterscotch"
+    }
+  }
+}

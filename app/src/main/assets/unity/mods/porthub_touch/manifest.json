@@ -1,0 +1,6 @@
+{
+  "id": "porthub_touch",
+  "name": "PortHub touch buttons",
+  "version": "1.0.0",
+  "assembly": "PortHub.StacklandsTouch.dll"
+}

@@ -1,0 +1,83 @@
+// Bink ships with the game. Its x64 functions already use the guest ABI,
+// so bind the PE imports directly rather than passing through a native call.
+#include "shim.h"
+#include <unistd.h>
+#include <limits.h>
+
+static pe_image_t video;
+static int loaded;
+
+void *video_export(bx_import_t *im)
+{
+    if (!strcasecmp(im->dll, "bink2w64.dll") && !access("bink2w64.dll", R_OK)) {
+        if (!loaded) {
+            if (pe_load("bink2w64.dll", &video) || video.tls_rva || !video.export_rva)
+                _Exit(15);
+            loaded = 1;
+        }
+        void *fn = pe_export(&video, im->name);
+        if (!fn) { fprintf(stderr, "[hades] missing Bink export %s\n", im->name); _Exit(15); }
+        return fn;
+    }
+    return NULL;
+}
+int video_attach(void)
+{
+    if (!loaded || !video.entry_rva) return 1;
+    int ok = bx_call(video.base + video.entry_rva, 3, (u64)video.base, (u64)1, (u64)0);
+    fprintf(stderr, "[hades] Bink DllMain returned %d\n", ok);
+    return ok;
+}
+
+static u64 open_file(const char *path, u64 access, u64 share, u64 attr, u64 disp, u64 flags, u64 tmpl)
+{
+    typedef u64 (*open_t)(u64,u64,u64,u64,u64,u64,u64);
+    for (bx_import_t *p = shim_misc_table; p->name; ++p) {
+        if (strcmp(p->name, "CreateFileW")) continue;
+        char movie[PATH_MAX];
+        const char *ext = strrchr(path, '.');
+        if (ext && !strcasecmp(ext, ".bik") && !strpbrk(path, "/\\")) {
+            int n = snprintf(movie, sizeof movie, "Content/Movies/720p/%s", path);
+            if (n < 0 || (size_t)n >= sizeof movie) return INVALID_HANDLE;
+            path = movie;
+        }
+        WCHAR16 *wide = u2w_dup(path);
+        u64 h = ((open_t)p->fn)((u64)wide, access, share, attr, disp, flags, tmpl);
+        free(wide);
+        return h;
+    }
+    return INVALID_HANDLE;
+}
+
+// The shared shim delegates HeapAlloc/HeapFree to bionic malloc/free.
+static void *new_heap(void) { return malloc(1); }
+static int drop_heap(void *h) { free(h); return 1; }
+static void startup_info(void *si) { memset(si, 0, 104); *(u32 *)si = 104; }
+static char *empty_env(void) { return calloc(2, 1); }
+static int free_env(char *env) { free(env); return 1; }
+static u64 wait_one(u64 h, u64 ms)
+{
+    for (bx_import_t *p = shim_core_table; p->name; ++p)
+        if (!strcmp(p->name, "WaitForSingleObjectEx"))
+            return ((u64 (*)(u64,u64,u64))p->fn)(h, ms, 0);
+    return WAIT_FAILED;
+}
+static u64 semaphore(u64 sa, u64 initial, u64 max, u64 name)
+{
+    (void)name;
+    for (bx_import_t *p = shim_core_table; p->name; ++p)
+        if (!strcmp(p->name, "CreateSemaphoreW"))
+            return ((u64 (*)(u64,u64,u64,u64))p->fn)(sa, initial, max, 0);
+    return 0;
+}
+bx_import_t video_imports[] = {
+    {"KERNEL32.dll", "WaitForSingleObject", (void *)wait_one, 0},
+    {"KERNEL32.dll", "CreateSemaphoreA", (void *)semaphore, 0},
+    {"KERNEL32.dll", "HeapCreate", (void *)new_heap, 0},
+    {"KERNEL32.dll", "HeapDestroy", (void *)drop_heap, 0},
+    {"KERNEL32.dll", "GetStartupInfoA", (void *)startup_info, 0},
+    {"KERNEL32.dll", "GetEnvironmentStrings", (void *)empty_env, 0},
+    {"KERNEL32.dll", "FreeEnvironmentStringsA", (void *)free_env, 0},
+    {"KERNEL32.dll", "CreateFileA", (void *)open_file, 0},
+    {0}
+};

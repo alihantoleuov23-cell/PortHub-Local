@@ -1,0 +1,11 @@
+{
+  "id": "PortHubDisclaimerFit",
+  "name": "Disclaimer Fit (PortHub)",
+  "author": "PortHub",
+  "description": "Keeps the Early Access disclaimer text inside its panel on phone screens. Changes nothing else.",
+  "version": "1.0.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": false,
+  "dependencies": []
+}

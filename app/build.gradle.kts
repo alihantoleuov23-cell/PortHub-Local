@@ -1,0 +1,134 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
+    id("org.jetbrains.kotlin.plugin.serialization")
+}
+
+android {
+    namespace = "dev.porthub"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "dev.porthub"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 42
+        versionName = "0.3.12"
+        // x86_64 is only for the emulator; -Pporthub.deviceOnly=true leaves it out (a smaller APK for phones).
+        ndk {
+            abiFilters += if (project.findProperty("porthub.deviceOnly") == "true") listOf("arm64-v8a")
+            else listOf("arm64-v8a", "x86_64")
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
+    buildFeatures { compose = true; buildConfig = true }
+    sourceSets.getByName("test").java.srcDir("../tools/hades-runner/installer")
+    // Supply the generated runner and recipe together, without any Steam game files.
+    providers.gradleProperty("porthub.hadesAssets").orNull?.let { assetsDir ->
+        val root = file(assetsDir)
+        require(listOf("runner.apk", "recipe.json").all { root.resolve("hades/$it").isFile }) {
+            "Generate the Hades assets with tools/hades-runner/package_probe.py before building."
+        }
+        listOf("debug", "release").forEach { variant ->
+            sourceSets.getByName(variant).apply {
+                assets.srcDir(root)
+                manifest.srcFile("src/hades/AndroidManifest.xml")
+                res.srcDir("src/hades/res")
+            }
+        }
+    }
+    packaging {
+        // Extract native libs on install: libhactool.so is an executable the .nsp/.xci converter runs.
+        jniLibs { useLegacyPackaging = true }
+        resources {
+            excludes += listOf(
+                "META-INF/{AL2.0,LGPL2.1}",
+                "META-INF/INDEX.LIST",
+                "META-INF/DEPENDENCIES",
+                "META-INF/versions/9/OSGI-INF/MANIFEST.MF",
+                "META-INF/io.netty.versions.properties",
+                "**/*.proto",
+            )
+        }
+    }
+}
+
+/** Copies a template APK built by another module into PortHub's assets as [assetPath]. */
+abstract class TemplateAsset : DefaultTask() {
+    @get:InputFiles abstract val apkDir: DirectoryProperty
+    @get:Input abstract val assetPath: Property<String>
+    @get:OutputDirectory abstract val outDir: DirectoryProperty
+    @TaskAction fun copy() {
+        val apk = apkDir.get().asFile.walkTopDown().firstOrNull { it.name.endsWith(".apk") }
+            ?: throw GradleException("template APK not built in ${apkDir.get()}")
+        val dest = outDir.get().file(assetPath.get()).asFile.apply { parentFile.mkdirs() }
+        apk.copyTo(dest, overwrite = true)
+    }
+}
+/** The Unity template (tools/unity-runner/template) as unity/unity-template.apk. */
+val unityTemplateAsset = tasks.register<TemplateAsset>("unityTemplateAsset") {
+    dependsOn(":unity-template:assembleRelease")
+    apkDir.set(project(":unity-template").layout.buildDirectory.dir("outputs/apk/release"))
+    assetPath.set("unity/unity-template.apk")
+}
+/** The home-screen app template (tools/home-app/template) as home/home-template.apk. */
+val homeTemplateAsset = tasks.register<TemplateAsset>("homeTemplateAsset") {
+    dependsOn(":home-template:assembleRelease")
+    apkDir.set(project(":home-template").layout.buildDirectory.dir("outputs/apk/release"))
+    assetPath.set("home/home-template.apk")
+}
+/** The macOS runner's template (tools/macos-runner/template) as macos/macos-template.apk. */
+val macosTemplateAsset = tasks.register<TemplateAsset>("macosTemplateAsset") {
+    dependsOn(":macos-template:assembleRelease")
+    apkDir.set(project(":macos-template").layout.buildDirectory.dir("outputs/apk/release"))
+    assetPath.set("macos/macos-template.apk")
+}
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(macosTemplateAsset, TemplateAsset::outDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(unityTemplateAsset, TemplateAsset::outDir)
+        variant.sources.assets?.addGeneratedSourceDirectory(homeTemplateAsset, TemplateAsset::outDir)
+    }
+}
+
+dependencies {
+    // Building Unity games on the device (UnityBuilder): d8 turns Unity's player classes into dex, apksig signs.
+    implementation("com.android.tools:r8:9.5.34")
+    implementation("com.android.tools.build:apksig:9.5.3")
+    testImplementation("junit:junit:4.13.2")
+    // Steam (login, PICS, depot downloads)
+    implementation("in.dragonbra:javasteam:1.8.0")
+    implementation("in.dragonbra:javasteam-depotdownloader:1.8.0")
+    // JavaSteam declares these as runtime-only or expects the app to supply them
+    implementation("com.google.protobuf:protobuf-java:4.31.1")
+    implementation("org.bouncycastle:bcprov-jdk18on:1.80")
+    implementation("org.tukaani:xz:1.10")
+    implementation("com.github.luben:zstd-jni:1.5.7-4@aar")
+    implementation("com.squareup.okhttp3:okhttp:5.3.2")
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+
+    implementation(platform("androidx.compose:compose-bom:2025.11.01"))
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-extended")
+    implementation("androidx.activity:activity-compose:1.11.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")
+    implementation("androidx.documentfile:documentfile:1.1.0")
+    implementation("com.google.zxing:core:3.5.3")
+    implementation("io.coil-kt:coil-compose:2.7.0")
+}

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="layouts-5.3.json" LogicalName="layouts-5.3.json" />
+    <EmbeddedResource Include="layouts-2017.4.json" LogicalName="layouts-2017.4.json" />
+    <EmbeddedResource Include="layouts-2020.3.json" LogicalName="layouts-2020.3.json" />
+    <EmbeddedResource Include="layouts-2021.3.json" LogicalName="layouts-2021.3.json" />
+    <EmbeddedResource Include="layouts-2022.3.json" LogicalName="layouts-2022.3.json" />
+    <EmbeddedResource Include="layouts-2023.2.json" LogicalName="layouts-2023.2.json" />
+    <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+  </ItemGroup>
+
+</Project>
