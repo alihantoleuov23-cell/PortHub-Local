@@ -90,7 +90,7 @@ public class TouchControlsView extends View {
 
     private static class Btn {
         String label;
-        float nx, ny, scale; // normalized position (0..1) and size multiplier
+        float nx, ny, scale;
         int keyCode;
         int mouseBtn;
         int pid = -1;
@@ -121,6 +121,7 @@ public class TouchControlsView extends View {
     private final RectF padToggleRect = new RectF();
     private final RectF editToggleRect = new RectF();
     private final RectF addBtnRect = new RectF();
+    private final RectF camBtnRect = new RectF();
     private final RectF resetBtnRect = new RectF();
 
     private final List<Btn> buttons = new ArrayList<>();
@@ -130,12 +131,17 @@ public class TouchControlsView extends View {
     private int viewW = 1, viewH = 1;
     private float unit = 100f;
 
-    // Stick state (normalized coords + scale)
+    // Stick state
     private boolean stickEnabled = true;
-    private float stickNx = 0.14f, stickNy = 0.78f, stickScale = 1.0f;
+    private float stickNx = 0.12f, stickNy = 0.77f, stickScale = 1.0f;
     private float knobX, knobY;
     private int stickPid = -1;
     private boolean wHeld, aHeld, sHeld, dHeld;
+
+    // Camera swipe state (empty screen area)
+    private int camPid = -1;
+    private float camLastX, camLastY;
+    private float camSens = 1.25f;
 
     // Edit drag state
     private int editPid = -1;
@@ -190,12 +196,13 @@ public class TouchControlsView extends View {
         editStrokePaint.setStrokeWidth(Math.max(3f, unit * 0.04f));
         textPaint.setTextSize(unit * 0.28f);
 
-        float bw = unit * 1.05f, bh = unit * 0.48f, gap = unit * 0.14f, top = unit * 0.14f;
+        float bw = unit * 1.02f, bh = unit * 0.48f, gap = unit * 0.12f, top = unit * 0.14f;
         float cx = w * 0.5f;
         padToggleRect.set(cx - bw - gap * 0.5f, top, cx - gap * 0.5f, top + bh);
         editToggleRect.set(cx + gap * 0.5f, top, cx + bw + gap * 0.5f, top + bh);
-        addBtnRect.set(cx - bw * 2f - gap * 1.5f, top, cx - bw - gap * 1.5f, top + bh);
-        resetBtnRect.set(cx + bw + gap * 1.5f, top, cx + bw * 2f + gap * 1.5f, top + bh);
+        addBtnRect.set(padToggleRect.left - bw - gap, top, padToggleRect.left - gap, top + bh);
+        camBtnRect.set(editToggleRect.right + gap, top, editToggleRect.right + bw + gap, top + bh);
+        resetBtnRect.set(camBtnRect.right + gap, top, camBtnRect.right + bw + gap, top + bh);
 
         if (buttons.isEmpty()) {
             if (!loadLayout()) loadDefaultLayout();
@@ -210,18 +217,16 @@ public class TouchControlsView extends View {
         stickNx = 0.12f;
         stickNy = 0.77f;
         stickScale = 1.0f;
+        camSens = 1.25f;
 
-        // D-pad / Phone arrows
         buttons.add(new Btn("\u25B2", 0.12f, 0.36f, 0.85f, KeyEvent.KEYCODE_DPAD_UP, 0));
         buttons.add(new Btn("\u25BC", 0.12f, 0.54f, 0.85f, KeyEvent.KEYCODE_DPAD_DOWN, 0));
         buttons.add(new Btn("\u25C0", 0.065f, 0.45f, 0.85f, KeyEvent.KEYCODE_DPAD_LEFT, 0));
         buttons.add(new Btn("\u25B6", 0.175f, 0.45f, 0.85f, KeyEvent.KEYCODE_DPAD_RIGHT, 0));
 
-        // Top-left utility
         buttons.add(new Btn("ESC", 0.065f, 0.11f, 0.90f, KeyEvent.KEYCODE_ESCAPE, 0));
         buttons.add(new Btn("OK", 0.135f, 0.11f, 0.90f, KeyEvent.KEYCODE_ENTER, 0));
 
-        // Right-side action cluster
         buttons.add(new Btn("JMP", 0.90f, 0.80f, 1.35f, KeyEvent.KEYCODE_SPACE, 0));
         buttons.add(new Btn("BST", 0.80f, 0.83f, 1.05f, KeyEvent.KEYCODE_SHIFT_LEFT, 0));
         buttons.add(new Btn("SLD", 0.81f, 0.65f, 1.05f, KeyEvent.KEYCODE_CTRL_LEFT, 0));
@@ -240,6 +245,7 @@ public class TouchControlsView extends View {
             root.put("stickNx", stickNx);
             root.put("stickNy", stickNy);
             root.put("stickScale", stickScale);
+            root.put("camSens", camSens);
             JSONArray arr = new JSONArray();
             for (Btn b : buttons) {
                 JSONObject o = new JSONObject();
@@ -267,6 +273,7 @@ public class TouchControlsView extends View {
             stickNx = (float) root.optDouble("stickNx", 0.12);
             stickNy = (float) root.optDouble("stickNy", 0.77);
             stickScale = (float) root.optDouble("stickScale", 1.0);
+            camSens = (float) root.optDouble("camSens", 1.25);
             JSONArray arr = root.getJSONArray("buttons");
             buttons.clear();
             for (int i = 0; i < arr.length(); i++) {
@@ -305,6 +312,10 @@ public class TouchControlsView extends View {
             canvas.drawRoundRect(addBtnRect, 18f, 18f, bgPaint);
             canvas.drawRoundRect(addBtnRect, 18f, 18f, editStrokePaint);
             drawCenteredText(canvas, "+ ADD", addBtnRect.centerX(), addBtnRect.centerY());
+
+            canvas.drawRoundRect(camBtnRect, 18f, 18f, bgPaint);
+            canvas.drawRoundRect(camBtnRect, 18f, 18f, editStrokePaint);
+            drawCenteredText(canvas, "CAM", camBtnRect.centerX(), camBtnRect.centerY());
 
             canvas.drawRoundRect(resetBtnRect, 18f, 18f, bgPaint);
             canvas.drawRoundRect(resetBtnRect, 18f, 18f, editStrokePaint);
@@ -375,6 +386,10 @@ public class TouchControlsView extends View {
                     if (action == MotionEvent.ACTION_DOWN) showAddDialog();
                     return true;
                 }
+                if (camBtnRect.contains(x, y)) {
+                    if (action == MotionEvent.ACTION_DOWN) showCamSensDialog();
+                    return true;
+                }
                 if (resetBtnRect.contains(x, y)) {
                     if (action == MotionEvent.ACTION_DOWN) showResetDialog();
                     return true;
@@ -428,7 +443,14 @@ public class TouchControlsView extends View {
                     return true;
                 }
             }
-            return false;
+
+            // Empty screen area = smooth relative camera look (simultaneous with buttons & stick!)
+            if (camPid == -1) {
+                camPid = pid;
+                camLastX = x;
+                camLastY = y;
+            }
+            return true;
         }
 
         if (action == MotionEvent.ACTION_MOVE) {
@@ -457,6 +479,7 @@ public class TouchControlsView extends View {
             }
 
             if (!controlsVisible) return false;
+
             if (stickPid != -1) {
                 int sIdx = e.findPointerIndex(stickPid);
                 if (sIdx >= 0) {
@@ -464,7 +487,22 @@ public class TouchControlsView extends View {
                     invalidate();
                 }
             }
-            return stickPid != -1 || anyBtnDown();
+
+            if (camPid != -1) {
+                int cIdx = e.findPointerIndex(camPid);
+                if (cIdx >= 0) {
+                    float x = e.getX(cIdx);
+                    float y = e.getY(cIdx);
+                    float dx = x - camLastX;
+                    float dy = y - camLastY;
+                    camLastX = x;
+                    camLastY = y;
+                    if (dx != 0f || dy != 0f) {
+                        activity.moveMouseBy(dx * camSens, dy * camSens);
+                    }
+                }
+            }
+            return true;
         }
 
         if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP) {
@@ -485,6 +523,11 @@ public class TouchControlsView extends View {
                 return true;
             }
 
+            if (pid == camPid) {
+                camPid = -1;
+                return true;
+            }
+
             boolean handled = false;
             if (pid == stickPid) {
                 stickPid = -1;
@@ -499,18 +542,51 @@ public class TouchControlsView extends View {
                 }
             }
             if (handled) invalidate();
-            return handled;
+            return handled || controlsVisible;
         }
 
         if (action == MotionEvent.ACTION_CANCEL) {
             editPid = -1;
             editDraggingBtn = null;
             editDraggingStick = false;
+            camPid = -1;
             releaseAll();
             return true;
         }
 
         return false;
+    }
+
+    private void showCamSensDialog() {
+        LinearLayout layout = new LinearLayout(activity);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (unit * 0.28f);
+        layout.setPadding(pad, pad, pad, pad);
+
+        final int initProg = Math.max(0, Math.min(250, Math.round(camSens * 100f) - 50));
+        final TextView tv = new TextView(activity);
+        tv.setText("Скорость камеры: " + (50 + initProg) + "%");
+        layout.addView(tv);
+
+        final SeekBar seek = new SeekBar(activity);
+        seek.setMax(250); // 50%..300%
+        seek.setProgress(initProg);
+        seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar sb, int p, boolean fromUser) { tv.setText("Скорость камеры: " + (50 + p) + "%"); }
+            @Override public void onStartTrackingTouch(SeekBar sb) { }
+            @Override public void onStopTrackingTouch(SeekBar sb) { }
+        });
+        layout.addView(seek);
+
+        new AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Чувствительность камеры")
+            .setView(layout)
+            .setPositiveButton("Сохранить", (d, w) -> {
+                camSens = (50 + seek.getProgress()) / 100f;
+                saveLayout();
+            })
+            .setNegativeButton("Отмена", null)
+            .show();
     }
 
     private void showAddDialog() {
@@ -549,7 +625,7 @@ public class TouchControlsView extends View {
 
         final SeekBar sizeSeek = new SeekBar(activity);
         sizeSeek.setMax(150);
-        sizeSeek.setProgress(50); // 50%..200% -> 100%
+        sizeSeek.setProgress(50);
         sizeSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar sb, int p, boolean fromUser) { sizeText.setText("Размер: " + (50 + p) + "%"); }
             @Override public void onStartTrackingTouch(SeekBar sb) { }
@@ -694,11 +770,6 @@ public class TouchControlsView extends View {
             .show();
     }
 
-    private boolean anyBtnDown() {
-        for (Btn b : buttons) if (b.pid != -1) return true;
-        return false;
-    }
-
     private static float clamp(float v, float min, float max) {
         return Math.max(min, Math.min(max, v));
     }
@@ -745,6 +816,7 @@ public class TouchControlsView extends View {
     }
 
     public void releaseAll() {
+        camPid = -1;
         if (stickPid != -1 || wHeld || aHeld || sHeld || dHeld) {
             stickPid = -1;
             resetStick();
