@@ -46,6 +46,7 @@ public class GameActivity extends Activity {
     /** Unity 2023's player (UnityPlayerForActivityOrService), or null; [view] is its frame layout. */
     private Object player23;
     private android.view.View view;
+    private TouchControlsView touchOverlay;
 
     @Override protected void onCreate(Bundle state) {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -109,7 +110,15 @@ public class GameActivity extends Activity {
             if (data != null && !data.isEmpty()) for (String archive : data.split("\\|")) addArchive(archive.trim());
             view = (android.view.View) (Object) player;
         }
-        setContentView(view);
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+        root.addView(view, new android.widget.FrameLayout.LayoutParams(
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT));
+        touchOverlay = new TouchControlsView(this);
+        root.addView(touchOverlay, new android.widget.FrameLayout.LayoutParams(
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT,
+            android.view.ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(root);
         view.requestFocus();
     }
 
@@ -290,6 +299,7 @@ public class GameActivity extends Activity {
     }
     @Override protected void onPause() {
         super.onPause(); resumed = false;
+        if (touchOverlay != null) touchOverlay.releaseAll();
         if (player23 != null) call23("pause", new Class<?>[0]); else if (player != null) player.pause();
     }
     @Override protected void onResume() {
@@ -322,6 +332,52 @@ public class GameActivity extends Activity {
         super.onWindowFocusChanged(focus);
         if (player23 != null) call23("windowFocusChanged", new Class<?>[] { boolean.class }, focus);
         else if (player != null) player.windowFocusChanged(focus);
+    }
+
+    void sendKey(int keyCode, boolean down) {
+        long now = android.os.SystemClock.uptimeMillis();
+        int action = down ? KeyEvent.ACTION_DOWN : KeyEvent.ACTION_UP;
+        KeyEvent ev = new KeyEvent(
+            now, now, action, keyCode, 0, 0,
+            android.view.KeyCharacterMap.VIRTUAL_KEYBOARD, 0,
+            KeyEvent.FLAG_FROM_SYSTEM,
+            InputDevice.SOURCE_KEYBOARD
+        );
+        if (player23 != null) {
+            if (down) view.onKeyDown(keyCode, ev);
+            else view.onKeyUp(keyCode, ev);
+        } else if (modern) {
+            if (player != null) {
+                if (down) player.onKeyDown(keyCode, ev);
+                else player.onKeyUp(keyCode, ev);
+            }
+        } else {
+            inject(ev);
+        }
+    }
+
+    void sendMouseButton(int button, boolean down) {
+        try {
+            long now = android.os.SystemClock.uptimeMillis();
+            MotionEvent.PointerProperties pp = new MotionEvent.PointerProperties();
+            pp.id = 0;
+            pp.toolType = MotionEvent.TOOL_TYPE_MOUSE;
+            MotionEvent.PointerCoords pc = new MotionEvent.PointerCoords();
+            pc.x = view != null ? view.getWidth() * 0.5f : 500f;
+            pc.y = view != null ? view.getHeight() * 0.5f : 300f;
+            pc.pressure = down ? 1f : 0f;
+            pc.size = 1f;
+            MotionEvent ev = MotionEvent.obtain(
+                now, now,
+                down ? MotionEvent.ACTION_DOWN : MotionEvent.ACTION_UP,
+                1, new MotionEvent.PointerProperties[] { pp },
+                new MotionEvent.PointerCoords[] { pc },
+                0, down ? button : 0, 1f, 1f, 0, 0,
+                InputDevice.SOURCE_MOUSE, 0
+            );
+            inject(ev);
+            ev.recycle();
+        } catch (Throwable ignored) { }
     }
 
     private boolean inject(InputEvent e) {
